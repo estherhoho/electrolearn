@@ -1,0 +1,62 @@
+[
+  {
+    "question": "In the recommended PCB component placement sequence, which component type should be placed FIRST on the board?",
+    "options": ["A) Decoupling capacitors, so power distribution is resolved before anything else", "B) The main MCU or processor, as the most connected component", "C) Fixed mechanical components (connectors, mounting hardware) whose positions are dictated by the enclosure", "D) Power management ICs (LDOs, buck converters), to establish the power routing topology"],
+    "correct_answer": "C",
+    "explanation": "Fixed components -- connectors, mounting holes, panel cutouts -- must be placed first because their positions are determined by external mechanical constraints (enclosure dimensions, mating connector locations, panel openings). All other components are placed to work around these fixed anchor points. Placing a connector in the wrong position relative to the enclosure cutout requires a complete redesign."
+  },
+  {
+    "question": "For a buck converter PCB layout, which loop is the 'hot loop' that must be kept as small as possible?",
+    "options": ["A) The feedback resistor divider loop from output to FB pin", "B) The input capacitor → switch node → inductor → output capacitor → return path loop", "C) The enable/disable signal loop from MCU to EN pin", "D) The boot capacitor connection loop from BOOT pin to switch node"],
+    "correct_answer": "B",
+    "explanation": "The buck converter hot loop (input capacitor → power switch → inductor → output capacitor → GND return) carries the high-frequency switching current. This rapidly changing current (di/dt) radiates EMI proportional to the loop area. Minimizing this loop's physical area by placing these components as close together as possible is the single most important layout consideration for switching regulators."
+  },
+  {
+    "question": "A designer places a 100 nF decoupling capacitor next to a microcontroller but routes the trace: MCU_VDD → trace (3 mm) → capacitor pad 1 → capacitor → pad 2 → via to GND. What is wrong with this placement?",
+    "options": ["A) Nothing is wrong -- this is the correct way to route a decoupling capacitor", "B) The via to GND should be on the MCU side, not the capacitor side", "C) The 3 mm trace before the capacitor adds significant inductance to the bypass loop, reducing the capacitor's effectiveness at high frequencies", "D) Decoupling capacitors must be placed after the VDD pin, not before it"],
+    "correct_answer": "C",
+    "explanation": "A 3 mm trace adds approximately 1.5–3 nH of inductance before the decoupling capacitor, raising its effective impedance. The bypass loop inductance determines the capacitor's effectiveness above the self-resonant frequency. The correct approach: MCU_VDD pin → minimal trace → capacitor pad → via directly to GND plane. The via should be on the capacitor pad adjacent to the IC, not at the end of a long trace."
+  },
+  {
+    "question": "Per IPC-2221, what is the minimum conductor-to-conductor clearance for traces carrying 150 V DC on an uncoated external layer at sea level?",
+    "options": ["A) 0.1 mm", "B) 0.4 mm", "C) 1.25 mm", "D) 3.2 mm"],
+    "correct_answer": "C",
+    "explanation": "IPC-2221 Table 6-1 specifies minimum clearances based on voltage. For 101–300 V on an uncoated external conductor at sea level, the minimum clearance is 1.25 mm. At 150 V, this falls in the 101–300 V range, requiring 1.25 mm. This increases to 2.5 mm for voltages above 300 V, and to 3.2 mm for > 500 V."
+  },
+  {
+    "question": "Why should sensitive components like electrolytic capacitors and crystal oscillators be kept away from power MOSFETs and high-current inductors during PCB layout?",
+    "options": ["A) Electrolytic capacitors and MOSFETs share the same package footprint and cannot be placed on adjacent pads", "B) Power MOSFETs and inductors generate heat and strong magnetic fields; electrolytic capacitors degrade with heat, and crystals are sensitive to both thermal and magnetic interference", "C) The keep-out zones of electrolytic capacitors and MOSFETs overlap, causing DRC violations", "D) Crystals require a ground guard ring that conflicts with the high-current trace routing around MOSFETs"],
+    "correct_answer": "B",
+    "explanation": "Power MOSFETs and inductors in switching converters generate significant heat (up to 60–80°C above ambient) and strong AC magnetic fields. Electrolytic capacitors have reduced lifetime at elevated temperatures (doubling of temperature roughly halves electrolytic capacitor life per Arrhenius). Crystal oscillators can shift resonant frequency due to temperature and are susceptible to frequency pulling from magnetic coupling into their oscillation circuitry."
+  },
+  {
+    "question": "What is the 'ratsnest' in a PCB layout tool?",
+    "options": ["A) The copper fill algorithm that fills unused areas with ground copper", "B) A set of straight lines showing all unrouted electrical connections between component pads, derived from the netlist", "C) The automatic router's memory of previously failed routing attempts", "D) A visualization of signal crosstalk between adjacent traces"],
+    "correct_answer": "B",
+    "explanation": "The ratsnest (also called airwires) is a set of straight-line connections displayed in the PCB editor representing all nets that have not yet been routed with copper traces. Each line connects two pads that are electrically required to be connected per the netlist but have not yet been physically connected with a trace or via. Minimizing ratsnest line crossings during placement is a key indicator of good component placement."
+  },
+  {
+    "question": "A PCB has a Wi-Fi module with an integrated PCB antenna. The module datasheet specifies a 3 mm copper-free keep-out zone on all sides of the antenna. The layout engineer places a 0402 capacitor with its courtyard edge 2 mm from the antenna. What problem does this cause?",
+    "options": ["A) The 2 mm clearance satisfies the 3 mm requirement because the courtyard adds the remaining 1 mm", "B) The copper pad of the capacitor violates the antenna keep-out zone, capacitively loading the antenna and detuning it from its design frequency, reducing wireless range", "C) The ERC will flag this as a net connectivity error", "D) No problem -- keep-out zones apply only to the module itself, not to the PCB antenna area"],
+    "correct_answer": "B",
+    "explanation": "PCB antenna keep-out zones require the keep-out boundary to be from the antenna element itself, measured to the nearest copper feature. A capacitor placed only 2 mm away (instead of the required 3 mm) places copper within the keep-out zone. The copper capacitively loads the antenna, changing its effective electrical length and shifting its resonant frequency. This typically reduces antenna gain by several dB, shrinking wireless range significantly."
+  },
+  {
+    "question": "Thermal relief connections are used in which specific situation, and what do they accomplish?",
+    "options": ["A) On SMD decoupling capacitor pads to reduce their impedance to the ground plane", "B) On through-hole component pads connected to large ground or power planes, reducing heat loss to the plane during soldering so the pad reaches proper solder reflow temperature", "C) On board edges to prevent thermal expansion cracking", "D) Around mounting holes to electrically isolate the hole from the ground plane"],
+    "correct_answer": "B",
+    "explanation": "Thermal relief connections use thin copper spokes (typically 2 or 4 spokes) instead of a solid connection between a through-hole pad and a copper plane. Without thermal relief, the large copper plane acts as a heatsink during soldering, drawing heat away from the pad and preventing it from reaching solder melting temperature. Thermal relief restricts heat flow, allowing the pad to heat up properly for reliable solder joints. For SMD decoupling pads connected to GND planes, solid (no thermal relief) connections are preferred to minimize inductance."
+  },
+  {
+    "question": "Which fiducial marker configuration is typically required for SMT pick-and-place machine alignment on a PCB?",
+    "options": ["A) One fiducial at the board center for rotational reference", "B) Two fiducials along the same edge for linear reference only", "C) At least three fiducials at non-collinear positions (typically near three corners), with a 3 mm copper-free zone around each", "D) One fiducial per IC, placed at pin 1 of each component"],
+    "correct_answer": "C",
+    "explanation": "Pick-and-place machines use fiducials to correct for board position, rotation, and scale errors. Three non-collinear fiducials (near three corners) allow the machine to calculate a full 2D affine transformation including X offset, Y offset, rotation, and scale. Two fiducials only correct rotation and offset along one axis. Fiducials are typically 1 mm diameter copper circles with 3 mm soldermask clearance around them."
+  },
+  {
+    "question": "A designer is laying out a 4-layer board and notices the ratsnest has many long diagonal lines crossing the board. What does this indicate and what should be done?",
+    "options": ["A) The design has incorrect net assignments -- the schematic should be re-exported", "B) The component placement is poor; the components with the most mutual connections are not adjacent, leading to long, crossing ratsnest lines. Placement should be revised.", "C) The board outline is too small and should be enlarged to accommodate the required trace lengths", "D) The design requires a 6-layer board because 4 layers cannot route the required connections"],
+    "correct_answer": "B",
+    "explanation": "Long, crossing ratsnest lines are a clear symptom of suboptimal component placement. When components with many interconnections are placed far apart or on opposite sides of the board, the ratsnest lines that connect them are long and cross many other ratsnest lines. The solution is to re-evaluate placement -- grouping functionally related components together and minimizing the crossing and total length of ratsnest lines significantly simplifies routing."
+  }
+]

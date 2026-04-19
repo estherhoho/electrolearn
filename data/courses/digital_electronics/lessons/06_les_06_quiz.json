@@ -1,0 +1,62 @@
+[
+  {
+    "question": "In a Moore FSM, outputs are determined by:",
+    "options": ["A) The current state and the current inputs", "B) Only the current state", "C) Only the current inputs", "D) The previous state and previous inputs"],
+    "correct_answer": "B",
+    "explanation": "In a Moore machine, outputs are a function of the current state only (not inputs). This means outputs only change when the state changes (at the clock edge), making them inherently glitch-free and easier to meet timing requirements."
+  },
+  {
+    "question": "Compared to a Moore machine, a Mealy machine for the same behavior typically has:",
+    "options": ["A) More states and more flip-flops", "B) The same number of states but fewer gates", "C) Fewer states because outputs can be associated with transitions", "D) No combinational logic in the output path"],
+    "correct_answer": "C",
+    "explanation": "A Mealy machine associates outputs with transitions rather than states, so the same behavior can often be captured with fewer states. Each state-input combination can have a different output, whereas Moore requires separate states for different outputs."
+  },
+  {
+    "question": "A traffic light controller FSM has 4 states. Using binary state encoding, how many flip-flops are needed?",
+    "options": ["A) 1", "B) 2", "C) 4", "D) 8"],
+    "correct_answer": "B",
+    "explanation": "Binary encoding uses ⌈log₂N⌉ flip-flops for N states. For 4 states: ⌈log₂4⌉ = ⌈2⌉ = 2 flip-flops. The 4 states map to binary codes 00, 01, 10, 11."
+  },
+  {
+    "question": "One-hot encoding for a 6-state FSM requires how many flip-flops?",
+    "options": ["A) 3", "B) 4", "C) 6", "D) 64"],
+    "correct_answer": "C",
+    "explanation": "One-hot encoding uses exactly one flip-flop per state. For a 6-state FSM, 6 flip-flops are needed, with exactly one flip-flop set to 1 at any time (e.g., state 3 = 001000). While this uses more flip-flops than binary encoding, the next-state logic is much simpler."
+  },
+  {
+    "question": "In a state diagram, an edge (arrow) connecting two states represents:",
+    "options": ["A) A state", "B) A transition triggered by a specific input condition", "C) An output signal", "D) A clock cycle delay"],
+    "correct_answer": "B",
+    "explanation": "In a state diagram, nodes (circles) represent states and directed edges (arrows) represent transitions. Each edge is labeled with the input condition that causes the FSM to move from one state to another. In Mealy machines, the output is also labeled on the edge."
+  },
+  {
+    "question": "A 2-state FSM with 2 inputs has a state table with how many rows?",
+    "options": ["A) 2", "B) 4", "C) 6", "D) 8"],
+    "correct_answer": "D",
+    "explanation": "The number of state table rows equals N_states × 2^N_inputs. With 2 states and 2 inputs: 2 × 2^2 = 2 × 4 = 8 rows. Each row specifies the next state (and output for Mealy) for one combination of current state and inputs."
+  },
+  {
+    "question": "What is the primary advantage of Gray code state encoding?",
+    "options": ["A) Minimum number of flip-flops", "B) Simplest next-state logic", "C) Only one bit changes between adjacent states, reducing transition glitches", "D) Easiest to implement in software simulation"],
+    "correct_answer": "C",
+    "explanation": "Gray code encoding ensures that adjacent states in the counter sequence differ in exactly one bit. This prevents multiple output bits from changing simultaneously, which can cause glitches (momentary incorrect output values) in the output logic during transitions."
+  },
+  {
+    "question": "An FSM is described behaviorally but the state diagram does not specify transitions for some input combinations in certain states. What is the risk?",
+    "options": ["A) The FSM will run faster due to fewer transitions", "B) The synthesis tool may infer latches for the unspecified cases, creating timing hazards", "C) The FSM will always go to state 0 for unspecified inputs", "D) No risk — unused transitions are automatically tied to ground"],
+    "correct_answer": "B",
+    "explanation": "If the next state or output is not specified for some input combinations in HDL, a synthesis tool may infer a latch to 'hold' the previous value. Latches in synchronous designs create timing problems. The correct approach is to specify all transitions (use default cases in Verilog/VHDL) or explicitly state the desired behavior."
+  },
+  {
+    "question": "The three-process FSM coding style in Verilog separates which three functions?",
+    "options": ["A) Inputs, states, and outputs", "B) State register (clocked), next-state logic (combinational), output logic (combinational)", "C) Set, reset, and hold", "D) Moore logic, Mealy logic, and registered outputs"],
+    "correct_answer": "B",
+    "explanation": "The standard three-process (or three-always-block) FSM style separates: 1) the state register (a clocked always block that updates state flip-flops), 2) next-state logic (a combinational always block computing next state from current state and inputs), and 3) output logic (combinational for Mealy, or registered for Moore)."
+  },
+  {
+    "question": "A Mealy FSM output glitch occurs because:",
+    "options": ["A) The clock is too fast", "B) Mealy outputs respond immediately to input changes, which can occur between clock edges", "C) The state encoding uses too many bits", "D) Mealy machines do not support registered outputs"],
+    "correct_answer": "B",
+    "explanation": "Mealy outputs are computed from both current state and current inputs. If an input changes between clock edges (outside the setup/hold window), the output combinational logic immediately reflects the change, potentially creating a glitch. Adding output registers converts the Mealy machine to registered-output style, eliminating glitches at the cost of one clock cycle of output latency."
+  }
+]

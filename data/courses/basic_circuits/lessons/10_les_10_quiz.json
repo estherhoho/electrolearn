@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A circuit has more current sources than voltage sources. Which analysis method is generally preferred?",
+    "options": ["A) Mesh analysis — current sources set mesh currents directly", "B) Nodal analysis — current sources slot directly into KCL equations", "C) Either method — source types don't affect the choice", "D) Superposition — always easiest with multiple sources"],
+    "correct_answer": "B",
+    "explanation": "Current sources plug directly into KCL (nodal) equations — they directly specify current leaving/entering a node. Voltage sources simplify mesh analysis. Matching method to source type reduces algebraic complexity."
+  },
+  {
+    "question": "When performing nodal analysis, which node should you choose as the reference (ground)?",
+    "options": ["A) The node connected to only one component", "B) The node with the most connections — it eliminates the most complex KCL equation", "C) It doesn't matter — reference choice has no effect on difficulty", "D) Always the positive terminal of the main voltage source"],
+    "correct_answer": "B",
+    "explanation": "Choosing the most-connected node as reference eliminates the most complex equation (since you don't write KCL for the reference node). More node voltages are directly defined relative to this common point, simplifying remaining equations."
+  },
+  {
+    "question": "Using superposition: a 12V source alone produces 3A through a resistor; a 2A current source alone produces −1A through the same resistor. What is the actual current?",
+    "options": ["A) 4A — add magnitudes", "B) 2A — algebraic sum: 3A + (−1A)", "C) 3A — voltage source dominates", "D) 1A — subtract larger from smaller"],
+    "correct_answer": "B",
+    "explanation": "Superposition: total response = algebraic sum of individual responses. The −1A means the current source drives current in the opposite direction. 3 + (−1) = 2A. Ignoring the sign (adding magnitudes) gives the wrong answer."
+  },
+  {
+    "question": "A mesh in your circuit contains only a current source. How does this affect your KVL equation setup?",
+    "options": ["A) Skip that mesh — current sources don't affect mesh analysis", "B) The current source directly sets the mesh current (or a constraint between mesh currents), replacing a KVL equation", "C) Replace the current source with V = IR for the adjacent resistor", "D) You must switch to nodal analysis"],
+    "correct_answer": "B",
+    "explanation": "A current source in a single mesh sets that mesh current directly. If shared between two meshes, it constrains the difference between those currents. Either way it provides a constraint equation replacing a KVL equation — simplifying the system."
+  },
+  {
+    "question": "A student 'turns off' a voltage source by open-circuiting it, and a current source by short-circuiting it. What errors were made?",
+    "options": ["A) Both are wrong — voltage source → short circuit, current source → open circuit", "B) Voltage source wrong (should be short); current source is correct", "C) Current source wrong (should be open); voltage source is correct", "D) Both are correct"],
+    "correct_answer": "A",
+    "explanation": "Turning off means setting the quantity to zero. Zero volts = short circuit (maintains 0V regardless of current). Zero amps = open circuit (ensures 0A flows). The student got them backwards — a very common mistake that gives completely wrong results."
+  },
+  {
+    "question": "In nodal analysis with N nodes, how many node-voltage equations do you write?",
+    "options": ["A) N", "B) N − 1", "C) N + 1", "D) N/2"],
+    "correct_answer": "B",
+    "explanation": "With N nodes, you designate one as reference (0V), leaving N−1 unknown node voltages. You write one KCL equation per unknown node, giving N−1 equations. This matches the number of unknowns for a solvable system."
+  },
+  {
+    "question": "What is superposition theorem applicable to?",
+    "options": ["A) Any circuit with any type of components", "B) Linear circuits only — those with resistors, capacitors, inductors, and linear dependent sources", "C) Only DC circuits with resistors", "D) Only circuits with two or fewer sources"],
+    "correct_answer": "B",
+    "explanation": "Superposition applies only to linear circuits. Non-linear components (diodes, transistors in saturation) violate linearity. In a linear circuit, doubling all sources doubles all responses — superposition exploits this property."
+  },
+  {
+    "question": "In mesh analysis of a planar circuit, the mesh currents flow in which direction by convention?",
+    "options": ["A) Always clockwise", "B) Counterclockwise", "C) Alternating — clockwise for odd meshes, counterclockwise for even", "D) Whichever direction each individual current source drives"],
+    "correct_answer": "A",
+    "explanation": "By convention, mesh currents are assumed clockwise. This convention keeps the sign rules consistent when writing KVL equations. If the solved current turns out negative, the actual current flows counterclockwise — the math handles it automatically."
+  },
+  {
+    "question": "You solve a circuit with nodal analysis and find V_A = 5V and V_B = 2V. What is the voltage across a component connected between nodes A and B?",
+    "options": ["A) 7 V", "B) 2.5 V", "C) 3 V", "D) 10 V"],
+    "correct_answer": "C",
+    "explanation": "Voltage across any component = difference in node voltages. V_AB = V_A − V_B = 5 − 2 = 3V. The power of nodal analysis: once you know all node voltages, any branch voltage or current follows directly."
+  },
+  {
+    "question": "A circuit has three meshes and four voltage sources. Applying mesh analysis, how many simultaneous equations do you need to solve?",
+    "options": ["A) Four — one per voltage source", "B) Three — one per mesh, regardless of source count", "C) Seven — three meshes plus four sources", "D) Two — subtract sources from meshes"],
+    "correct_answer": "B",
+    "explanation": "Mesh analysis produces one equation per independent mesh loop, regardless of how many sources are in the circuit. Three meshes → three equations. Source count affects equation content, not equation count."
+  }
+]

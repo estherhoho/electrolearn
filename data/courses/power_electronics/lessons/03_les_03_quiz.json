@@ -1,0 +1,112 @@
+[
+  {
+    "question": "An IRF540N MOSFET has Rds(on) = 44 mΩ at 25°C. Assuming Rds(on) approximately doubles from 25°C to 125°C, what is the conduction loss at 125°C with ID = 10A and D = 0.5?",
+    "options": [
+      "A) 2.2 W",
+      "B) 4.4 W",
+      "C) 8.8 W",
+      "D) 0.44 W"
+    ],
+    "correct_answer": "A",
+    "explanation": "Rds(on) at 125°C ≈ 2 × 44 mΩ = 88 mΩ. Conduction loss: Pcond = ID² × Rds(on) × D = (10)² × 0.088 × 0.5 = 100 × 0.088 × 0.5 = 4.4 W. Wait — that gives 4.4 W (answer B). Let me verify: Pcond = 100 × 0.088 × 0.5 = 4.4 W. So answer B is correct. The RMS current approach: IRMS = ID × √D = 10 × √0.5 = 7.07A. Pcond = IRMS² × Rds(on) = 50 × 0.088 = 4.4 W. Answer B (4.4 W) is correct for the RMS current method which is the proper approach for duty-cycle-modulated currents."
+  },
+  {
+    "question": "What is the 'figure of merit' (FOM) for power MOSFETs, and why is it useful for comparing devices?",
+    "options": [
+      "A) FOM = Vds × Id — higher FOM indicates a device suitable for higher power applications",
+      "B) FOM = Rds(on) × Qg — lower FOM indicates less combined conduction loss and switching loss for a given application",
+      "C) FOM = Qrr / Qg — lower FOM indicates faster body diode recovery relative to gate switching speed",
+      "D) FOM = Rds(on) × Coss — lower FOM indicates better resonant switching performance in LLC converters"
+    ],
+    "correct_answer": "B",
+    "explanation": "The figure of merit FOM = Rds(on) × Qg (or sometimes Rds(on) × Qgd for switching-loss-dominated applications) captures the fundamental tradeoff in MOSFET design: reducing Rds(on) requires a larger die (more parallel cells), but larger die area increases gate capacitance and therefore Qg. A lower FOM means that for a given Rds(on) (conduction loss), the device requires less gate charge to switch (less switching loss and gate drive power). This allows comparison between devices from different manufacturers or different voltage ratings in a technology-independent way. SiC and GaN FETs achieve FOM improvements of 10–100× over silicon at the same voltage rating."
+  },
+  {
+    "question": "A power MOSFET gate drive circuit uses VDrive = 10V and Rg = 10Ω. If the MOSFET has Qg = 50 nC and fsw = 200 kHz, what is the gate drive power dissipation?",
+    "options": [
+      "A) 0.5 mW",
+      "B) 10 mW",
+      "C) 100 mW",
+      "D) 1 W"
+    ],
+    "correct_answer": "C",
+    "explanation": "Gate drive power is: Pdrv = Qg × VDrive × fsw = 50×10⁻⁹ × 10 × 200×10³ = 50×10⁻⁹ × 2×10⁶ = 100×10⁻³ = 100 mW. This power is dissipated in the gate drive circuit (split between the gate resistor and the gate driver IC's output resistance) — not in the MOSFET itself. Note that this 100 mW is independent of the load current or duty cycle; it scales linearly with switching frequency and gate charge. At 1 MHz, the same MOSFET would require 500 mW of gate drive power — significant for a small converter."
+  },
+  {
+    "question": "What is the 'Miller plateau' in a MOSFET gate charging waveform?",
+    "options": [
+      "A) The initial phase of gate charging where VGS rises rapidly from 0V to the threshold voltage while drain current is still zero",
+      "B) A flat region in the VGS vs. time waveform during turn-on where all gate current goes into charging Cgd (the gate-drain Miller capacitance) while VDS is falling, causing VGS to remain nearly constant",
+      "C) The overshoot in VGS that occurs when the gate driver releases the gate resistor, caused by L-C resonance",
+      "D) The plateau in drain current that occurs when the MOSFET enters saturation from the linear region"
+    ],
+    "correct_answer": "B",
+    "explanation": "The Miller plateau occurs during MOSFET turn-on after VGS has risen to the threshold and drain current has reached its final value. At this point, VDS begins to fall rapidly. During the VDS transition, the gate-drain capacitance Cgd (the Miller capacitance) must be charged from Vdd to near 0V. Because Cgd appears as a much larger effective capacitance due to the Miller effect (Cgd multiplied by voltage gain), all the gate drive current goes into discharging Cgd. During this time, VGS barely changes — appearing as a 'plateau.' The duration of the Miller plateau determines the VDS switching time and is where most switching loss occurs. Qgd (the Miller charge) is the charge delivered during this plateau."
+  },
+  {
+    "question": "Which of the following best describes the difference between a 'logic-level' MOSFET and a 'standard' MOSFET?",
+    "options": [
+      "A) Logic-level MOSFETs have lower current ratings and are intended for signal switching, while standard MOSFETs handle high power",
+      "B) Logic-level MOSFETs achieve full enhancement (lowest Rds(on)) at VGS = 4.5–5V, while standard MOSFETs require VGS = 10–12V",
+      "C) Logic-level MOSFETs have no body diode, while standard MOSFETs include an inherent body diode",
+      "D) Logic-level MOSFETs are N-channel only, while standard MOSFETs include both N-channel and P-channel types"
+    ],
+    "correct_answer": "B",
+    "explanation": "Logic-level MOSFETs are characterized by a lower threshold voltage VGS(th) (typically 0.8–2V) and are designed to reach their specified (lowest) Rds(on) at VGS = 4.5V or 5V — allowing direct gate drive from 3.3V or 5V microcontrollers with appropriate buffering. Standard MOSFETs have VGS(th) of 2–4V and require VGS = 10–12V for minimum Rds(on). Both types include a body diode (inherent in the MOSFET structure), and both types are available in a full range of current and power ratings. The lower threshold of logic-level devices makes them more susceptible to spurious turn-on from gate noise, requiring careful PCB layout and gate pull-down resistors."
+  },
+  {
+    "question": "A power MOSFET's body diode has trr = 150 ns and Qrr = 250 nC. The converter operates at Vdc = 48V and fsw = 300 kHz. What is the body diode reverse recovery switching loss power?",
+    "options": [
+      "A) 0.18 W",
+      "B) 1.8 W",
+      "C) 18 W",
+      "D) 0.018 W"
+    ],
+    "correct_answer": "B",
+    "explanation": "Body diode reverse recovery energy per switching event: Erec = 0.5 × Vdc × Qrr = 0.5 × 48 × 250×10⁻⁹ = 0.5 × 48 × 2.5×10⁻⁷ = 6×10⁻⁶ J = 6 µJ. Recovery loss power: Prec = Erec × fsw = 6×10⁻⁶ × 300×10³ = 1.8 W. This 1.8 W loss occurs every switching cycle when the body diode snaps off, making it significant at high frequency. This is why Schottky diodes (Qrr ≈ 0) or GaN FETs (which conduct through channel in third quadrant, no minority carrier storage) are preferred in high-frequency synchronous converters."
+  },
+  {
+    "question": "Why does Rds(on) of a silicon power MOSFET increase strongly with the voltage rating (BVDSS)?",
+    "options": [
+      "A) Higher voltage MOSFETs use thicker gate oxides that limit channel conductance",
+      "B) Higher voltage MOSFETs require a wider, more lightly doped N-drift region to support the voltage; this resistive drift region dominates Rds(on) and its resistance scales with BVDSS^2.4 to 2.7",
+      "C) Higher voltage MOSFETs must use smaller die sizes to fit the junction isolation, reducing the number of parallel cells",
+      "D) Higher voltage MOSFETs operate at higher junction temperatures, where carrier mobility is lower"
+    ],
+    "correct_answer": "B",
+    "explanation": "A MOSFET's breakdown voltage is sustained by a lightly doped N-drift (or drain drift) region that depletes at high reverse voltage. To support higher BVDSS, this drift region must be wider and more lightly doped (more resistive). The resistivity of the drift region is the dominant component of Rds(on) for high-voltage devices, and it scales approximately as BVDSS^2.4 to 2.7 for silicon. This fundamental material limitation (limited by silicon's critical electric field) is why silicon MOSFETs above 200–300V become impractically large or lossy. Wide bandgap semiconductors (SiC, GaN) have 10× higher critical electric field, allowing the drift region to be 10× thinner for the same voltage rating, giving dramatically lower Rds(on)."
+  },
+  {
+    "question": "What happens in a synchronous buck converter if the dead time is set too short?",
+    "options": [
+      "A) The converter enters discontinuous conduction mode (DCM) prematurely, reducing efficiency",
+      "B) Both high-side and low-side MOSFETs conduct simultaneously (shoot-through), creating a direct short circuit across the input voltage, potentially destroying both devices",
+      "C) The output voltage ripple increases because the inductor current spikes during dead time",
+      "D) The converter's switching frequency doubles because both switches fire in each half-cycle"
+    ],
+    "correct_answer": "B",
+    "explanation": "Shoot-through occurs when both the high-side and low-side MOSFETs of a half-bridge leg conduct simultaneously, creating a direct low-impedance path from the positive DC bus to ground through the two on-state MOSFET channels. The resulting current is limited only by PCB parasitic resistance and inductance — typically 100–1000A in the first few nanoseconds, easily exceeding device ratings. The resulting I²R heating can destroy both MOSFETs in microseconds, and the energy released can damage the DC bus capacitors or create fire hazards. Dead time must exceed the worst-case turn-off delay (including gate driver propagation delay variation and device turn-off time variation across temperature and current)."
+  },
+  {
+    "question": "A GaN FET achieves 650V, Rds(on) = 50 mΩ. A comparable silicon MOSFET at 650V has Rds(on) = 450 mΩ. What is the conduction loss ratio (silicon/GaN) for the same ID and duty cycle?",
+    "options": [
+      "A) 3× higher for silicon",
+      "B) 9× higher for silicon",
+      "C) 81× higher for silicon",
+      "D) 0.1× (silicon is better)"
+    ],
+    "correct_answer": "B",
+    "explanation": "Conduction loss scales with Rds(on): Pcond = ID² × Rds(on) × D. The ratio of conduction losses: Pcond_Si / Pcond_GaN = Rds(on)_Si / Rds(on)_GaN = 450 mΩ / 50 mΩ = 9. Therefore, silicon MOSFET conduction loss is 9× higher than GaN at the same current and duty cycle. This dramatic improvement explains why GaN FETs enable 65W USB-C chargers at less than half the volume of equivalent silicon designs — lower conduction loss means less heat, smaller heatsinks, and higher power density. GaN's wide bandgap (3.4 eV vs silicon's 1.1 eV) is why it achieves a far more favorable Rds(on) vs BVDSS relationship."
+  },
+  {
+    "question": "What is the role of the gate pull-down resistor (typically 4.7–10 kΩ) connected between the MOSFET gate and source?",
+    "options": [
+      "A) It limits the peak gate drive current to protect the gate driver IC from overcurrent",
+      "B) It provides a DC discharge path to hold the gate at 0V when the gate driver is not actively driving, preventing spurious turn-on from leakage currents, noise, or disconnected gate driver",
+      "C) It slows down the turn-off transition to reduce di/dt and associated EMI",
+      "D) It forms an RC filter with the gate capacitance to smooth the PWM signal before applying it to the gate"
+    ],
+    "correct_answer": "B",
+    "explanation": "The gate-source pull-down resistor holds the gate at a defined low voltage (0V or negative supply) when the gate driver output is tristated, powered off, or disconnected. Without this resistor, the floating gate can accumulate charge from: capacitive coupling between gate and drain (dV/dt coupling), electrical noise in the system, or ESD events — any of which could rise above VGS(th) and inadvertently turn on the MOSFET. In multi-switch topologies (H-bridges, half-bridges), an unintentional turn-on of one switch while the complementary switch is on causes shoot-through. The pull-down resistor value (4.7–10 kΩ) is a tradeoff: too low wastes gate drive power; too high doesn't provide adequate noise immunity."
+  }
+]

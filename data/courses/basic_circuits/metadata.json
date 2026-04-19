@@ -1,0 +1,19 @@
+{
+  "subject": "Basic Circuits",
+  "subject_key": "basic_circuits",
+  "total_lessons": 12,
+  "lessons": [
+    {"lesson_id": "les_01", "title": "Voltage, Current, and Resistance", "module": "Foundations of Electricity", "file": "01_les_01.md", "quiz_count": 5},
+    {"lesson_id": "les_02", "title": "Ohm's Law and Power Calculations", "module": "Foundations of Electricity", "file": "02_les_02.md", "quiz_count": 5},
+    {"lesson_id": "les_03", "title": "Series and Parallel Circuits", "module": "Foundations of Electricity", "file": "03_les_03.md", "quiz_count": 5},
+    {"lesson_id": "les_04", "title": "Kirchhoff's Voltage and Current Laws", "module": "Circuit Laws and Analysis", "file": "04_les_04.md", "quiz_count": 5},
+    {"lesson_id": "les_05", "title": "Capacitors and Capacitance", "module": "Passive Components", "file": "05_les_05.md", "quiz_count": 5},
+    {"lesson_id": "les_06", "title": "Inductors and Inductance", "module": "Passive Components", "file": "06_les_06.md", "quiz_count": 5},
+    {"lesson_id": "les_07", "title": "RC, RL, and RLC Circuits", "module": "Passive Components", "file": "07_les_07.md", "quiz_count": 5},
+    {"lesson_id": "les_08", "title": "AC vs DC Circuits", "module": "AC Theory and Advanced Analysis", "file": "08_les_08.md", "quiz_count": 5},
+    {"lesson_id": "les_09", "title": "Impedance and Reactance", "module": "AC Theory and Advanced Analysis", "file": "09_les_09.md", "quiz_count": 5},
+    {"lesson_id": "les_10", "title": "Circuit Analysis Techniques: Mesh and Nodal Analysis", "module": "AC Theory and Advanced Analysis", "file": "10_les_10.md", "quiz_count": 5},
+    {"lesson_id": "les_11", "title": "Thevenin and Norton Equivalent Circuits", "module": "AC Theory and Advanced Analysis", "file": "11_les_11.md", "quiz_count": 5},
+    {"lesson_id": "les_12", "title": "Circuit Simulation Tools and Practical Lab Skills", "module": "AC Theory and Advanced Analysis", "file": "12_les_12.md", "quiz_count": 5}
+  ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "question": "Barkhausen's criterion for sustained oscillation requires:",
+    "options": [
+      "A) Loop gain > 1 and loop phase shift = 90°",
+      "B) Loop gain = 1 and loop phase shift = 0° (or multiple of 360°)",
+      "C) Loop gain < 1 and loop phase shift = 180°",
+      "D) Loop gain = 0 dB and loop phase shift = 45°"
+    ],
+    "correct_answer": "B",
+    "explanation": "Barkhausen's criterion states that for sustained, steady-state oscillation: (1) the magnitude of the loop gain must equal 1 (0 dB) — the signal must exactly replace itself after each round trip; and (2) the total loop phase shift must be 0° (or an integer multiple of 360°) — the feedback must be in-phase (positive feedback). In practice, loop gain starts slightly above 1 to allow oscillation to grow from noise, then nonlinearity limits it to steady state."
+  },
+  {
+    "question": "A VCO has a center frequency of 2.4 GHz and a tuning sensitivity K_VCO = 100 MHz/V. If the control voltage changes from 1.5 V to 2.5 V, the output frequency changes by:",
+    "options": [
+      "A) 10 MHz",
+      "B) 100 MHz",
+      "C) 240 MHz",
+      "D) 1000 MHz"
+    ],
+    "correct_answer": "B",
+    "explanation": "Δf = K_VCO × ΔV = 100 MHz/V × (2.5 – 1.5) V = 100 MHz/V × 1 V = 100 MHz. If the VCO was at 2.4 GHz at 1.5 V, it would tune to 2.5 GHz at 2.5 V. VCO tuning range is a critical specification — a PLL requires the VCO to tune across the entire desired output frequency range, typically ±5–15% of center frequency, while maintaining good phase noise."
+  },
+  {
+    "question": "A charge-pump PLL uses a 10 MHz reference oscillator with R = 1 and feedback divider N = 240. What is the output frequency?",
+    "options": [
+      "A) 240 MHz",
+      "B) 2.4 GHz",
+      "C) 24 GHz",
+      "D) 10 MHz"
+    ],
+    "correct_answer": "B",
+    "explanation": "f_out = N × f_ref / R = 240 × 10 MHz / 1 = 2400 MHz = 2.4 GHz. For a WiFi 2.4 GHz channel, an integer-N PLL with 10 MHz reference and N = 240 perfectly hits the center band frequency. For channel 1 (2.412 GHz): N = 2412/10 = 241.2 — not integer, requiring either a fractional-N PLL or a different reference frequency (e.g., 2 MHz gives integers: N = 1206)."
+  },
+  {
+    "question": "Phase noise is specified in dBc/Hz. What does 'dBc' mean in this context?",
+    "options": [
+      "A) Decibels relative to 1 coulomb",
+      "B) Decibels relative to carrier power",
+      "C) Decibels relative to the channel bandwidth",
+      "D) Decibels with respect to capacitance"
+    ],
+    "correct_answer": "B",
+    "explanation": "dBc stands for 'decibels below carrier' — a power ratio relative to the carrier signal power. Phase noise L(f_m) = noise power density at offset f_m divided by carrier power: L(f_m) = (noise power in 1 Hz BW at f_m) / (total carrier power). For example, –100 dBc/Hz at 100 kHz offset means the noise spectral density 100 kHz away from the carrier is 100 dB below the carrier power per 1 Hz bandwidth."
+  },
+  {
+    "question": "Why is phase noise important in a wireless receiver?",
+    "options": [
+      "A) Phase noise increases the power consumption of the LNA",
+      "B) Phase noise on the LO causes reciprocal mixing — strong adjacent-channel signals mix with the LO skirt and raise the noise floor",
+      "C) Phase noise prevents the PLL from locking to the reference",
+      "D) Phase noise only matters in transmitters, not receivers"
+    ],
+    "correct_answer": "B",
+    "explanation": "Reciprocal mixing occurs when a strong adjacent-channel interferer mixes with the LO's phase noise skirt and falls in-band at the same IF as the desired signal. The noise from this mixing raises the in-band noise floor, potentially burying the desired weak signal. For example, if the LO has –80 dBc/Hz phase noise at 1 MHz offset, and an interferer is at –30 dBm (1 MHz away), the reciprocal mixing noise = –30 + (–80) = –110 dBm/Hz — which may dominate over thermal noise in narrow-band channels."
+  },
+  {
+    "question": "What is the primary advantage of a fractional-N PLL over an integer-N PLL?",
+    "options": [
+      "A) Fractional-N PLLs have lower phase noise at all offsets",
+      "B) Fractional-N PLLs allow finer frequency resolution without reducing the PFD comparison frequency",
+      "C) Fractional-N PLLs use fewer components",
+      "D) Fractional-N PLLs have faster lock time"
+    ],
+    "correct_answer": "B",
+    "explanation": "In an integer-N PLL, the minimum channel spacing equals the PFD comparison frequency f_pd = f_ref/R. For 200 kHz GSM channel spacing with a 10 MHz reference: R = 50 → f_pd = 200 kHz. A fractional-N PLL can divide by non-integer N (e.g., 240.3 by alternating between 240 and 241) while maintaining high f_pd = f_ref (wider loop bandwidth, faster lock, lower reference spurs). This is why modern cellular and WiFi chips use fractional-N synthesis."
+  },
+  {
+    "question": "A TCXO is specified with ±1 ppm stability. At 26 MHz, the maximum frequency error is:",
+    "options": [
+      "A) 1 Hz",
+      "B) 26 Hz",
+      "C) 260 Hz",
+      "D) 2600 Hz"
+    ],
+    "correct_answer": "B",
+    "explanation": "Frequency error = center frequency × stability = 26×10⁶ Hz × 1×10⁻⁶ = 26 Hz. This ±26 Hz error at the 26 MHz reference translates to ±26 Hz × N at the PLL output. For a 2.4 GHz output (N ≈ 92): ±26 × 92 ≈ ±2400 Hz = ±2.4 kHz at the RF output. For Bluetooth (250 kHz channel spacing), 2.4 kHz error is well within tolerance. For GPS (requiring < 10 kHz timing accuracy), ±2.4 kHz is also acceptable."
+  },
+  {
+    "question": "What is an OCXO and in what application is it typically used?",
+    "options": [
+      "A) Oscillator Crystal with Over-voltage protection — used in power supplies",
+      "B) Oven-Controlled Crystal Oscillator — used when frequency stability of ±0.01–0.1 ppb is required (e.g., base stations, test equipment)",
+      "C) Optical Crystal Oscillator — used in fiber optic communications",
+      "D) Output-Compensated Crystal Oscillator — used in output stages of RF amplifiers"
+    ],
+    "correct_answer": "B",
+    "explanation": "An OCXO houses the crystal in a temperature-controlled oven, maintaining the crystal at a constant temperature (typically 75–85°C) to eliminate frequency drift with ambient temperature. This achieves ±0.001–0.1 ppb (parts per billion) stability — 1000× better than a basic XO and 10–100× better than a TCXO. OCXOs are used in cellular base stations (must synchronize to within 1 µs), GPS receivers (time transfer), and RF test equipment (spectrum analyzers, signal generators)."
+  },
+  {
+    "question": "The PLL loop filter bandwidth B_L is set to 100 kHz. The VCO must hop from 2.400 GHz to 2.410 GHz (10 MHz). Approximately how long does it take to lock?",
+    "options": [
+      "A) 10 µs",
+      "B) 100 µs",
+      "C) 1 ms",
+      "D) 10 ms"
+    ],
+    "correct_answer": "B",
+    "explanation": "A rough estimate for PLL lock time is t_lock ≈ 1/B_L × ln(Δf_initial / Δf_final). With B_L = 100 kHz, Δf = 10 MHz → 100 kHz (assuming final phase error equivalent to 100 kHz frequency accuracy): t_lock ≈ (1/100×10³) × ln(10×10⁶/100×10³) ≈ 10 µs × ln(100) ≈ 10 µs × 4.6 ≈ 46 µs ≈ 100 µs order of magnitude. For Bluetooth's 1600 hops/second (625 µs/hop), a PLL lock time of ~100 µs leaves ample time for data transmission."
+  },
+  {
+    "question": "What is the primary mechanism that generates phase noise in an LC oscillator?",
+    "options": [
+      "A) Thermal (Johnson) noise from the loss resistance in the LC tank circuit",
+      "B) Quantization noise from the ADC",
+      "C) Shot noise from the power supply",
+      "D) Flicker noise from the load resistors only"
+    ],
+    "correct_answer": "A",
+    "explanation": "The dominant phase noise source in an LC oscillator is thermal noise from the finite Q of the resonator — primarily the series resistance of the inductor. Leeson's model shows that phase noise L(f_m) ∝ (1/Q²) × (kT/P_osc) × (f₀/f_m)². Higher Q inductors (better energy storage) produce lower phase noise. This is why RF oscillators use high-Q ceramic resonators, SAW resonators, or MEMS resonators rather than low-Q on-chip inductors for critical applications."
+  }
+]

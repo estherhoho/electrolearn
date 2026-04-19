@@ -1,0 +1,17 @@
+{
+  "subject": "Digital Electronics",
+  "subject_key": "digital_electronics",
+  "total_lessons": 10,
+  "lessons": [
+    {"lesson_id": "les_01", "title": "Number Systems and Binary Arithmetic", "module": "Number Systems and Logic", "file": "01_les_01.md", "quiz_count": 10},
+    {"lesson_id": "les_02", "title": "Logic Gates and Boolean Algebra", "module": "Number Systems and Logic", "file": "02_les_02.md", "quiz_count": 10},
+    {"lesson_id": "les_03", "title": "Combinational Logic Design", "module": "Number Systems and Logic", "file": "03_les_03.md", "quiz_count": 10},
+    {"lesson_id": "les_04", "title": "Flip-Flops and Latches", "module": "Sequential Logic", "file": "04_les_04.md", "quiz_count": 10},
+    {"lesson_id": "les_05", "title": "Counters and Shift Registers", "module": "Sequential Logic", "file": "05_les_05.md", "quiz_count": 10},
+    {"lesson_id": "les_06", "title": "Finite State Machines", "module": "Sequential Logic", "file": "06_les_06.md", "quiz_count": 10},
+    {"lesson_id": "les_07", "title": "Memory Types", "module": "Memory and Programmable Logic", "file": "07_les_07.md", "quiz_count": 10},
+    {"lesson_id": "les_08", "title": "Programmable Logic: CPLD and FPGA", "module": "Memory and Programmable Logic", "file": "08_les_08.md", "quiz_count": 10},
+    {"lesson_id": "les_09", "title": "Serial Protocols: UART, SPI, I2C", "module": "Digital Communication Interfaces", "file": "09_les_09.md", "quiz_count": 10},
+    {"lesson_id": "les_10", "title": "Digital Signal Processing Basics", "module": "Digital Communication Interfaces", "file": "10_les_10.md", "quiz_count": 10}
+  ]
+}

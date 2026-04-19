@@ -1,0 +1,112 @@
+[
+  {
+    "question": "What is the primary purpose of the error amplifier in a SMPS feedback loop?",
+    "options": [
+      "A) It amplifies the output voltage to drive the gate of the power MOSFET directly",
+      "B) It compares the sensed output voltage to an internal reference and generates an error signal that drives the PWM comparator to adjust duty cycle",
+      "C) It provides current limiting by monitoring the inductor peak current and reducing duty cycle when current exceeds a threshold",
+      "D) It filters the output voltage ripple to prevent it from coupling into the feedback network"
+    ],
+    "correct_answer": "B",
+    "explanation": "The error amplifier is a high-gain differential amplifier that compares the output voltage (after scaling by the feedback divider to match the reference voltage) against the internal reference voltage. The difference (error) is amplified and compensated to produce a control voltage Ve. This Ve is then compared against a sawtooth (VMC) or current ramp (CMC) in the PWM comparator to generate the duty cycle. The error amplifier's gain and phase characteristics, set by the compensation network, determine the control loop's bandwidth, phase margin, and transient response."
+  },
+  {
+    "question": "Which advantage does current-mode control (CMC) have over voltage-mode control (VMC) in buck converters?",
+    "options": [
+      "A) CMC is always more stable than VMC and requires no compensator design",
+      "B) CMC reduces the power stage transfer function from a second-order (LC double pole) to a first-order system by using the inductor current as an inner feedback state, making compensation easier (Type II instead of Type III)",
+      "C) CMC completely eliminates the need for an output capacitor by using the inductor current directly for output regulation",
+      "D) CMC achieves higher output voltage accuracy because it references the inductor current directly rather than the output voltage"
+    ],
+    "correct_answer": "B",
+    "explanation": "In voltage-mode control, the power stage has a second-order LC transfer function with a double pole at f₀ = 1/(2π√LC), creating -40 dB/decade rolloff and up to -180° phase shift. This demands a Type III compensator with two zeros to restore adequate phase margin. In current-mode control, the inner current loop effectively forces the inductor current to follow the control signal instantaneously, canceling the inductor pole from the outer voltage loop's perspective. The resulting outer loop has only a single dominant output capacitor pole, requiring only a Type II compensator (one zero). This simplifies design and generally allows higher crossover frequency and faster transient response."
+  },
+  {
+    "question": "A buck converter has LC resonant frequency f₀ = 8 kHz and switching frequency fsw = 400 kHz. What is an appropriate target crossover frequency for the control loop?",
+    "options": [
+      "A) 400 kHz (equal to switching frequency for maximum bandwidth)",
+      "B) 8 kHz (equal to the LC resonant frequency for maximum bandwidth)",
+      "C) 40–80 kHz (1/10th to 1/5th of switching frequency)",
+      "D) 800 Hz (1/10th of the LC resonant frequency)"
+    ],
+    "correct_answer": "C",
+    "explanation": "The crossover frequency fc must be limited to below fsw/5 = 400k/5 = 80 kHz to avoid aliasing of the switching ripple into the control loop (which would cause subharmonic oscillation or instability). A practical upper limit is fsw/10 to fsw/5 = 40–80 kHz. The LC resonant frequency (8 kHz) is not the crossover target — it is a region of high phase loss that the compensator must overcome. In voltage-mode control, the compensator places zeros near f₀ to recover phase before crossover, and the crossover frequency is set well above f₀ (here 5–10× f₀ = 40–80 kHz). This gives fast transient response while maintaining adequate phase margin."
+  },
+  {
+    "question": "What is 'slope compensation' in peak current-mode control, and when is it required?",
+    "options": [
+      "A) Slope compensation adds a ramp to the gate drive signal to soften switching transitions and reduce EMI",
+      "B) Slope compensation adds a downward ramp to the current sense signal to prevent subharmonic oscillation (period-doubling instability) that occurs in peak CMC at duty cycles above 50%",
+      "C) Slope compensation adjusts the sawtooth amplitude with input voltage to achieve line feedforward for improved line regulation",
+      "D) Slope compensation modifies the error amplifier gain with frequency to extend the control loop bandwidth above the LC resonant frequency"
+    ],
+    "correct_answer": "B",
+    "explanation": "In peak current-mode control, a small perturbation in inductor current at turn-on grows rather than decays when D > 0.5 — a phenomenon called subharmonic oscillation or period-doubling. The duty cycle alternates between two values rather than remaining constant, creating output ripple at fsw/2. The solution is slope compensation: adding a downward ramp (with slope Se) to the current sense signal. When Se ≥ 0.5 × Sn (where Sn = (Vin-Vout)/L is the falling slope of the inductor current), subharmonic oscillation is completely suppressed. Most current-mode control ICs (LM5088, UC3843) include a programmable slope compensation ramp. Without slope compensation, any CCM converter with D > 0.5 will exhibit subharmonic oscillation."
+  },
+  {
+    "question": "A Type III compensator provides up to how much phase boost, and why is this needed for voltage-mode control of a buck converter?",
+    "options": [
+      "A) Up to 90° phase boost; needed to overcome the 90° phase lag from the single output capacitor pole",
+      "B) Up to 180° phase boost; needed to overcome the -180° phase shift of the LC double pole and restore at least 45° phase margin at the crossover frequency",
+      "C) Up to 270° phase boost; needed to compensate for the gate drive propagation delay at high switching frequencies",
+      "D) Up to 45° phase boost; needed to compensate for the ESR zero of the output capacitor"
+    ],
+    "correct_answer": "B",
+    "explanation": "A Type III compensator (two zeros, three poles: one at origin) can provide up to approximately 180° of phase boost at its maximum. This is necessary for voltage-mode control because the LC double pole at f₀ contributes -180° of phase shift (a second-order system rolls off at -40 dB/decade with 180° phase loss). Without compensation, the loop would be unstable. The Type III compensator places two zeros to recover phase in the crossover region, followed by two poles above crossover to attenuate high-frequency noise. A Type II compensator (one zero, two poles) can only recover ~90° — sufficient for current-mode control (first-order plant) but not for the second-order VMC plant."
+  },
+  {
+    "question": "What does phase margin (PM) indicate about a power supply feedback loop, and what is the typical target?",
+    "options": [
+      "A) PM is the amount of additional gain the loop can tolerate before oscillation; target PM = 0 dB (critical gain margin)",
+      "B) PM is the difference between the loop phase at the crossover frequency and -180°; it indicates stability margin. Target PM = 45–70° for good stability and fast transient response",
+      "C) PM is the ratio of output voltage ripple to output voltage; target PM = 1% for good regulation",
+      "D) PM is the minimum time between switching transitions; target PM > 100 ns to prevent shoot-through"
+    ],
+    "correct_answer": "B",
+    "explanation": "Phase margin (PM) = 180° + ∠T(jωc), where ∠T(jωc) is the loop gain phase at the crossover frequency ωc. It represents how far the phase is from -180° at the frequency where gain crosses 0 dB — the Bode stability criterion says PM > 0° for stability. PM = 0° means the system is on the verge of oscillation. PM = 45° is generally accepted as minimum for good stability. PM = 60–70° gives excellent stability with minimal overshoot in transient response. PM > 80° indicates an overdamped, sluggish system with unnecessarily low bandwidth. If PM = 30°, the supply will ring significantly during load transients; if PM < 0°, it will oscillate continuously."
+  },
+  {
+    "question": "An optocoupler feedback circuit uses a TL431 shunt regulator with a 2.5V reference. The optocoupler CTR = 100%. If the primary-side controller needs 1 mA of optocoupler phototransistor current to set nominal duty cycle, what optocoupler LED current is required?",
+    "options": [
+      "A) 0.1 mA",
+      "B) 1.0 mA",
+      "C) 10 mA",
+      "D) 100 mA"
+    ],
+    "correct_answer": "B",
+    "explanation": "Optocoupler current transfer ratio (CTR) = IC_phototransistor / IF_LED × 100%. With CTR = 100% = 1.0, the phototransistor collector current equals the LED forward current: IC = CTR × IF = 1.0 × IF. For IC = 1 mA: IF = IC / CTR = 1 mA / 1.0 = 1.0 mA. If CTR = 50%: IF = 1 mA / 0.5 = 2 mA. If CTR = 200%: IF = 0.5 mA. In practice, CTR varies with temperature, LED aging, and operating current — CTR can drop to 20–30% over the device's lifetime. Designs must work at minimum CTR (typically specified after 1000 hours of operation) to ensure adequate feedback under all conditions."
+  },
+  {
+    "question": "What is 'line feedforward' in a voltage-mode controlled buck converter, and what problem does it solve?",
+    "options": [
+      "A) Line feedforward directly connects the input voltage to the output for low-dropout operation",
+      "B) Line feedforward scales the PWM sawtooth amplitude proportionally to the input voltage, so that input voltage changes immediately adjust duty cycle without waiting for output voltage error — dramatically improving line transient response",
+      "C) Line feedforward pre-charges the output capacitor when input voltage is applied to prevent output voltage undershoot during startup",
+      "D) Line feedforward monitors AC line zero crossings to synchronize switching frequency with line frequency, reducing EMI"
+    ],
+    "correct_answer": "B",
+    "explanation": "In standard voltage-mode control, when input voltage Vin changes (e.g., from 12V to 24V), the output voltage briefly rises before the feedback loop detects the error and reduces duty cycle. The delay is set by the loop bandwidth — typically 50–100 µs. Line feedforward scales the PWM ramp amplitude with Vin: Vramp = k × Vin. Since D = Ve/Vramp, when Vin increases, Vramp increases proportionally, immediately reducing D by exactly the right amount to maintain Vout = Vin × D = constant. The output barely deviates from regulation during a line step. This is implemented in some controllers like the LM5020 by sensing the input voltage and modifying the oscillator ramp amplitude."
+  },
+  {
+    "question": "The UCC28180 is a CCM PFC controller. What control strategy does it use to achieve unity power factor?",
+    "options": [
+      "A) Fixed duty cycle control — it maintains a constant D, relying on the boost converter's natural impedance to shape current",
+      "B) Average current-mode control with a multiplier — the multiplier produces a current reference proportional to the instantaneous rectified AC voltage, and the current error amplifier makes actual inductor current track this sinusoidal reference",
+      "C) Hysteretic control — the switch turns on/off when inductor current crosses upper/lower thresholds that track the AC voltage waveform",
+      "D) Voltage-mode control — the outer voltage loop adjusts duty cycle at 120 Hz to shape the input current envelope"
+    ],
+    "correct_answer": "B",
+    "explanation": "The UCC28180 uses average current-mode control with a two-input multiplier. Input 1: the output of the voltage error amplifier (Vea), which represents the required power level. Input 2: the sensed rectified AC line voltage waveform. The multiplier output is Vea × Vrectified_AC, producing a current reference signal that has the shape of the rectified AC sine wave, scaled by the voltage error. The current error amplifier then drives the boost switch to make the actual average inductor current track this reference. Since the reference is sinusoidal, the input current becomes sinusoidal and in phase with the AC line voltage — achieving unity power factor. This approach works in CCM across the full AC cycle and provides excellent harmonic performance."
+  },
+  {
+    "question": "A power supply feedback loop has a Bode plot showing: gain crossover at 50 kHz with loop phase = -110°. What is the phase margin, and is the supply stable?",
+    "options": [
+      "A) PM = -110°; the supply is unstable and will oscillate",
+      "B) PM = 70°; the supply is stable with excellent phase margin",
+      "C) PM = 110°; the supply is stable but overdamped",
+      "D) PM = 250°; calculation error — phase cannot exceed 180°"
+    ],
+    "correct_answer": "B",
+    "explanation": "Phase margin = 180° + phase_at_crossover = 180° + (-110°) = 70°. With PM = 70°, the supply is stable with excellent phase margin — close to the ideal 60–70° target. The supply will have well-damped transient response with minimal overshoot. At the gain crossover frequency (0 dB), the loop phase is -110°, which is 70° away from -180° (the instability boundary). A PM of 70° is generally considered excellent — the supply can accommodate component tolerances, aging, and temperature variation without approaching instability. Supplies with PM > 70° are considered 'over-compensated' (bandwidth sacrificed unnecessarily); PM < 45° indicates marginal stability."
+  }
+]

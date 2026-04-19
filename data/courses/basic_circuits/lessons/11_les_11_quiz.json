@@ -1,0 +1,62 @@
+[
+  {
+    "question": "To find Thevenin voltage, you remove the load and measure open-circuit voltage. Why must the load be removed?",
+    "options": ["A) The load would overheat during measurement", "B) With load connected, current through Rth drops the terminal voltage below Vth", "C) The load changes the Thevenin resistance", "D) Open-circuit voltage increases the source voltage"],
+    "correct_answer": "B",
+    "explanation": "The Thevenin model is Vth in series with Rth. With load → current flows → Rth drops voltage → terminal voltage < Vth. With no load (open circuit) → zero current → zero drop across Rth → full Vth appears at terminals."
+  },
+  {
+    "question": "Thevenin: Vth = 20V, Rth = 5Ω. What is the Norton equivalent?",
+    "options": ["A) In = 4A, Rn = 5Ω", "B) In = 4A, Rn = 20Ω", "C) In = 20A, Rn = 5Ω", "D) In = 0.25A, Rn = 5Ω"],
+    "correct_answer": "A",
+    "explanation": "In = Vth/Rth = 20/5 = 4A. Rn = Rth = 5Ω. The internal resistance is identical in both forms. Verify: Norton open-circuit voltage = In × Rn = 4 × 5 = 20V = Vth. ✓"
+  },
+  {
+    "question": "Thevenin equivalent: Vth = 12V, Rth = 6Ω. For maximum power transfer, what load resistance is needed, and how much power does the load receive?",
+    "options": ["A) RL = 0Ω (short), delivering infinite power", "B) RL = 6Ω, delivering 6W", "C) RL = 12Ω, delivering 4W", "D) RL = 6Ω, delivering 3W"],
+    "correct_answer": "B",
+    "explanation": "Max power transfer: RL = Rth = 6Ω. I = 12/(6+6) = 1A. P_load = I²×RL = 1²×6 = 6W. Note: another 6W dissipates in Rth — 50% efficiency. Max power ≠ max efficiency."
+  },
+  {
+    "question": "When finding Rth, a circuit contains a dependent source. A student turns it off along with the independent sources. What is the consequence?",
+    "options": ["A) No consequence — turn off all sources including dependent", "B) Rth will be wrong — dependent sources must stay active; they represent the circuit's internal behavior", "C) Rth correct for DC but wrong for AC", "D) Dependent source can be turned off only if in a different mesh"],
+    "correct_answer": "B",
+    "explanation": "Only independent sources are turned off for Rth. Dependent sources model physical behavior (e.g., transistor gain) and are part of the circuit. With dependent sources, apply a test voltage Vt at terminals, measure resulting current It: Rth = Vt/It."
+  },
+  {
+    "question": "An amplifier has Rth = 8Ω. Speakers come in 4Ω, 8Ω, and 16Ω. Which gets the most power? Which draws the least current?",
+    "options": ["A) 4Ω gets most power; 16Ω draws least current", "B) 8Ω gets most power; 16Ω draws least current", "C) 16Ω gets most power; 4Ω draws least current", "D) 8Ω gets most power; 4Ω draws least current"],
+    "correct_answer": "B",
+    "explanation": "Max power transfer when RL = Rth = 8Ω. Least current → highest total resistance → 16Ω speaker (I = Vth/(8+16) = minimum). This is why impedance matching matters in audio."
+  },
+  {
+    "question": "The maximum power transfer theorem states that maximum power is delivered to the load when RL equals Rth. What is the power transfer efficiency at this condition?",
+    "options": ["A) 100% — all source power goes to the load", "B) 75%", "C) 50% — half the total power dissipates in Rth", "D) 25%"],
+    "correct_answer": "C",
+    "explanation": "When RL = Rth, equal power dissipates in each. Total power from Vth: P_total = I² × (Rth + RL) = I² × 2Rth. Load power: I² × Rth. Efficiency = 50%. Power systems avoid this condition and run at much higher efficiency. Communication systems accept it to maximize signal strength."
+  },
+  {
+    "question": "To find Rth of a circuit with only independent sources, you:",
+    "options": ["A) Apply a test voltage and measure resulting current", "B) Turn off all independent sources and calculate resistance seen at the terminals by inspection", "C) Measure voltage across the load at two different load values", "D) Add all resistor values in the circuit"],
+    "correct_answer": "B",
+    "explanation": "With only independent sources, turn them all off (V → short, I → open) and calculate equivalent resistance seen looking into the terminals. The remaining passive network is a resistor combination that you simplify with series/parallel rules."
+  },
+  {
+    "question": "A Thevenin equivalent circuit has Vth = 10V and Rth = 4Ω. What current flows when a 6Ω load is connected?",
+    "options": ["A) 2.5 A", "B) 1 A", "C) 1.67 A", "D) 0.6 A"],
+    "correct_answer": "B",
+    "explanation": "I = Vth / (Rth + RL) = 10 / (4+6) = 10/10 = 1A. The Thevenin model reduces any complex circuit to a simple series circuit for load analysis."
+  },
+  {
+    "question": "A Norton equivalent has In = 3A and Rn = 12Ω. What is the open-circuit voltage at the terminals?",
+    "options": ["A) 0.25 V", "B) 4 V", "C) 36 V", "D) 15 V"],
+    "correct_answer": "C",
+    "explanation": "V_oc = In × Rn = 3 × 12 = 36V. This is the Thevenin voltage: Vth = 36V, Rth = 12Ω. When the terminals are open, all Norton current flows through Rn, creating the full open-circuit voltage."
+  },
+  {
+    "question": "Why is the Thevenin equivalent particularly useful for analyzing how a circuit behaves with different loads?",
+    "options": ["A) It makes the circuit nonlinear, allowing more solutions", "B) It reduces any complex network to just Vth and Rth, so load analysis requires solving only a simple two-element circuit", "C) It eliminates all resistance from the original circuit", "D) It only applies when the load is purely resistive"],
+    "correct_answer": "B",
+    "explanation": "Once Vth and Rth are found, connecting any load RL is trivially solved: I = Vth/(Rth+RL), V_load = Vth × RL/(Rth+RL). Without Thevenin, you'd re-solve the full circuit for each new load — impractical for complex networks."
+  }
+]

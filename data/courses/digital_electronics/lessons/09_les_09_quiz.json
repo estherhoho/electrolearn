@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A UART is configured at 115200 baud with 8 data bits, no parity, and 1 stop bit (8N1). What is the duration of one complete frame in microseconds?",
+    "options": ["A) 8.68 μs", "B) 69.4 μs", "C) 86.8 μs", "D) 104.2 μs"],
+    "correct_answer": "C",
+    "explanation": "Bit period = 1/115200 ≈ 8.68 μs. An 8N1 frame has 10 bits total: 1 start + 8 data + 1 stop. Frame duration = 10 × 8.68 μs ≈ 86.8 μs."
+  },
+  {
+    "question": "In a UART 8N1 frame, the START bit is always logic:",
+    "options": ["A) 1 (mark)", "B) 0 (space)", "C) It alternates with each frame", "D) It matches the first data bit"],
+    "correct_answer": "B",
+    "explanation": "The UART idle line sits at logic 1 (mark). The START bit is always logic 0 (space), creating a detectable falling edge that allows the receiver to synchronize its sampling clock. The stop bit(s) return the line to logic 1, restoring the idle state."
+  },
+  {
+    "question": "An SPI peripheral's datasheet specifies CPOL=1, CPHA=1. This means:",
+    "options": ["A) Clock idles low; data sampled on rising edge", "B) Clock idles high; data sampled on falling edge", "C) Clock idles high; data sampled on rising edge", "D) Clock idles low; data sampled on falling edge"],
+    "correct_answer": "C",
+    "explanation": "CPOL=1 means the clock idles HIGH. CPHA=1 means data is sampled on the TRAILING clock edge. When the clock idles high, the first edge is falling (leading) and the second edge is rising (trailing). Therefore: clock idles high, data sampled on the rising edge. This is SPI Mode 3."
+  },
+  {
+    "question": "In an I2C transaction, the slave signals that it successfully received an address byte by:",
+    "options": ["A) Sending a START condition", "B) Pulling SDA low during the 9th clock pulse (ACK)", "C) Toggling the SCL line three times", "D) Sending 0xFF on SDA"],
+    "correct_answer": "B",
+    "explanation": "After receiving each byte, the I2C slave acknowledges by pulling SDA LOW during the 9th clock pulse — this is the ACK (Acknowledge) bit. If no device is at the addressed location, or the device cannot accept data, SDA remains HIGH (NACK — Not Acknowledge), signaling the master to abort."
+  },
+  {
+    "question": "A microcontroller needs to communicate simultaneously with a 2-Mbps ADC, a 400-kbps temperature sensor, and a debug UART console. Which combination of protocols is most appropriate?",
+    "options": ["A) All three on UART at different baud rates", "B) All three on the same I2C bus", "C) ADC on SPI, temperature sensor on I2C, debug console on UART", "D) ADC on UART, the other two on I2C"],
+    "correct_answer": "C",
+    "explanation": "The ADC needs 2 Mbps speed — only SPI can handle this. The temperature sensor runs at 400 kbps and benefits from I2C's 2-wire connection (probably shares the bus with other sensors). The debug console is a natural UART application (point-to-point, long cable possible, readable by a PC). Each protocol is matched to its strength."
+  },
+  {
+    "question": "How many unique 7-bit I2C addresses are theoretically available for device addressing?",
+    "options": ["A) 64", "B) 112", "C) 128", "D) 256"],
+    "correct_answer": "B",
+    "explanation": "The 7-bit address space gives 2^7 = 128 possible codes. However, the I2C specification reserves addresses 0000XXX (general call, etc.) and 1111XXX (for 10-bit addressing extension), leaving 112 usable addresses for standard 7-bit devices."
+  },
+  {
+    "question": "I2C uses open-drain signaling with pull-up resistors. What happens if the pull-up resistor is too large (e.g., 47 kΩ instead of 4.7 kΩ)?",
+    "options": ["A) The bus voltage exceeds the supply rail", "B) Rise times become too slow, causing data errors at higher I2C speeds", "C) Multiple slaves will respond to the same address", "D) The SCL and SDA signals will be inverted"],
+    "correct_answer": "B",
+    "explanation": "Open-drain lines rely on the pull-up resistor to pull the line high when released. A larger resistor creates a longer RC time constant (t_rise = 0.8473 × R × C_bus), slowing the rising edge. If the rise time exceeds the I2C spec (300 ns for fast mode, 1 μs for standard), the receiver missamples the bit level, causing framing and data errors."
+  },
+  {
+    "question": "In SPI communication, the Chip Select (CS#) signal is:",
+    "options": ["A) Driven by the slave to indicate it is ready", "B) A shared bus line that all devices assert simultaneously", "C) An active-low signal driven by the master to select one specific slave", "D) Only used in CPOL=1 mode"],
+    "correct_answer": "C",
+    "explanation": "CS# (Chip Select, also called Slave Select SS#) is an active-low signal driven by the master. Each slave has its own dedicated CS# line. The master asserts (pulls low) the CS# of the slave it wants to communicate with before generating clock pulses. Unselected slaves ignore SCLK and MOSI and do not drive MISO."
+  },
+  {
+    "question": "Two UART-connected devices are experiencing intermittent framing errors. The most likely cause is:",
+    "options": ["A) The pull-up resistors are too small", "B) A baud rate mismatch between the two devices", "C) The SDA line is missing a pull-up", "D) The SPI mode is set incorrectly"],
+    "correct_answer": "B",
+    "explanation": "UART is asynchronous — both sides must use the same baud rate. A baud rate mismatch causes the receiver to sample bits at incorrect times. As the error accumulates over multiple bits per frame, the receiver missamples bits, causing framing errors (invalid stop bit). Even a small mismatch (>2–3%) triggers this problem over an 8–10 bit frame."
+  },
+  {
+    "question": "An I2C master wants to read 2 bytes from a sensor at address 0x68. In the correct order, the transaction includes:",
+    "options": ["A) START, 0x68+Write, ACK, register address, ACK, Repeated START, 0x68+Read, ACK, data byte 1, ACK, data byte 2, NACK, STOP", "B) START, 0x68+Write, ACK, data byte 1, ACK, data byte 2, NACK, STOP", "C) START, 0x68+Read, ACK, data byte 1, ACK, data byte 2, NACK, STOP (no register write needed)", "D) START, 0x68+Write, ACK, 0x68+Read, ACK, data, STOP"],
+    "correct_answer": "A",
+    "explanation": "A typical I2C register-read requires a two-phase transaction: (1) Write phase — START, slave address + W bit, ACK, register address byte, ACK; (2) Read phase — Repeated START (without STOP), slave address + R bit, ACK, read data byte 1 with ACK, read data byte 2 with NACK (signals last byte), STOP. The NACK before STOP tells the slave to stop sending."
+  }
+]

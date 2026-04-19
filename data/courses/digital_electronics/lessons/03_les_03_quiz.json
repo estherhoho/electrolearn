@@ -1,0 +1,62 @@
+[
+  {
+    "question": "For a 3-variable function F(A,B,C), how many minterms are there in total?",
+    "options": ["A) 3", "B) 6", "C) 8", "D) 16"],
+    "correct_answer": "C",
+    "explanation": "For N variables there are 2^N minterms. For 3 variables: 2^3 = 8 minterms (m0 through m7), corresponding to the 8 rows of the truth table."
+  },
+  {
+    "question": "Minterm m5 for a 3-variable function F(A, B, C) is:",
+    "options": ["A) A'BC", "B) AB'C", "C) ABC'", "D) A'B'C"],
+    "correct_answer": "B",
+    "explanation": "Minterm index 5 = binary 101 → A=1, B=0, C=1. Uncomplemented variables appear as-is and complemented variables appear with a prime. So m5 = A·B'·C = AB'C."
+  },
+  {
+    "question": "On a 4-variable K-map, what is the maximum number of cells that a single valid grouping can contain?",
+    "options": ["A) 4", "B) 8", "C) 16", "D) 12"],
+    "correct_answer": "C",
+    "explanation": "A 4-variable K-map has 2^4 = 16 cells total. A group must be a power of 2, so the largest valid group is 16 cells (all 1s). A group of 16 cells would produce the function F = 1 (constant 1), with no variables remaining."
+  },
+  {
+    "question": "A group of 4 adjacent cells on a K-map eliminates how many variables from the product term?",
+    "options": ["A) 1", "B) 2", "C) 3", "D) 4"],
+    "correct_answer": "B",
+    "explanation": "A group of 2^k cells eliminates k variables. For a group of 4 = 2^2 cells, k=2, so 2 variables are eliminated and the resulting product term contains only (N−2) variables for an N-variable K-map."
+  },
+  {
+    "question": "The canonical SOP for the function F = Σm(0, 3, 5, 6) with variables A, B, C is:",
+    "options": ["A) A'B'C' + A'BC + AB'C + ABC'", "B) A'B'C + A'BC' + AB'C' + ABC", "C) (A+B+C)(A+B'+C')(A'+B+C')(A'+B'+C)", "D) A'B'C' + ABC + AB'C' + A'BC"],
+    "correct_answer": "A",
+    "explanation": "m0=A'B'C', m3=A'BC, m5=AB'C, m6=ABC'. Row 0 (000)=A'B'C', row 3 (011)=A'BC, row 5 (101)=AB'C, row 6 (110)=ABC'. Canonical SOP ORs these minterms together."
+  },
+  {
+    "question": "When grouping cells on a K-map, which of the following is a valid group size?",
+    "options": ["A) 3 cells", "B) 5 cells", "C) 6 cells", "D) 8 cells"],
+    "correct_answer": "D",
+    "explanation": "Valid group sizes on a K-map must be powers of 2: 1, 2, 4, 8, 16, etc. Groups of 3, 5, 6, or any non-power-of-2 size are not valid because they cannot be expressed as a single product term."
+  },
+  {
+    "question": "An essential prime implicant is defined as:",
+    "options": ["A) The largest prime implicant on the K-map", "B) A prime implicant that covers at least one minterm not covered by any other prime implicant", "C) A prime implicant that covers all minterms in the function", "D) The first prime implicant found during minimization"],
+    "correct_answer": "B",
+    "explanation": "An essential prime implicant (EPI) covers at least one 1-cell (minterm) that no other prime implicant covers. Because that cell can only be covered by the EPI, it must be included in any minimal cover of the function."
+  },
+  {
+    "question": "Don't care conditions on a K-map (marked X) should be:",
+    "options": ["A) Ignored — only definite 1s should be grouped", "B) Grouped with 1s when doing so creates a larger group, but never covered alone", "C) Always grouped with 1s regardless of size improvement", "D) Converted to 0s before minimization"],
+    "correct_answer": "B",
+    "explanation": "Don't care cells can be treated as either 0 or 1, whichever is more advantageous. They should be included in groups with 1s when doing so increases the group size (reducing the product term). Don't cares should never be included in a group by themselves, as that would force an output assignment for an input that never occurs."
+  },
+  {
+    "question": "A designer minimizes a 4-variable function and obtains F = AB + C'D. This expression has how many levels of logic?",
+    "options": ["A) 1 level (OR only)", "B) 2 levels (AND followed by OR)", "C) 3 levels (AND, OR, AND)", "D) 4 levels (one per variable)"],
+    "correct_answer": "B",
+    "explanation": "F = AB + C'D is in Sum of Products (SOP) form. The AND operations (AB and C'D) form the first level; the OR combining them forms the second level. SOP expressions always result in 2-level logic (plus any inverters for complements)."
+  },
+  {
+    "question": "Which statement correctly describes the relationship between canonical SOP and a minimized SOP?",
+    "options": ["A) They are always identical", "B) The canonical form always has fewer terms", "C) The canonical form is a correct but potentially non-minimal representation that K-map minimization can simplify", "D) The minimized form uses maxterms instead of minterms"],
+    "correct_answer": "C",
+    "explanation": "The canonical SOP lists each minterm (where F=1) as a separate product term. While correct, it is often not minimal — many minterms can be grouped to form shorter product terms. K-map minimization finds these groupings, producing a simpler (fewer terms, fewer literals) SOP expression representing the same function."
+  }
+]

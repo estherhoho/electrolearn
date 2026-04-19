@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What are the two conditions of the Barkhausen criterion for sustained oscillation?",
+    "options": ["A) Total resistance = 0Ω; total capacitance = maximum", "B) Loop gain |A × β| = 1; total phase shift around the loop = 0° (or 360°)", "C) Op-amp gain = ∞; feedback = 0", "D) Frequency = 1/(2πRC); amplitude = supply voltage"],
+    "correct_answer": "B",
+    "explanation": "Barkhausen: (1) Loop gain must be exactly 1 — less means oscillations die, more means they grow until clipping. (2) Phase around the loop must be 0° (360°) at the oscillation frequency — positive feedback at that specific frequency."
+  },
+  {
+    "question": "A Wien bridge oscillator uses R = 10kΩ and C = 10nF. What is the oscillation frequency?",
+    "options": ["A) ~159 Hz", "B) ~1.59 kHz", "C) ~15.9 kHz", "D) ~159 kHz"],
+    "correct_answer": "B",
+    "explanation": "f_0 = 1/(2πRC) = 1/(2π × 10,000 × 10×10⁻⁹) = 1/(628×10⁻⁶) ≈ 1,592 Hz ≈ 1.59 kHz."
+  },
+  {
+    "question": "A Wien bridge oscillator requires op-amp gain = 3. If R_g = 10kΩ, what value of R_f is needed?",
+    "options": ["A) 10 kΩ", "B) 20 kΩ", "C) 30 kΩ", "D) 3.3 kΩ"],
+    "correct_answer": "B",
+    "explanation": "A_v = 1 + R_f/R_g = 3 → R_f/R_g = 2 → R_f = 2 × 10kΩ = 20kΩ. This sets the loop gain to exactly 1 at f_0. In practice, R_f is made slightly adjustable or uses AGC for precise gain = 3."
+  },
+  {
+    "question": "Why does a crystal oscillator maintain much better frequency stability than an LC or RC oscillator?",
+    "options": ["A) Crystals use temperature-compensating resistors", "B) A quartz crystal has an extremely high Q (10,000–100,000) — any deviation from resonance causes a large phase shift that the feedback immediately corrects back to the resonant frequency", "C) Crystal circuits use AGC to maintain amplitude", "D) Crystals are immune to all temperature changes"],
+    "correct_answer": "B",
+    "explanation": "Q measures how sharply frequency determines phase. High Q → steep phase-frequency slope → tiny frequency deviation causes large phase correction → circuit snaps back to exact resonance. LC oscillators have Q ≈ 50–500, making them much less selective about frequency."
+  },
+  {
+    "question": "A 555 timer astable circuit has R_A = 1kΩ, R_B = 10kΩ, C = 100nF. What is the approximate frequency?",
+    "options": ["A) ~6.8 kHz", "B) ~680 Hz", "C) ~68 Hz", "D) ~68 kHz"],
+    "correct_answer": "B",
+    "explanation": "f = 1.44/((R_A + 2×R_B) × C) = 1.44/((1000 + 20,000) × 100×10⁻⁹) = 1.44/(2.1×10⁻³) ≈ 686 Hz ≈ 680Hz."
+  },
+  {
+    "question": "If loop gain > 1 in an oscillator at startup, what happens to the oscillation amplitude?",
+    "options": ["A) It immediately reaches its final stable amplitude", "B) It grows exponentially until the amplifier saturates/clips, which limits amplitude to a stable level", "C) It decreases exponentially and dies out", "D) The frequency shifts to meet the Barkhausen condition"],
+    "correct_answer": "B",
+    "explanation": "Loop gain > 1 means each cycle the amplitude grows. Eventually the amplifier enters a nonlinear regime (saturation or clipping) — this reduces the effective gain back toward 1. The amplitude stabilizes when the average loop gain = 1. This startup-then-limit behavior is how all practical oscillators work."
+  },
+  {
+    "question": "What is the main advantage of a Colpitts oscillator over a Wien bridge for frequencies in the 10–100MHz range?",
+    "options": ["A) Colpitts uses no inductors, making it cheaper", "B) LC tank circuits operate stably at radio frequencies where RC circuits would require impractically small component values and have poor Q", "C) Colpitts provides lower harmonic distortion", "D) Wien bridge cannot generate square waves but Colpitts can"],
+    "correct_answer": "B",
+    "explanation": "At 100MHz, a Wien bridge would need RC ≈ 1.6ns → R = 10Ω, C = 160pF or R = 160Ω, C = 10pF — impractical and sensitive to parasitics. LC oscillators use inductors and capacitors whose resonance is naturally in the MHz–GHz range with high Q, making them the standard for RF frequency generation."
+  },
+  {
+    "question": "The 32.768kHz crystal used in watches has a specific frequency. Why was 32,768Hz chosen?",
+    "options": ["A) It is the resonant frequency of quartz at room temperature", "B) 32,768 = 2^15 — dividing by 2 fifteen times gives exactly 1Hz for the seconds display", "C) It falls in a frequency range where crystals are most stable", "D) It was standardized by the IEEE for all clock applications"],
+    "correct_answer": "B",
+    "explanation": "32,768 Hz = 2^15. A simple chain of 15 binary flip-flop dividers reduces this to exactly 1Hz. Simple, reliable, and requires no complex frequency division. This is why virtually every RTC (real-time clock) and digital watch uses this specific crystal frequency."
+  },
+  {
+    "question": "To convert a square wave into a triangle wave using an op-amp circuit, which function do you apply?",
+    "options": ["A) Differentiation — the derivative of a square wave gives impulses at the transitions", "B) Integration — the integral of a constant (each half-cycle of a square) is a linear ramp, producing a triangle", "C) Summation — add multiple harmonic square waves together", "D) Rectification — convert negative half-cycles to positive"],
+    "correct_answer": "B",
+    "explanation": "An op-amp integrator integrates a square wave: ∫(constant) = linear ramp. The positive half-cycle integrates to a rising ramp; the negative half-cycle integrates to a falling ramp — producing a triangle wave. This is a key building block in function generators."
+  },
+  {
+    "question": "An OCXO (oven-controlled crystal oscillator) maintains the crystal at 75°C regardless of ambient temperature. What problem does this solve?",
+    "options": ["A) Prevents the crystal from aging and changing frequency", "B) Even low-drift AT-cut crystals have temperature sensitivity — holding temperature constant eliminates temperature-induced frequency drift, achieving <0.01ppm stability", "C) Reduces the crystal's Q factor to prevent oscillation at harmonics", "D) Prevents condensation from changing the crystal's parasitic capacitance"],
+    "correct_answer": "B",
+    "explanation": "AT-cut crystals have minimum temperature sensitivity near 25°C, but still drift with temperature. An oven stabilizes the crystal at one temperature point on its curve (usually 75–85°C, above ambient), eliminating all thermal drift. OCXOs achieve <0.01ppm — used in GPS receivers, precision test equipment, and telecommunications."
+  }
+]

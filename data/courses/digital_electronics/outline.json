@@ -1,0 +1,386 @@
+{
+  "subject": "Digital Electronics",
+  "description": "A comprehensive course on digital electronics for working engineers and students. Covers number systems, logic design, sequential circuits, memory, programmable logic, communication interfaces, and digital signal processing fundamentals.",
+  "difficulty": "intermediate",
+  "estimated_total_hours": 15,
+  "modules": [
+    {
+      "id": "mod_01",
+      "title": "Number Systems and Logic",
+      "description": "The mathematical foundations of digital systems: number representations, logic gates, and combinational circuit design methods.",
+      "lessons": [
+        {
+          "id": "les_01",
+          "title": "Number Systems and Binary Arithmetic",
+          "description": "Binary, hexadecimal, and octal number systems; arithmetic operations; two's complement; and BCD encoding.",
+          "file": "lessons/01_les_01.md",
+          "duration_minutes": 45,
+          "difficulty": "beginner",
+          "prerequisites": [],
+          "learning_objectives": [
+            "Convert numbers between binary, octal, decimal, and hexadecimal bases",
+            "Perform binary addition, subtraction using two's complement",
+            "Explain the purpose of BCD encoding and where it is used",
+            "Identify overflow conditions in fixed-width binary arithmetic"
+          ],
+          "key_concepts": ["binary", "hexadecimal", "octal", "two's complement", "BCD", "overflow", "sign bit", "number base conversion"],
+          "practical_application": "Reading memory addresses in debuggers, interpreting CPU registers, and understanding file format specifications",
+          "resources": [
+            {
+              "title": "Number Systems - All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-1/numbers-and-symbols/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter covering all common digital number systems",
+              "is_primary": true
+            },
+            {
+              "title": "Binary Arithmetic - Khan Academy",
+              "url": "https://www.khanacademy.org/computing/computers-and-internet/xcae6f4a7ff015e7d:digital-information/xcae6f4a7ff015e7d:binary-numbers/a/bits-and-binary",
+              "source": "Khan Academy",
+              "type": "article",
+              "description": "Accessible introduction to binary numbers and arithmetic",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_02",
+          "title": "Logic Gates and Boolean Algebra",
+          "description": "AND, OR, NOT, NAND, NOR, and XOR gates; Boolean algebra laws; De Morgan's theorems; and truth table analysis.",
+          "file": "lessons/02_les_02.md",
+          "duration_minutes": 45,
+          "difficulty": "beginner",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "Construct truth tables for all basic logic gates and compound expressions",
+            "Apply Boolean algebra laws to simplify logic expressions",
+            "Apply De Morgan's theorems to convert between gate types",
+            "Explain why NAND and NOR gates are called universal gates"
+          ],
+          "key_concepts": ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "Boolean algebra", "De Morgan's theorem", "truth table", "universal gate"],
+          "practical_application": "Designing digital comparators, parity generators, and any combinational control logic",
+          "resources": [
+            {
+              "title": "Logic Gates - SparkFun Learn",
+              "url": "https://learn.sparkfun.com/tutorials/logicblocks-experiment-guide/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Hands-on introduction to logic gates with physical examples",
+              "is_primary": true
+            },
+            {
+              "title": "Boolean Algebra - Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/boolean/bool_1.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Detailed Boolean algebra tutorial with worked simplification examples",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_03",
+          "title": "Combinational Logic Design",
+          "description": "Sum-of-products and product-of-sums forms, Karnaugh maps for minimization, and minterms and maxterms.",
+          "file": "lessons/03_les_03.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Write a logic expression in canonical SOP and POS forms",
+            "Use a Karnaugh map to minimize a logic function with up to 4 variables",
+            "Identify and group prime implicants on a K-map",
+            "Implement a minimized function using NAND-only or NOR-only gates"
+          ],
+          "key_concepts": ["SOP", "POS", "minterm", "maxterm", "Karnaugh map", "prime implicant", "don't care", "logic minimization"],
+          "practical_application": "Minimizing the gate count in a custom address decoder or control logic block to reduce power and silicon area",
+          "resources": [
+            {
+              "title": "Karnaugh Maps - All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-8/introduction-karnaugh-mapping/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Step-by-step Karnaugh map tutorial with worked examples up to 4 variables",
+              "is_primary": true
+            },
+            {
+              "title": "Logic Minimization - Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/boolean/karnaugh-map.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Visual guide to K-map grouping and prime implicant selection",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_02",
+      "title": "Sequential Logic",
+      "description": "Memory elements, counters, shift registers, and finite state machines — circuits whose outputs depend on both current inputs and past history.",
+      "lessons": [
+        {
+          "id": "les_04",
+          "title": "Flip-Flops and Latches",
+          "description": "SR, D, JK, and T flip-flop operation; setup and hold time constraints; edge-triggered vs level-sensitive behavior.",
+          "file": "lessons/04_les_04.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Explain the difference between a latch and a flip-flop",
+            "Describe the operation of SR, D, JK, and T flip-flops using characteristic tables",
+            "Define setup time, hold time, and propagation delay and explain their importance",
+            "Identify metastability and explain how it arises in synchronous systems"
+          ],
+          "key_concepts": ["latch", "flip-flop", "SR latch", "D flip-flop", "JK flip-flop", "T flip-flop", "setup time", "hold time", "edge-triggered", "metastability"],
+          "practical_application": "Sampling a signal from a pushbutton or external sensor safely into a clocked digital system",
+          "resources": [
+            {
+              "title": "Flip-Flops - Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/sequential/seq_1.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive flip-flop tutorial covering all major types with timing diagrams",
+              "is_primary": true
+            },
+            {
+              "title": "Sequential Logic - All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-10/s-r-latch/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter on latches and flip-flops with truth tables",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_05",
+          "title": "Counters and Shift Registers",
+          "description": "Ripple and synchronous counters, ring counters, and serial/parallel shift register configurations.",
+          "file": "lessons/05_les_05.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Explain the difference between ripple (asynchronous) and synchronous counters",
+            "Design a 4-bit synchronous up-counter using JK flip-flops",
+            "Explain SIPO, PISO, SISO, and PIPO shift register configurations",
+            "Describe a ring counter and a Johnson counter and their output patterns"
+          ],
+          "key_concepts": ["ripple counter", "synchronous counter", "modulo-N counter", "ring counter", "Johnson counter", "SIPO", "PISO", "shift register", "clock skew"],
+          "practical_application": "Generating a sequential LED pattern using a ring counter or reading a serial sensor using a SIPO shift register",
+          "resources": [
+            {
+              "title": "Digital Counters - Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/counter/count_1.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Complete counter tutorial covering ripple, synchronous, and ring counters",
+              "is_primary": true
+            },
+            {
+              "title": "Shift Registers - Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/sequential/seq_5.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Shift register types and configurations with waveform diagrams",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_06",
+          "title": "Finite State Machines",
+          "description": "Moore and Mealy machine models, state diagrams, state tables, state encoding, and a practical traffic-light controller example.",
+          "file": "lessons/06_les_06.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Distinguish between Moore and Mealy FSM models",
+            "Convert a word description of sequential behavior into a state diagram",
+            "Derive a state table and next-state logic from a state diagram",
+            "Implement an FSM in hardware using flip-flops and combinational logic"
+          ],
+          "key_concepts": ["FSM", "Moore machine", "Mealy machine", "state diagram", "state table", "next-state logic", "output logic", "state encoding", "one-hot encoding"],
+          "practical_application": "Designing a traffic light controller, vending machine controller, or UART transmitter state machine",
+          "resources": [
+            {
+              "title": "Finite State Machines - All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-11/finite-state-machines/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter on FSM theory with Moore and Mealy examples",
+              "is_primary": true
+            },
+            {
+              "title": "State Machines - NANDLAND",
+              "url": "https://nandland.com/state-machine/",
+              "source": "NANDLAND",
+              "type": "tutorial",
+              "description": "Practical FSM design guide with HDL implementation examples",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_03",
+      "title": "Memory and Programmable Logic",
+      "description": "Memory technologies, memory system architecture, and the evolution from discrete logic to programmable devices like CPLDs and FPGAs.",
+      "lessons": [
+        {
+          "id": "les_07",
+          "title": "Memory Types",
+          "description": "SRAM, DRAM, Flash, and EEPROM architectures; address and data bus sizing; byte-enable signals; and memory maps.",
+          "file": "lessons/07_les_07.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Explain the cell structure and read/write operation of SRAM and DRAM",
+            "Compare Flash, EEPROM, and ROM in terms of write cycles and endurance",
+            "Calculate address bus width for a given memory size",
+            "Interpret a simple memory map for a microcontroller system"
+          ],
+          "key_concepts": ["SRAM", "DRAM", "Flash", "EEPROM", "ROM", "address bus", "data bus", "byte-enable", "memory map", "refresh cycle", "wear leveling"],
+          "practical_application": "Selecting the right memory type for a data logger (Flash for storage, SRAM for working variables) and sizing the address bus",
+          "resources": [
+            {
+              "title": "Types of Memory - Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/memory/mem_1.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Overview of semiconductor memory types and their characteristics",
+              "is_primary": true
+            },
+            {
+              "title": "Memory Hierarchy - All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/digital/chpt-16/read-only-memory/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter on ROM, RAM, and memory system design",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_08",
+          "title": "Programmable Logic: CPLD and FPGA",
+          "description": "Look-up tables, configurable logic blocks, routing resources, HDL introduction, and Verilog vs VHDL comparison.",
+          "file": "lessons/08_les_08.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_03", "les_07"],
+          "learning_objectives": [
+            "Explain how a look-up table (LUT) implements any combinational logic function",
+            "Describe the CLB, IOB, and routing fabric of a typical FPGA",
+            "Compare CPLD and FPGA architectures and when to use each",
+            "Read and understand a basic Verilog module implementing a counter"
+          ],
+          "key_concepts": ["LUT", "CLB", "IOB", "routing", "FPGA", "CPLD", "HDL", "Verilog", "VHDL", "synthesis", "place and route", "bitstream"],
+          "practical_application": "Prototyping a custom digital interface on an FPGA development board instead of ordering a custom ASIC",
+          "resources": [
+            {
+              "title": "FPGA Fundamentals - NANDLAND",
+              "url": "https://nandland.com/fpga-101/",
+              "source": "NANDLAND",
+              "type": "tutorial",
+              "description": "Beginner-friendly FPGA introduction with Verilog code examples",
+              "is_primary": true
+            },
+            {
+              "title": "Intro to FPGAs - SparkFun Learn",
+              "url": "https://learn.sparkfun.com/tutorials/programming-an-fpga/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical FPGA programming guide covering toolchain and first project",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_04",
+      "title": "Digital Communication Interfaces",
+      "description": "Serial communication protocols used in embedded systems and an introduction to digital signal processing concepts.",
+      "lessons": [
+        {
+          "id": "les_09",
+          "title": "Serial Protocols: UART, SPI, I2C",
+          "description": "Baud rate, start/stop bits, master/slave topology, clock polarity, and practical wiring and configuration for each protocol.",
+          "file": "lessons/09_les_09.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Explain UART framing including start bit, data bits, parity, and stop bits",
+            "Configure SPI clock polarity (CPOL) and clock phase (CPHA) for a given device",
+            "Describe I2C address arbitration and the role of ACK/NACK bits",
+            "Choose the appropriate protocol based on speed, device count, and pin count requirements"
+          ],
+          "key_concepts": ["UART", "SPI", "I2C", "baud rate", "start bit", "stop bit", "CPOL", "CPHA", "master", "slave", "ACK", "NACK", "pull-up resistor", "open-drain"],
+          "practical_application": "Connecting a microcontroller to an accelerometer (SPI), an RTC clock (I2C), and a GPS module (UART) simultaneously",
+          "resources": [
+            {
+              "title": "Serial Communication - SparkFun Learn",
+              "url": "https://learn.sparkfun.com/tutorials/serial-communication/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Comprehensive guide to UART, SPI, and I2C protocols with wiring diagrams",
+              "is_primary": true
+            },
+            {
+              "title": "I2C - NXP Application Note",
+              "url": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf",
+              "source": "NXP Semiconductors",
+              "type": "article",
+              "description": "Official I2C specification document — the authoritative reference",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_10",
+          "title": "Digital Signal Processing Basics",
+          "description": "Nyquist-Shannon sampling theorem in the DSP context, FIR and IIR filter structures, FFT fundamentals, and fixed-point vs floating-point arithmetic.",
+          "file": "lessons/10_les_10.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "State the Nyquist sampling theorem and explain aliasing with a concrete example",
+            "Compare FIR and IIR filter structures in terms of stability and phase response",
+            "Explain what the FFT computes and how bin frequency resolution is determined",
+            "Explain fixed-point scaling, Q format, and why overflow must be managed"
+          ],
+          "key_concepts": ["sampling theorem", "Nyquist rate", "aliasing", "anti-aliasing filter", "FIR", "IIR", "convolution", "FFT", "DFT", "frequency bin", "fixed-point", "Q format", "floating-point"],
+          "practical_application": "Implementing a real-time audio equalizer on a DSP microcontroller using FIR filters and displaying the frequency spectrum with an FFT",
+          "resources": [
+            {
+              "title": "The Scientist and Engineer's Guide to DSP",
+              "url": "https://www.dspguide.com/pdfbook.htm",
+              "source": "DSP Guide",
+              "type": "textbook",
+              "description": "Free comprehensive DSP textbook covering sampling, filters, and FFT in accessible language",
+              "is_primary": true
+            },
+            {
+              "title": "DSP Concepts - All About Circuits",
+              "url": "https://www.allaboutcircuits.com/technical-articles/an-introduction-to-digital-signal-processing/",
+              "source": "All About Circuits",
+              "type": "article",
+              "description": "Accessible DSP introduction with practical embedded system context",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

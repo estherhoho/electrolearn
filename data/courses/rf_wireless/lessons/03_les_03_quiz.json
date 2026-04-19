@@ -1,0 +1,112 @@
+[
+  {
+    "question": "A half-wave dipole has a gain of approximately:",
+    "options": [
+      "A) 0 dBi",
+      "B) 2.15 dBi",
+      "C) 5.15 dBi",
+      "D) 10 dBi"
+    ],
+    "correct_answer": "B",
+    "explanation": "A half-wave dipole has a directivity of 1.64 (linear), which equals 10·log₁₀(1.64) ≈ 2.15 dBi. This is the reference for dBd (decibels over dipole): by definition, a half-wave dipole has 0 dBd = 2.15 dBi. A lossless quarter-wave monopole over a perfect ground plane has approximately twice the directivity, giving ~5.15 dBi."
+  },
+  {
+    "question": "Which antenna type is most suitable for a GPS receiver requiring reception from satellites across the sky dome?",
+    "options": [
+      "A) High-gain Yagi antenna",
+      "B) Half-wave dipole (vertical polarization)",
+      "C) Right-hand circularly polarized (RHCP) patch antenna",
+      "D) Loop antenna (horizontal polarization)"
+    ],
+    "correct_answer": "C",
+    "explanation": "GPS satellites transmit RHCP signals, and a receiving RHCP patch antenna maintains good polarization match across all satellite elevations. A Yagi has too narrow a beam to cover the sky dome without mechanical steering. A vertically polarized dipole would suffer ~3 dB average polarization mismatch loss vs. RHCP, and poor sensitivity at low elevation angles. Ceramic RHCP patch antennas (25×25×4 mm) are the standard GPS receiver antenna."
+  },
+  {
+    "question": "What is the relationship between antenna gain (G) and directivity (D)?",
+    "options": [
+      "A) G = D always (gain and directivity are identical)",
+      "B) G = η × D where η is the radiation efficiency (0 ≤ η ≤ 1)",
+      "C) G = D / η where η is the radiation efficiency",
+      "D) G = D + 2.15 dB"
+    ],
+    "correct_answer": "B",
+    "explanation": "Gain G = η × D, where η (radiation efficiency) accounts for ohmic losses in the antenna conductors and matching network. For a lossless antenna, η = 1 and G = D. In practice, small chip antennas may have η = 40–70% (–4 to –1.5 dB efficiency). For a well-designed dipole or monopole, η approaches 90–95%. This distinction matters because directivity is a geometry property while gain is what actually affects link performance."
+  },
+  {
+    "question": "A transmit antenna is vertically polarized and the receive antenna is horizontally polarized. What is the polarization loss factor (PLF)?",
+    "options": [
+      "A) PLF = 1 (0 dB) — no loss",
+      "B) PLF = 0.5 (–3 dB)",
+      "C) PLF = 0 (–∞ dB) — theoretically no signal",
+      "D) PLF = 0.707 (–1.5 dB)"
+    ],
+    "correct_answer": "C",
+    "explanation": "PLF = |â_t · â_r|² where â_t and â_r are unit vectors of TX and RX polarizations. For orthogonal linear polarizations (vertical vs. horizontal), the dot product is zero: PLF = 0, meaning theoretically no power is transferred. In practice, 20–30 dB of isolation is achieved due to multipath reflections that partially randomize polarization. This is a common cause of field installation failures when directional antennas are mounted with incorrect orientation."
+  },
+  {
+    "question": "The 3 dB beamwidth of a half-wave dipole in the E-plane is approximately:",
+    "options": [
+      "A) 30°",
+      "B) 78°",
+      "C) 120°",
+      "D) 360°"
+    ],
+    "correct_answer": "B",
+    "explanation": "The half-power beamwidth (HPBW) of a half-wave dipole in the E-plane (elevation plane containing the dipole axis) is approximately 78°. The H-plane (azimuth) pattern is omnidirectional (360°). This relatively wide E-plane beamwidth means the dipole can serve targets across a wide elevation range, making it useful for terrestrial communications where the exact angle of arrival varies."
+  },
+  {
+    "question": "An antenna has a gain of 10 dBi. What is its effective aperture A_eff at 2.4 GHz?",
+    "options": [
+      "A) 12.1 cm²",
+      "B) 23.5 cm²",
+      "C) 48.4 cm²",
+      "D) 122 cm²"
+    ],
+    "correct_answer": "A",
+    "explanation": "A_eff = G·λ²/(4π). At 2.4 GHz: λ = c/f = 3×10⁸/2.4×10⁹ = 0.125 m. G = 10 dBi = 10 (linear). A_eff = 10 × (0.125)² / (4π) = 10 × 0.015625 / 12.566 = 0.001243 m² = 12.43 cm² ≈ 12.1 cm². Effective aperture (also called capture area) links antenna gain to the physical area that intercepts incoming power from a plane wave. The Friis equation can be written as P_r = P_t × G_t × A_eff_r / (4πd²), which directly uses effective aperture on the receive side."
+  },
+  {
+    "question": "Which of the following best describes the radiation pattern of a half-wave dipole?",
+    "options": [
+      "A) Omnidirectional in all directions (like an isotropic radiator)",
+      "B) Omnidirectional in the plane perpendicular to the dipole axis, with a figure-8 pattern in the plane containing the axis",
+      "C) Highly directional along the dipole axis",
+      "D) Uniform in elevation, narrow in azimuth"
+    ],
+    "correct_answer": "B",
+    "explanation": "A half-wave dipole is omnidirectional in the azimuth (H-plane), meaning it radiates equally in all directions around the wire axis. In elevation (E-plane), the pattern is figure-8 shaped — maximum radiation is broadside (perpendicular to the wire), and radiation drops to zero along the wire axis. This is why dipole antennas are mounted vertically for uniform azimuth coverage in wireless infrastructure."
+  },
+  {
+    "question": "A Yagi antenna with 5 elements has approximately 9 dBi gain. A 10-element Yagi has approximately 12 dBi. This doubling of elements adds approximately:",
+    "options": [
+      "A) 3 dB of gain (consistent with doubling the elements)",
+      "B) 6 dB of gain",
+      "C) 9 dB of gain",
+      "D) 1 dB of gain"
+    ],
+    "correct_answer": "A",
+    "explanation": "Doubling the number of antenna elements (aperture area) increases gain by approximately 3 dB, following G ∝ 10·log₁₀(N). This is a fundamental result from aperture theory. In practice, the gain increase per additional Yagi director diminishes — early directors contribute more gain per element than later ones. To double the gain (3 dB), you roughly need to double the boom length and number of elements."
+  },
+  {
+    "question": "What is the minimum recommended PCB clearance zone (keepout area) around a chip antenna for 2.4 GHz?",
+    "options": [
+      "A) No clearance needed — chip antennas are self-contained",
+      "B) 1 mm clearance on all sides",
+      "C) Follow the manufacturer's datasheet clearance specification (typically 5–15 mm)",
+      "D) Exactly λ/2 = 6.1 cm clearance"
+    ],
+    "correct_answer": "C",
+    "explanation": "Chip antenna manufacturers specify a mandatory copper-free clearance zone in their datasheet reference layouts. For 2.4 GHz chip antennas, this is typically 5–15 mm from the antenna edges, with specific guidance on which sides require clearance. Extending the ground plane into this keepout zone detunes the antenna, shifting resonant frequency and reducing efficiency — often the cause of poor WiFi/BLE range in maker projects using modules like the ESP32-WROOM."
+  },
+  {
+    "question": "What does the front-to-back ratio of a Yagi antenna specify?",
+    "options": [
+      "A) The ratio of gain in the main lobe to gain in the 90° direction",
+      "B) The ratio of gain in the main lobe to gain in the exactly opposite (180°) direction, in dB",
+      "C) The ratio of the antenna's bandwidth to its center frequency",
+      "D) The ratio of radiated power to accepted power"
+    ],
+    "correct_answer": "B",
+    "explanation": "Front-to-back ratio (F/B) = G_front(dBi) – G_rear(dBi), where rear is the direction exactly opposite the main lobe (180°). A high F/B ratio (> 20 dB) means the antenna strongly rejects interferers from behind, which is critical for point-to-point WiFi bridges, amateur radio, and directional cellular antennas. A typical 5-element Yagi achieves 15–20 dB F/B ratio."
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "question": "Which WiFi standard first introduced MU-MIMO (Multi-User MIMO)?",
+    "options": [
+      "A) 802.11n (WiFi 4)",
+      "B) 802.11ac (WiFi 5)",
+      "C) 802.11ax (WiFi 6)",
+      "D) 802.11g"
+    ],
+    "correct_answer": "B",
+    "explanation": "MU-MIMO (Multi-User Multiple Input Multiple Output) was introduced in 802.11ac (WiFi 5), allowing an access point to simultaneously transmit to multiple clients using spatial multiplexing. 802.11n introduced SU-MIMO (Single-User MIMO) — one stream with multiple antennas for diversity gain. WiFi 6 (802.11ax) extended MU-MIMO to both downlink and uplink directions and increased maximum streams to 8×8, while also introducing OFDMA for further multi-user efficiency."
+  },
+  {
+    "question": "The 2.4 GHz WiFi band has how many non-overlapping 20 MHz channels in the US?",
+    "options": [
+      "A) 1",
+      "B) 3",
+      "C) 11",
+      "D) 14"
+    ],
+    "correct_answer": "B",
+    "explanation": "The 2.4 GHz WiFi band (2.400–2.4835 GHz) contains 11 channels (US) or 13 channels (Europe) with 5 MHz spacing, but only 3 are non-overlapping when using 20 MHz channel width: channels 1 (2.412 GHz), 6 (2.437 GHz), and 11 (2.462 GHz). Each is separated by 25 MHz (5 channels × 5 MHz), sufficient to prevent adjacent-channel interference. This limited number of non-overlapping channels causes congestion in dense deployments — a key driver for 5 GHz and 6 GHz WiFi adoption."
+  },
+  {
+    "question": "Bluetooth Low Energy (BLE) uses how many 2 MHz-wide channels?",
+    "options": [
+      "A) 3",
+      "B) 14",
+      "C) 40",
+      "D) 79"
+    ],
+    "correct_answer": "C",
+    "explanation": "BLE uses 40 channels with 2 MHz spacing across 2.4–2.4835 GHz: 3 advertising channels (37, 38, 39 — fixed at 2.402, 2.426, and 2.480 GHz to minimize overlap with 2.4 GHz WiFi channels 1, 6, 11) and 37 data channels. Bluetooth Classic uses 79 channels with 1 MHz spacing. The wider 2 MHz BLE channels improve coexistence with other 2.4 GHz devices by reducing the number of channels that can collide."
+  },
+  {
+    "question": "LoRa achieves exceptional receiver sensitivity (–137 dBm at SF12) primarily because:",
+    "options": [
+      "A) It uses a very low noise amplifier with NF = 0 dB",
+      "B) Chirp spread spectrum processing gain allows detection below the thermal noise floor",
+      "C) It operates at very low frequencies (< 100 MHz)",
+      "D) It uses high-power transmitters (> 100 W)"
+    ],
+    "correct_answer": "B",
+    "explanation": "LoRa's chirp spread spectrum (CSS) modulation provides significant processing gain — the signal is spread across many chips per symbol. At SF12 with 125 kHz bandwidth, each symbol consists of 2^12 = 4096 chips, providing approximately 20 dB of processing gain. This allows the receiver's correlator to detect signals buried 15–20 dB below the noise floor, achieving –137 dBm sensitivity despite a receiver noise figure of ~6 dB. The thermal noise floor at 125 kHz is –174 + 51 ≈ –123 dBm; the additional 14 dB is the processing gain."
+  },
+  {
+    "question": "What key WiFi 6 (802.11ax) feature allows multiple devices to share a single OFDM transmission period?",
+    "options": [
+      "A) MU-MIMO",
+      "B) OFDMA (Orthogonal Frequency Division Multiple Access)",
+      "C) TWT (Target Wake Time)",
+      "D) BSS Coloring"
+    ],
+    "correct_answer": "B",
+    "explanation": "OFDMA divides the available OFDM subcarriers into Resource Units (RUs) that can be assigned to different users simultaneously. For example, in a 20 MHz channel with 256 subcarriers, the AP can simultaneously serve 9 users, each assigned a subset of subcarriers. This dramatically reduces latency and overhead in dense environments compared to WiFi 5's TDMA approach where only one user transmits at a time. OFDMA is borrowed from LTE/5G technology and is WiFi 6's most important innovation for dense deployments."
+  },
+  {
+    "question": "5G NR mmWave (FR2) at 28 GHz is best suited for which deployment scenario?",
+    "options": [
+      "A) Wide-area rural coverage (50+ km radius)",
+      "B) Urban area macrocell coverage (1–3 km radius)",
+      "C) Dense urban hotspot coverage (100–300 m radius) with very high throughput",
+      "D) Indoor home WiFi replacement at all distances"
+    ],
+    "correct_answer": "C",
+    "explanation": "5G FR2 (mmWave) suffers from high free-space path loss (~105 dB at 28 GHz, 100 m) and severe attenuation through walls and by rain. It requires line-of-sight or near-LOS deployment with small cells every 100–300 m, and relies on massive MIMO beamforming (64–256 elements) to overcome the path loss. In return, it offers hundreds of MHz of bandwidth for Gbps throughput. It is not suitable for wide-area coverage — that role belongs to FR1 sub-6 GHz bands."
+  },
+  {
+    "question": "Zigbee and Thread both use which physical and MAC layer standard?",
+    "options": [
+      "A) IEEE 802.11 (WiFi)",
+      "B) IEEE 802.15.1 (Bluetooth)",
+      "C) IEEE 802.15.4",
+      "D) IEEE 802.16 (WiMAX)"
+    ],
+    "correct_answer": "C",
+    "explanation": "Both Zigbee and Thread build on the IEEE 802.15.4 PHY and MAC layers. IEEE 802.15.4 defines the radio (DSSS O-QPSK at 250 kbps in the 2.4 GHz band), frame format, and basic CSMA/CA medium access. Zigbee and Thread add their own network layers (mesh routing, security, application profiles) on top. Matter — the smart home interoperability standard from Apple, Google, Amazon, and others — supports both Thread (802.15.4) and WiFi as transport layers."
+  },
+  {
+    "question": "What is the maximum theoretical data rate of 802.11ac (WiFi 5) in the 5 GHz band with 80 MHz channel width and 3 spatial streams?",
+    "options": [
+      "A) 54 Mbps",
+      "B) 450 Mbps",
+      "C) 1.3 Gbps",
+      "D) 3.47 Gbps"
+    ],
+    "correct_answer": "C",
+    "explanation": "802.11ac with 80 MHz channel width, 256-QAM (MCS 9, rate 5/6), and 3 spatial streams: Each stream at 80 MHz achieves 433.3 Mbps; 3 streams = 3 × 433.3 = 1300 Mbps ≈ 1.3 Gbps. With 160 MHz channel width and 4 streams, the theoretical max is 3.47 Gbps. Note these are PHY-layer peak rates; real-world application throughput is 40–60% of this due to MAC overhead, CSMA/CA backoff, and channel impairments."
+  },
+  {
+    "question": "LoRaWAN Class A devices are characterized by:",
+    "options": [
+      "A) Always-on receive mode for minimum latency downlink",
+      "B) Scheduled downlink windows based on gateway beacons",
+      "C) Uplink-initiated only, with two short receive windows after each uplink — lowest power consumption",
+      "D) Full-duplex simultaneous transmit and receive"
+    ],
+    "correct_answer": "C",
+    "explanation": "LoRaWAN Class A devices initiate all communication — the end node transmits an uplink when it has data, then opens two short receive windows (RX1 after 1 second, RX2 after 2 seconds) to allow any pending downlink from the network server. Outside these windows, the receiver is off. This gives Class A the lowest possible power consumption — critical for battery-powered sensors. Class B adds scheduled receive windows; Class C keeps the receiver always-on for minimal downlink latency at the cost of continuous current draw."
+  },
+  {
+    "question": "Which Bluetooth PHY mode provides the longest range in BLE 5.0?",
+    "options": [
+      "A) LE1M (1 Mbps)",
+      "B) LE2M (2 Mbps)",
+      "C) LE Coded S=8 (125 kbps) — long range mode",
+      "D) Classic Bluetooth BR (Basic Rate, 1 Mbps)"
+    ],
+    "correct_answer": "C",
+    "explanation": "BLE 5.0 Coded PHY with S=8 (coded at 1/8 rate, 125 kbps effective data rate) uses FEC (forward error correction) with 8× redundancy to achieve approximately 4 dB improved sensitivity compared to LE1M. This translates to roughly 4× the range in free space (since 6 dB extra link margin ≈ 2× range, and 4 dB ≈ 1.6×). Practical measurements show 300–400 m outdoors LOS for Coded PHY vs. 100 m for LE1M. The trade-off is 8× lower data rate (125 kbps vs. 1 Mbps)."
+  }
+]

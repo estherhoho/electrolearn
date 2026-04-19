@@ -1,0 +1,576 @@
+{
+  "subject": "Basic Circuits",
+  "description": "Fundamental circuit theory for working professionals. Learn voltage, current, resistance, circuit laws, passive components, AC/DC theory, and circuit analysis techniques.",
+  "difficulty": "beginner",
+  "estimated_total_hours": 12,
+  "modules": [
+    {
+      "id": "mod_01",
+      "title": "Foundations of Electricity",
+      "description": "Core electrical quantities and the fundamental law that relates them.",
+      "lessons": [
+        {
+          "id": "les_01",
+          "title": "Voltage, Current, and Resistance",
+          "description": "The three fundamental quantities in electronics: what they are, how to measure them, and how they relate.",
+          "file": "lessons/01_les_01.md",
+          "duration_minutes": 30,
+          "difficulty": "beginner",
+          "prerequisites": [],
+          "learning_objectives": [
+            "Define voltage, current, and resistance",
+            "Explain the water pipe analogy",
+            "Distinguish conductors from insulators",
+            "Use a multimeter to measure V, I, and R"
+          ],
+          "key_concepts": ["voltage", "current", "resistance", "conductors", "insulators", "multimeter"],
+          "practical_application": "Understanding what your multimeter readings mean when troubleshooting any electronic device",
+          "resources": [
+            {
+              "title": "Voltage, Current, Resistance, and Ohm's Law",
+              "url": "https://learn.sparkfun.com/tutorials/voltage-current-resistance-and-ohms-law/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Excellent beginner tutorial with clear diagrams, water flow analogies, and a hands-on LED experiment",
+              "is_primary": true
+            },
+            {
+              "title": "Basic Electrical Quantities: Current, Voltage, Power",
+              "url": "https://www.khanacademy.org/science/physics/circuits-topic/circuits-resistance/a/ee-voltage-and-current",
+              "source": "Khan Academy",
+              "type": "article",
+              "description": "Well-structured article with interactive practice problems",
+              "is_primary": false
+            },
+            {
+              "title": "Voltage Basics / Electrical Current Basics",
+              "url": "https://theengineeringmindset.com/voltage-basics/",
+              "source": "The Engineering Mindset",
+              "type": "video",
+              "description": "Beautifully animated YouTube videos explaining voltage and current visually",
+              "is_primary": false
+            },
+            {
+              "title": "Ohm's Law - How Voltage, Current, and Resistance Relate",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/voltage-current-resistance-relate/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free online textbook chapter with thorough explanations and worked examples",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_02",
+          "title": "Ohm's Law and Power Calculations",
+          "description": "The fundamental relationship V=IR and power formulas that let you calculate any circuit quantity.",
+          "file": "lessons/02_les_02.md",
+          "duration_minutes": 35,
+          "difficulty": "beginner",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "Apply V=IR to solve for voltage, current, or resistance",
+            "Calculate power using P=IV, P=I²R, P=V²/R",
+            "Size a resistor for an LED circuit",
+            "Perform unit analysis on circuit calculations"
+          ],
+          "key_concepts": ["Ohm's Law", "power", "watt", "LED resistor", "V=IR", "P=IV"],
+          "practical_application": "Calculating the correct resistor for any LED circuit or determining wire gauge for a given current",
+          "resources": [
+            {
+              "title": "Introduction to Circuits and Ohm's Law",
+              "url": "https://www.khanacademy.org/science/physics/circuits-topic/circuits-resistance/v/circuits-part-1",
+              "source": "Khan Academy",
+              "type": "video",
+              "description": "Clear video explaining V=IR with intuitive derivations",
+              "is_primary": true
+            },
+            {
+              "title": "Ohm's Law Tutorial and Power in Electrical Circuits",
+              "url": "https://www.electronics-tutorials.ws/dccircuits/dcp_2.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive tutorial covering Ohm's Law pie chart and all power formulas with worked examples",
+              "is_primary": false
+            },
+            {
+              "title": "Ohm's Law - How Voltage, Current, and Resistance Relate",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-2/voltage-current-resistance-relate/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter with detailed explanation plus practice worksheets",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_03",
+          "title": "Series and Parallel Circuits",
+          "description": "How components connect in series vs parallel, and how to calculate equivalent resistance.",
+          "file": "lessons/03_les_03.md",
+          "duration_minutes": 40,
+          "difficulty": "beginner",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Identify series and parallel connections",
+            "Calculate total resistance for series and parallel resistors",
+            "Analyze voltage dividers and current dividers",
+            "Solve mixed (series-parallel) circuits"
+          ],
+          "key_concepts": ["series circuits", "parallel circuits", "voltage divider", "current divider", "equivalent resistance"],
+          "practical_application": "Understanding why a string of Christmas lights goes dark when one bulb fails vs. why your home outlets are independent",
+          "resources": [
+            {
+              "title": "Series and Parallel Circuits",
+              "url": "https://learn.sparkfun.com/tutorials/series-and-parallel-circuits/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Hands-on tutorial with clear schematics and equivalent resistance calculations",
+              "is_primary": true
+            },
+            {
+              "title": "DC Series Circuit / DC Parallel Circuits",
+              "url": "https://theengineeringmindset.com/dc-series-circuit/",
+              "source": "The Engineering Mindset",
+              "type": "video",
+              "description": "Animated videos covering voltage and current behavior in each configuration",
+              "is_primary": false
+            },
+            {
+              "title": "Simple Series Circuits / Simple Parallel Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-5/simple-series-circuits/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapters with the systematic table method for solving circuits",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_02",
+      "title": "Circuit Laws and Analysis",
+      "description": "Kirchhoff's laws and formal circuit analysis techniques.",
+      "lessons": [
+        {
+          "id": "les_04",
+          "title": "Kirchhoff's Voltage and Current Laws",
+          "description": "The two fundamental laws for analyzing any circuit: conservation of charge (KCL) and energy (KVL).",
+          "file": "lessons/04_les_04.md",
+          "duration_minutes": 35,
+          "difficulty": "beginner",
+          "prerequisites": ["les_03"],
+          "learning_objectives": [
+            "State and apply Kirchhoff's Current Law (KCL)",
+            "State and apply Kirchhoff's Voltage Law (KVL)",
+            "Identify nodes and loops in a circuit",
+            "Use KVL/KCL as a debugging sanity check"
+          ],
+          "key_concepts": ["KCL", "KVL", "node", "loop", "conservation of charge", "conservation of energy"],
+          "practical_application": "Verifying that measurements make sense and finding hidden faults in circuits",
+          "resources": [
+            {
+              "title": "Kirchhoff's Current Law (Video)",
+              "url": "https://www.khanacademy.org/science/physics/circuits-topic/circuits-resistance/v/ee-kirchhoffs-current-law",
+              "source": "Khan Academy",
+              "type": "video",
+              "description": "Clear video explaining KCL with worked examples",
+              "is_primary": true
+            },
+            {
+              "title": "Kirchhoff's Voltage Law (Video)",
+              "url": "https://www.khanacademy.org/science/physics/circuits-topic/circuits-resistance/v/ee-kirchhoffs-voltage-law",
+              "source": "Khan Academy",
+              "type": "video",
+              "description": "Companion video explaining KVL and voltage drops around loops",
+              "is_primary": false
+            },
+            {
+              "title": "Kirchhoff's Circuit Law",
+              "url": "https://www.electronics-tutorials.ws/dccircuits/dcp_4.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Written tutorial with KCL and KVL examples including multi-loop circuits",
+              "is_primary": false
+            },
+            {
+              "title": "Kirchhoff's Voltage Law (KVL)",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-6/kirchhoffs-voltage-law-kvl/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter on applying KVL to any circuit configuration",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_03",
+      "title": "Passive Components",
+      "description": "Capacitors and inductors: how they store energy and shape circuit behavior.",
+      "lessons": [
+        {
+          "id": "les_05",
+          "title": "Capacitors and Capacitance",
+          "description": "How capacitors store energy in electric fields, their types, and practical applications.",
+          "file": "lessons/05_les_05.md",
+          "duration_minutes": 35,
+          "difficulty": "beginner",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Explain how a capacitor stores charge",
+            "Calculate capacitance, energy storage, and time constants",
+            "Identify common capacitor types",
+            "Calculate series and parallel capacitance"
+          ],
+          "key_concepts": ["capacitance", "C=Q/V", "time constant", "RC", "decoupling capacitor", "electrolytic", "ceramic"],
+          "practical_application": "Understanding why decoupling capacitors are placed near every IC on a circuit board",
+          "resources": [
+            {
+              "title": "Capacitors Explained",
+              "url": "https://theengineeringmindset.com/capacitors-explained/",
+              "source": "The Engineering Mindset",
+              "type": "video",
+              "description": "Animated explainer covering how capacitors work, types, and applications",
+              "is_primary": true
+            },
+            {
+              "title": "Electric Fields and Capacitance (Free Textbook Ch. 13)",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-13/electric-fields-capacitance/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook covering capacitance fundamentals, series/parallel, and practical considerations",
+              "is_primary": false
+            },
+            {
+              "title": "Capacitors Tutorial",
+              "url": "https://learn.sparkfun.com/tutorials/capacitors/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Hands-on tutorial with real component photos and wiring diagrams",
+              "is_primary": false
+            },
+            {
+              "title": "Introduction to Capacitors, Capacitance and Charge",
+              "url": "https://www.electronics-tutorials.ws/capacitor/cap_1.html",
+              "source": "Electronics Tutorials",
+              "type": "article",
+              "description": "Comprehensive 9-chapter series covering all aspects of capacitors",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_06",
+          "title": "Inductors and Inductance",
+          "description": "How inductors store energy in magnetic fields and resist changes in current.",
+          "file": "lessons/06_les_06.md",
+          "duration_minutes": 35,
+          "difficulty": "beginner",
+          "prerequisites": ["les_05"],
+          "learning_objectives": [
+            "Explain how an inductor stores energy",
+            "Apply V=L(di/dt) to understand inductor behavior",
+            "Calculate RL time constants",
+            "Identify real-world applications of inductors"
+          ],
+          "key_concepts": ["inductance", "V=L(di/dt)", "magnetic field", "henry", "RL time constant", "transformer"],
+          "practical_application": "Understanding why switch-mode power supplies, motors, and transformers all depend on inductors",
+          "resources": [
+            {
+              "title": "Inductors Explained",
+              "url": "https://theengineeringmindset.com/inductors-explained/",
+              "source": "The Engineering Mindset",
+              "type": "video",
+              "description": "Animated explainer on inductors, magnetic fields, and applications",
+              "is_primary": true
+            },
+            {
+              "title": "Inductor and the Effects of Inductance",
+              "url": "https://www.electronics-tutorials.ws/inductor/inductor.html",
+              "source": "Electronics Tutorials",
+              "type": "article",
+              "description": "Detailed tutorial on self-inductance, mutual inductance, and AC/DC behavior",
+              "is_primary": false
+            },
+            {
+              "title": "Understanding Inductors: Principles, Working, and Applications",
+              "url": "https://www.circuitbread.com/tutorials/basics-of-inductors",
+              "source": "CircuitBread",
+              "type": "tutorial",
+              "description": "Clear explanations of inductor physics, transient behavior, and real-world applications",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_07",
+          "title": "RC, RL, and RLC Circuits",
+          "description": "Time-dependent behavior when capacitors and inductors meet resistors, including resonance.",
+          "file": "lessons/07_les_07.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_06"],
+          "learning_objectives": [
+            "Calculate RC and RL time constants",
+            "Sketch charging and discharging curves",
+            "Calculate RLC resonant frequency",
+            "Distinguish underdamped, overdamped, and critically damped responses"
+          ],
+          "key_concepts": ["time constant", "exponential decay", "resonance", "damping", "RC filter", "RLC tuning"],
+          "practical_application": "Designing filters for audio, understanding camera flash timing, and radio tuning",
+          "resources": [
+            {
+              "title": "RC, RL and RLC Circuits: Basic Principles",
+              "url": "https://circuitdigest.com/tutorial/rc-rl-and-rlc-circuits",
+              "source": "Circuit Digest",
+              "type": "tutorial",
+              "description": "All three circuit types in one tutorial with clear diagrams and applications",
+              "is_primary": true
+            },
+            {
+              "title": "Series RLC Circuit Analysis",
+              "url": "https://www.electronics-tutorials.ws/accircuits/series-circuit.html",
+              "source": "Electronics Tutorials",
+              "type": "article",
+              "description": "Thorough explanation of impedance, resonant frequency, Q-factor, and phasor diagrams",
+              "is_primary": false
+            },
+            {
+              "title": "MIT 6.002 Circuits and Electronics",
+              "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/",
+              "source": "MIT OpenCourseWare",
+              "type": "course",
+              "description": "Full MIT course with video lectures covering RC, RL, RLC dynamics in depth",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_04",
+      "title": "AC Theory and Advanced Analysis",
+      "description": "Alternating current fundamentals, impedance, and systematic circuit analysis methods.",
+      "lessons": [
+        {
+          "id": "les_08",
+          "title": "AC vs DC Circuits",
+          "description": "The fundamental differences between alternating and direct current, and why AC powers the world.",
+          "file": "lessons/08_les_08.md",
+          "duration_minutes": 35,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_07"],
+          "learning_objectives": [
+            "Explain the difference between AC and DC",
+            "Describe sinusoidal waveforms (amplitude, frequency, period, phase)",
+            "Calculate RMS values from peak values",
+            "Explain why AC is used for power distribution"
+          ],
+          "key_concepts": ["AC", "DC", "frequency", "RMS", "peak voltage", "sine wave", "three-phase"],
+          "practical_application": "Understanding what the 120V/240V rating on your appliances actually means (hint: it's RMS)",
+          "resources": [
+            {
+              "title": "Alternating Current (AC) vs. Direct Current (DC)",
+              "url": "https://learn.sparkfun.com/tutorials/alternating-current-ac-vs-direct-current-dc/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical tutorial on AC vs DC differences, generation, and real-world usage",
+              "is_primary": true
+            },
+            {
+              "title": "AC and DC Electricity",
+              "url": "https://theengineeringmindset.com/ac-and-dc-electricity/",
+              "source": "The Engineering Mindset",
+              "type": "video",
+              "description": "Animated explainer on how AC and DC differ and where each is used",
+              "is_primary": false
+            },
+            {
+              "title": "AC Analysis Introduction (Electrical Engineering)",
+              "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-ac-analysis/v/ee-ac-analysis-intro2",
+              "source": "Khan Academy",
+              "type": "video",
+              "description": "Deeper dive into AC circuit analysis including sinusoidal signals and phasors",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_09",
+          "title": "Impedance and Reactance",
+          "description": "Extending Ohm's Law to AC circuits with the concepts of reactance and impedance.",
+          "file": "lessons/09_les_09.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_08"],
+          "learning_objectives": [
+            "Calculate capacitive and inductive reactance",
+            "Express impedance as a complex number",
+            "Calculate impedance magnitude and phase angle",
+            "Explain power factor and its importance"
+          ],
+          "key_concepts": ["reactance", "impedance", "Xc", "XL", "complex impedance", "phasor", "power factor"],
+          "practical_application": "Understanding why industrial facilities pay penalties for poor power factor and how to correct it",
+          "resources": [
+            {
+              "title": "Impedance (Video)",
+              "url": "https://www.khanacademy.org/science/electrical-engineering/ee-circuit-analysis-topic/ee-ac-analysis/v/ee-impedance",
+              "source": "Khan Academy",
+              "type": "video",
+              "description": "Explains impedance as a generalization of Ohm's Law for AC circuits",
+              "is_primary": true
+            },
+            {
+              "title": "Reactance, Resistance, & Impedance - What's the Difference?",
+              "url": "https://www.khanacademy.org/science/in-in-class-12th-physics-india/x51bd77206da864f3:alternating-current/x51bd77206da864f3:inductive-and-capacitive-reactances/v/reactance-resistance-impedance-what-s-the-difference",
+              "source": "Khan Academy",
+              "type": "video",
+              "description": "Clear comparison of these three related but distinct concepts",
+              "is_primary": false
+            },
+            {
+              "title": "EEVblog 1660 - AC Basics: Resistors, Capacitors, Inductors",
+              "url": "https://www.eevblog.com/2025/01/06/eevblog-1660-ac-basics-tutorial-part-4-resistors-capacitors-inductors/",
+              "source": "EEVblog",
+              "type": "video",
+              "description": "Dave Jones explains AC behavior of passive components with practical demonstrations",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_10",
+          "title": "Circuit Analysis Techniques: Mesh and Nodal Analysis",
+          "description": "Systematic methods for solving complex circuits with multiple loops and nodes.",
+          "file": "lessons/10_les_10.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Apply nodal analysis to solve for node voltages",
+            "Apply mesh analysis to solve for loop currents",
+            "Choose the best method for a given circuit",
+            "Understand superposition theorem"
+          ],
+          "key_concepts": ["nodal analysis", "mesh analysis", "superposition", "reference node", "loop current"],
+          "practical_application": "Analyzing circuits too complex for simple series-parallel reduction",
+          "resources": [
+            {
+              "title": "MIT 6.002 Lecture 2: Basic Circuit Analysis Method",
+              "url": "https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/resources/lecture-2/",
+              "source": "MIT OpenCourseWare",
+              "type": "video",
+              "description": "MIT lecture on KCL/KVL, node voltages, and loop currents for systematic analysis",
+              "is_primary": true
+            },
+            {
+              "title": "Kirchhoff's Circuit Law (Node & Mesh)",
+              "url": "https://www.electronics-tutorials.ws/dccircuits/dcp_4.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Practical tutorial with worked examples for multi-loop circuits",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_11",
+          "title": "Thevenin and Norton Equivalent Circuits",
+          "description": "Simplifying complex circuits to analyze load behavior and optimize power transfer.",
+          "file": "lessons/11_les_11.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_10"],
+          "learning_objectives": [
+            "Find Thevenin equivalent voltage and resistance",
+            "Find Norton equivalent current and resistance",
+            "Convert between Thevenin and Norton forms",
+            "Apply maximum power transfer theorem"
+          ],
+          "key_concepts": ["Thevenin theorem", "Norton theorem", "source transformation", "maximum power transfer"],
+          "practical_application": "Modeling real batteries and sensors as ideal sources with internal resistance",
+          "resources": [
+            {
+              "title": "How to Use Thevenin's Theorem",
+              "url": "https://www.allaboutcircuits.com/textbook/direct-current/chpt-10/thevenins-theorem/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter with step-by-step Thevenin analysis method",
+              "is_primary": true
+            },
+            {
+              "title": "Thevenins Theorem Tutorial for DC Circuits",
+              "url": "https://www.electronics-tutorials.ws/dccircuits/dcp_7.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive tutorial with worked examples and Norton equivalents",
+              "is_primary": false
+            },
+            {
+              "title": "Thevenin & Norton Equivalent Circuits",
+              "url": "https://practicalee.com/thevenin-equivalent/",
+              "source": "Practical EE",
+              "type": "article",
+              "description": "Practical approach to Thevenin/Norton with real-world engineering examples",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_12",
+          "title": "Circuit Simulation Tools and Practical Lab Skills",
+          "description": "Free simulation tools, reading datasheets, and essential lab equipment for hands-on learning.",
+          "file": "lessons/12_les_12.md",
+          "duration_minutes": 40,
+          "difficulty": "beginner",
+          "prerequisites": [],
+          "learning_objectives": [
+            "Use LTspice for basic circuit simulation",
+            "Use Falstad and Tinkercad for interactive learning",
+            "Read key specifications from a datasheet",
+            "Identify basic lab equipment and safety practices"
+          ],
+          "key_concepts": ["LTspice", "Falstad", "Tinkercad", "SPICE simulation", "datasheet", "oscilloscope", "safety"],
+          "practical_application": "Testing circuit designs virtually before spending money on components",
+          "resources": [
+            {
+              "title": "LTspice Tutorial for Beginners (Video Series)",
+              "url": "https://www.analog.com/en/resources/media-center/videos/series/ltspice-getting-started-tutorial.html",
+              "source": "Analog Devices (Official)",
+              "type": "video",
+              "description": "Official getting-started video series from LTspice's creator",
+              "is_primary": true
+            },
+            {
+              "title": "Getting Started with LTspice",
+              "url": "https://learn.sparkfun.com/tutorials/getting-started-with-ltspice/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Beginner-friendly written tutorial for LTspice basics",
+              "is_primary": false
+            },
+            {
+              "title": "Tinkercad Circuits - Learn",
+              "url": "https://www.tinkercad.com/learn/circuits",
+              "source": "Tinkercad (Autodesk)",
+              "type": "tutorial",
+              "description": "Free browser-based circuit simulator with 24 guided lessons, no install required",
+              "is_primary": false
+            },
+            {
+              "title": "Falstad Circuit Simulator",
+              "url": "https://www.falstad.com/circuit/",
+              "source": "Falstad",
+              "type": "tutorial",
+              "description": "Free browser-based animated circuit simulator - great for visualizing current flow and waveforms",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

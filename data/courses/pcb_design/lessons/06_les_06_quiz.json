@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Why does a solid ground plane reduce radiated EMI from signal traces compared to routing return currents through individual traces?",
+    "options": ["A) The ground plane absorbs electromagnetic energy and converts it to heat, preventing radiation", "B) The ground plane forces the return current to flow directly under the signal trace, minimizing the loop area, which is directly proportional to radiated EMI", "C) The ground plane acts as a Faraday cage that completely blocks all electromagnetic waves from leaving the PCB", "D) The ground plane reduces the signal frequency by filtering high-frequency components"],
+    "correct_answer": "B",
+    "explanation": "Radiated EMI is proportional to the area of the current loop (EMI ∝ I × f × A). When a signal flows through a trace, the return current seeks the lowest impedance path. On a ground plane, this path is directly under the signal trace, minimizing loop area. An individual return trace may be routed far from the signal trace, creating a large loop area and acting as a highly efficient antenna. The ground plane is the single most effective PCB-level EMI reduction technique."
+  },
+  {
+    "question": "A 4-layer PCB has dimensions 100 mm × 80 mm. The GND and PWR planes (layers 2 and 3) are separated by 0.1 mm of FR4 prepreg (ε_r = 4.2). Using C = ε_r × ε₀ × A / d, what is the approximate plane capacitance between GND and PWR?",
+    "options": ["A) 0.3 pF (negligible)", "B) 3 nF", "C) 30 nF", "D) 300 nF"],
+    "correct_answer": "B",
+    "explanation": "C = ε_r × ε₀ × A / d. With A = 0.1 m × 0.08 m = 0.008 m², d = 0.1 mm = 1×10⁻⁴ m, ε_r = 4.2, ε₀ = 8.854×10⁻¹² F/m: C = 4.2 × 8.854e-12 × 0.008 / 1e-4 = 4.2 × 8.854e-12 × 80 ≈ 2975 pF ≈ 3 nF. The correct answer is B (3 nF). This free plane capacitance between the GND and PWR planes is effective for high-frequency decoupling above ~100 MHz and is a useful bonus of tight plane separation in 4-layer stackups."
+  },
+  {
+    "question": "A signal trace transitions from layer 1 (Top) to layer 3 (inner signal) via a through-hole via on a 4-layer board with layers: Top / GND / PWR / Bottom. The signal on layer 3 references the PWR plane. What is the correct EMC practice for this via transition?",
+    "options": ["A) No special treatment is required -- the via automatically maintains signal integrity through all layer transitions", "B) Place a stitching via connecting the GND plane (layer 2) near the signal via so the return current can transition from the GND plane reference to the PWR plane reference without a long detour", "C) Route the signal on layer 1 all the way to avoid layer transitions when different reference planes are involved", "D) Use a blind via that only connects layers 1 and 3, bypassing the plane layers"],
+    "correct_answer": "B",
+    "explanation": "When a signal transitions between layers that reference different planes (e.g., GND on layer 2 to PWR on layer 3), the return current must also transition between those planes. Without a nearby stitching via connecting the reference planes, the return current must travel around the edge of the board or through decoupling capacitor paths, creating a large current loop and significant EMI. A stitching GND via placed within 2× the via-to-plane distance of the signal via provides a local low-impedance path for the return current to transition."
+  },
+  {
+    "question": "What is the recommended 'star ground' (single-point ground) connection practice for a mixed analog/digital PCB?",
+    "options": ["A) Connect AGND and DGND at every decoupling capacitor to maintain equal ground potential everywhere", "B) Leave AGND and DGND completely separate with no connection, to prevent digital noise from entering the analog domain", "C) Connect AGND and DGND at a single point near the power supply entry (often via a 0 Ω resistor or ferrite bead), preventing ground loops while keeping digital switching currents out of the analog ground domain", "D) Connect AGND and DGND at every IC power pin using wide traces to minimize impedance between domains"],
+    "correct_answer": "C",
+    "explanation": "Star grounding at a single point near the power supply prevents digital switching return currents from flowing through the analog ground domain. If AGND and DGND are connected at multiple points, digital noise currents take the path through the analog section (Kirchhoff's current law), injecting noise into sensitive analog circuits. A single connection point (via a 0 Ω resistor, ferrite bead, or a copper bridge) ensures AGND and DGND are at the same DC potential while minimizing AC noise coupling."
+  },
+  {
+    "question": "A designer splits the power plane to accommodate two voltages: 3.3 V and 5 V on the same layer. A SPI clock trace crosses the split boundary between the two plane regions. Why is this a serious EMC problem?",
+    "options": ["A) The SPI clock may experience voltage division between the two planes, causing logic level errors", "B) The return current for the SPI clock trace must travel the long way around the split gap rather than directly under the trace, creating a large current loop that radiates EMI", "C) The DRC will flag a voltage domain mismatch and block manufacturing", "D) The solder mask between the plane regions may crack during thermal cycling and create a short circuit"],
+    "correct_answer": "B",
+    "explanation": "The return current for any signal trace flows on the nearest reference plane, directly under the trace. When the signal crosses a split in the plane, there is no continuous plane for the return current to flow directly under the trace at the crossing point. The return current must travel around the split gap, potentially a long distance, creating a large current loop. This large loop radiates significant EMI. Preventing signal traces from crossing plane splits is one of the most important EMC layout rules."
+  },
+  {
+    "question": "What is the recommended spacing between stitching vias around a PCB board perimeter for effective ground plane stitching at 500 MHz?",
+    "options": ["A) Every 100 mm (about every 4 inches)", "B) Every 30 mm (approximately λ/20 at 500 MHz in FR4)", "C) Every 5 mm (extremely dense stitching required at 500 MHz)", "D) Every 1 mm (spacing must be less than the wavelength divided by 100)"],
+    "correct_answer": "B",
+    "explanation": "The λ/20 rule specifies that stitching via spacing must be less than λ/20 at the highest frequency of concern to prevent ground plane resonances. At 500 MHz in FR4 (propagation velocity ≈ 1.5e8 m/s): λ = v/f = 1.5e8/5e8 = 0.3 m = 300 mm. λ/20 = 300/20 = 15 mm. So stitching vias every 15–30 mm around the perimeter would be appropriate. Every 30 mm is a practical implementation of λ/20 for 500 MHz."
+  },
+  {
+    "question": "A power designer specifies a target PDN impedance of 10 mΩ for a 1.0 V DDR memory supply rail that must tolerate ±2% voltage variation under a 2 A transient load. Verify this target is correct.",
+    "options": ["A) Correct: Z_target = ΔV/ΔI = (0.02 × 1.0 V) / 2 A = 0.02/2 = 10 mΩ", "B) Incorrect: Z_target should be 2 Ω because ΔV = 2% × 1 V = 0.02 V and ΔI = 2 A", "C) Incorrect: Z_target = ΔV × ΔI = 0.02 V × 2 A = 40 mΩ", "D) Incorrect: the PDN impedance formula is Z = √(R² + X²) and requires reactive component values"],
+    "correct_answer": "A",
+    "explanation": "The target PDN impedance is Z_target = ΔV_allowed / ΔI_max. ΔV_allowed = 2% × 1.0 V = 0.02 V. ΔI_max = 2 A. Z_target = 0.02 V / 2 A = 0.01 Ω = 10 mΩ. This is the maximum allowable PDN impedance across the frequency range of interest (typically 100 kHz to 1 GHz for DDR memory). The PDN must maintain impedance ≤ 10 mΩ throughout this range to guarantee voltage stability within ±2%."
+  },
+  {
+    "question": "What is an 'anti-pad' in the context of PCB plane layers?",
+    "options": ["A) A copper pad with reversed polarity used in differential pair routing", "B) A clearance opening in a plane layer copper around a via that passes through the plane, preventing the via from shorting to the plane", "C) A pad used for test probing that is deliberately disconnected from the circuit", "D) A pad on the bottom of a PCB that is the mirror image of a top-layer pad"],
+    "correct_answer": "B",
+    "explanation": "An anti-pad is the copper-free clearance region in a plane layer (GND or PWR) surrounding a via hole and its pad. Without an anti-pad, the via's copper pad would electrically connect to the plane, creating an unintended short circuit. Anti-pads are typically circular, with a diameter equal to the via pad diameter plus 0.2–0.4 mm clearance on each side, ensuring the via only connects to the layers where it is intended to connect."
+  },
+  {
+    "question": "For high-frequency decoupling of an IC power pin connected to a ground plane, should the decoupling capacitor's GND pad use a thermal relief connection or a solid connection to the plane?",
+    "options": ["A) Thermal relief -- to reduce heat flow and prevent the pad from overheating during operation", "B) Thermal relief -- the same as through-hole pads, to ensure consistent soldering quality", "C) Solid connection -- to minimize via inductance and maximize the capacitor's effectiveness as a high-frequency bypass element", "D) It does not matter -- thermal relief and solid connections have identical electrical properties"],
+    "correct_answer": "C",
+    "explanation": "For SMD decoupling capacitors (which are reflow-soldered, not wave-soldered), solid connections to the ground plane are strongly preferred over thermal relief. Thermal relief adds inductance via the thin copper spokes, raising the effective impedance of the bypass loop at high frequencies. The whole purpose of a decoupling capacitor is to provide a low-impedance path to GND at high frequencies; adding inductance through thermal relief directly undermines this goal. Thermal relief is needed only for through-hole pads during wave soldering."
+  },
+  {
+    "question": "A designer uses three separate decoupling capacitors on a 3.3 V power pin: one 100 nF, one 10 nF, and one 1 nF, all 0402 package. Why is this combination more effective than three 100 nF capacitors?",
+    "options": ["A) More capacitors in parallel always provide lower impedance at all frequencies, regardless of value", "B) Each capacitor value has a different self-resonant frequency (SRF); using multiple values covers different frequency ranges, maintaining low impedance from ~1 MHz to >1 GHz", "C) Smaller capacitors (10 nF, 1 nF) have lower ESR, making them better filters despite lower capacitance", "D) This is a marketing claim from capacitor manufacturers with no engineering basis -- three 100 nF caps work equally well"],
+    "correct_answer": "B",
+    "explanation": "Each capacitor value has a different self-resonant frequency (f_SRF = 1/(2π√(L×C))). A 100 nF cap with 1 nH ESL resonates at ~15.9 MHz; a 10 nF cap resonates at ~50.3 MHz; a 1 nF cap resonates at ~159 MHz. Each capacitor provides its minimum impedance near its SRF. Using a spread of values (100 nF + 10 nF + 1 nF) maintains low PDN impedance across a much wider frequency range than three identical 100 nF capacitors, which all resonate at the same frequency."
+  }
+]

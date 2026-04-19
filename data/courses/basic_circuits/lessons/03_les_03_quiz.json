@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Two resistors are connected so that all current must flow through both, one after the other. What type of connection is this?",
+    "options": ["A) Parallel, because the current flows through both resistors", "B) Series, because the resistors share a single current path with no branches", "C) Series-parallel, because there are two components", "D) Parallel, because removing one breaks the circuit"],
+    "correct_answer": "B",
+    "explanation": "In a series circuit, components share a single path — current flows through each sequentially. If any component is removed, the path is broken. In a parallel circuit, components are on separate branches."
+  },
+  {
+    "question": "Three resistors — 100Ω, 220Ω, and 330Ω — are connected in parallel. Which statement is true?",
+    "options": ["A) Total resistance is 650Ω, the sum of all three", "B) Total resistance is ~216Ω, the average of the three", "C) Total resistance is less than 100Ω, always less than the smallest resistor", "D) Total resistance is exactly 100Ω, equal to the smallest resistor"],
+    "correct_answer": "C",
+    "explanation": "In parallel, total resistance is always less than the smallest individual resistor. 1/Rt = 1/100 + 1/220 + 1/330 ≈ 0.01758, so Rt ≈ 56.9Ω. Each parallel path provides an additional route for current, reducing overall resistance."
+  },
+  {
+    "question": "In a voltage divider with 10V source, R1 = 3kΩ (top) and R2 = 7kΩ (bottom). What is the output voltage across R2?",
+    "options": ["A) 3V — output proportional to R1, the top resistor", "B) 7V — Vout = 10 × (7k/10k)", "C) 5V — voltage always splits equally", "D) 10V — all voltage appears across the bottom resistor"],
+    "correct_answer": "B",
+    "explanation": "Vout = Vin × R2/(R1+R2) = 10 × 7000/10000 = 7V. A larger resistor drops a larger share of voltage because V = IR and series components share the same current."
+  },
+  {
+    "question": "A 12V battery powers two parallel branches: Branch A = 200Ω, Branch B = 400Ω. How does current split?",
+    "options": ["A) 30mA through each — equal split regardless of resistance", "B) Branch A: 60mA, Branch B: 30mA — lower resistance gets more current", "C) Branch A: 30mA, Branch B: 60mA — higher resistance gets more current", "D) All 90mA flows through Branch A only"],
+    "correct_answer": "B",
+    "explanation": "Both branches see 12V. I_A = 12/200 = 60mA, I_B = 12/400 = 30mA. Current divides inversely with resistance — the lower-resistance path carries proportionally more."
+  },
+  {
+    "question": "5 identical LEDs in series, each dropping 2V, powered by a 12V supply with a single resistor. What voltage must the resistor drop?",
+    "options": ["A) 12V — resistor handles full supply voltage", "B) 10V — subtract only first and last LED voltages", "C) 2V — 12V minus the 10V total LED drop", "D) 0V — LEDs use all the voltage"],
+    "correct_answer": "C",
+    "explanation": "5 LEDs × 2V = 10V. By KVL: 12V = V_resistor + 10V, so V_resistor = 2V. This remaining voltage sets the current for the entire series string."
+  },
+  {
+    "question": "What is the total resistance of two 100Ω resistors connected in series?",
+    "options": ["A) 50Ω", "B) 100Ω", "C) 200Ω", "D) 10000Ω"],
+    "correct_answer": "C",
+    "explanation": "In series, resistances add directly: R_total = R1 + R2 = 100 + 100 = 200Ω. This is because the total path length for current increases."
+  },
+  {
+    "question": "Two resistors of equal value R are connected in parallel. What is the equivalent resistance?",
+    "options": ["A) 2R", "B) R", "C) R/2", "D) R²"],
+    "correct_answer": "C",
+    "explanation": "For two identical resistors R in parallel: 1/Rt = 1/R + 1/R = 2/R, so Rt = R/2. This is a useful shortcut: N identical resistors in parallel give R/N."
+  },
+  {
+    "question": "A series circuit has a 9V battery and resistors of 1kΩ, 2kΩ, and 3kΩ. What current flows through the 2kΩ resistor?",
+    "options": ["A) 4.5 mA", "B) 1.5 mA", "C) 3 mA", "D) 9 mA"],
+    "correct_answer": "B",
+    "explanation": "In series, the same current flows through all components. R_total = 1k + 2k + 3k = 6kΩ. I = V/R = 9V / 6000Ω = 1.5 mA. The current through the 2kΩ resistor is the same 1.5 mA."
+  },
+  {
+    "question": "Why do household outlets work independently (turning one device off doesn't affect others)?",
+    "options": ["A) Each outlet is on a separate circuit breaker", "B) Outlets are wired in parallel, each receiving the full supply voltage", "C) Outlets are wired in series, sharing total voltage", "D) Modern electronics regulate their own voltage supply"],
+    "correct_answer": "B",
+    "explanation": "Household outlets are connected in parallel across the same 120V (or 240V) supply. Each device receives the full voltage regardless of other devices. If they were in series, turning one off would break the circuit for all."
+  },
+  {
+    "question": "A current divider has 12mA entering a node that splits into R1 = 3kΩ and R2 = 6kΩ in parallel. How much current flows through R1?",
+    "options": ["A) 4 mA", "B) 6 mA", "C) 8 mA", "D) 12 mA"],
+    "correct_answer": "C",
+    "explanation": "Current divider formula: I1 = I_total × R2/(R1+R2) = 12 × 6k/(3k+6k) = 12 × 6/9 = 8mA. Current divides inversely with resistance, so the smaller R1 gets the larger share."
+  }
+]

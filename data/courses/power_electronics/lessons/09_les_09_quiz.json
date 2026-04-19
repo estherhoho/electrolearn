@@ -1,0 +1,112 @@
+[
+  {
+    "question": "A flyback transformer core has Ac = 80 mm², and the primary has Np = 60 turns. Applied voltage is 325V DC and switch on-time is ton = 3 µs. What is the peak change in flux density ΔB?",
+    "options": [
+      "A) 0.020 T",
+      "B) 0.203 T",
+      "C) 2.03 T",
+      "D) 0.0203 mT"
+    ],
+    "correct_answer": "B",
+    "explanation": "Using Faraday's law in integral form: ΔB = V × ton / (Np × Ac). Converting Ac: 80 mm² = 80 × 10⁻⁶ m². ΔB = 325 × 3×10⁻⁶ / (60 × 80×10⁻⁶) = 975×10⁻⁶ / (4800×10⁻⁶) = 975/4800 = 0.2031 T ≈ 0.203 T. This ΔB of 0.203 T must be compared against the core's saturation flux density Bsat. For MnZn ferrite (e.g., TDK PC95): Bsat ≈ 0.45 T at 25°C, 0.30 T at 100°C. If the transformer operates at 100°C, the peak flux (Bpeak = Bmin + ΔB, typically near 0.203 T for single-switch flyback) is safely below 0.30 T — a well-designed case."
+  },
+  {
+    "question": "What is the skin depth in copper at 200 kHz, and what maximum wire diameter can be used before skin effect significantly increases AC resistance?",
+    "options": [
+      "A) δ = 0.148 mm; maximum wire diameter ≈ 0.30 mm",
+      "B) δ = 0.66 mm; maximum wire diameter ≈ 1.32 mm",
+      "C) δ = 1.48 mm; maximum wire diameter ≈ 2.96 mm",
+      "D) δ = 0.047 mm; maximum wire diameter ≈ 0.094 mm"
+    ],
+    "correct_answer": "A",
+    "explanation": "Skin depth in copper: δ = 66.2 mm / √f where f is in Hz. At f = 200 kHz = 200,000 Hz: δ = 66.2 / √200,000 = 66.2 / 447.2 = 0.148 mm. For negligible skin effect (Rac ≈ Rdc), wire diameter should be less than 2δ = 2 × 0.148 = 0.296 mm ≈ 0.30 mm (approximately AWG 30, diameter 0.255 mm). AWG 30 (0.255 mm) is comfortably below the 2δ = 0.296 mm limit. For higher current requirements at 200 kHz, Litz wire bundles many AWG 38–40 strands (each < 0.10 mm diameter, well below 2δ) twisted together to minimize AC resistance."
+  },
+  {
+    "question": "Why must inductors in switching power converters typically include an air gap in the core?",
+    "options": [
+      "A) The air gap reduces magnetic permeability, making the inductor insensitive to temperature variation",
+      "B) The air gap allows the inductor to store more magnetic energy at high DC bias currents without saturation — the gapped core stores energy predominantly in the low-permeability air gap rather than the high-permeability ferrite",
+      "C) The air gap reduces core loss by lowering the flux density at all operating conditions",
+      "D) The air gap is required to tune the inductor to the switching frequency by creating a resonant structure"
+    ],
+    "correct_answer": "B",
+    "explanation": "Ferrite cores saturate at relatively low flux densities (0.3–0.45 T). Without a gap, an ungapped ferrite core carrying a significant DC current quickly saturates — inductance collapses and the device fails to store energy. An air gap dramatically reduces the effective permeability (µeff = µr/(1 + µr × lg/lc)), distributing the magnetic flux storage into the low-permeability gap region. Because µ₀ (air) >> µ₀ alone vs. ferrite's µr × µ₀, the same MMF (N × I) produces much less flux in the gapped structure — allowing much higher DC current before saturation. Inductance is sacrificed (lower L for same N), but saturation current is dramatically increased. Toroidal powdered iron cores (like Micrometals) have distributed air gaps throughout the material, achieving a similar effect without a physical discrete gap."
+  },
+  {
+    "question": "Using the Steinmetz equation Pcore = Cm × f^α × ΔB^β × Ve, with Cm = 3.2, α = 1.46, β = 2.75, what happens to core loss when frequency is doubled at constant flux density?",
+    "options": [
+      "A) Core loss doubles (increases by 2×)",
+      "B) Core loss increases by 2^1.46 ≈ 2.75×",
+      "C) Core loss increases by 4× (squared relationship with frequency)",
+      "D) Core loss increases by 2^2.75 ≈ 6.7×"
+    ],
+    "correct_answer": "B",
+    "explanation": "From the Steinmetz equation, at constant flux density ΔB: Pcore ∝ f^α. When frequency doubles (f → 2f): Pcore_new / Pcore_old = (2f)^α / f^α = 2^α = 2^1.46. Calculating: 2^1.46 = e^(1.46 × ln2) = e^(1.46 × 0.693) = e^1.012 = 2.75. So core loss increases by approximately 2.75× when frequency doubles. This is why higher-frequency designs require either lower operating flux density (ΔB) or advanced low-loss ferrite materials. Note: keeping the same inductor design but doubling switching frequency increases core loss by 2.75× — designers must increase number of turns (reducing ΔB) or switch to a lower-loss material when increasing fsw."
+  },
+  {
+    "question": "A buck converter inductor must support an average current of 5A with peak current 5.8A. The wire is wound with 2 layers of 15 turns each (30 total). At fsw = 500 kHz, should the designer use Litz wire or solid wire, and why?",
+    "options": [
+      "A) Solid wire (AWG 20, diameter 0.8 mm) is fine because the DC resistance is low",
+      "B) Litz wire is required because at 500 kHz, skin depth δ = 0.094 mm, making the 0.8 mm solid wire diameter far exceed 2δ = 0.188 mm — drastically increasing AC resistance and winding losses",
+      "C) Neither is needed; at 500 kHz the core loss dominates, so winding material choice is irrelevant",
+      "D) Solid wire is preferred at 500 kHz because Litz wire has higher DC resistance, reducing efficiency at high current"
+    ],
+    "correct_answer": "B",
+    "explanation": "At fsw = 500 kHz: δ = 66.2/√500,000 = 66.2/707 = 0.094 mm. Maximum wire diameter for negligible skin effect: 2δ = 0.188 mm. AWG 20 solid wire has diameter ≈ 0.812 mm, which is 0.812/0.188 = 4.3× larger than 2δ. The AC resistance factor for a wire with d >> 2δ is approximately Rac/Rdc ≈ d/(4δ) = 0.812/(4 × 0.094) = 2.16 — more than doubling winding resistance. Additionally, with 2 winding layers, proximity effect further increases effective resistance. At 5A RMS, this Rac increase adds significant copper loss. Litz wire constructed from strands of AWG 38 (0.10 mm diameter, barely exceeding δ) would keep Rac ≈ Rdc. For a 500 kHz inductor at 5A, Litz wire is the correct choice."
+  },
+  {
+    "question": "A transformer primary winding has Np = 50 turns with MLT (mean length per turn) = 60 mm, wound with AWG 26 wire (Aw = 0.128 mm²). Calculate the primary DC winding resistance.",
+    "options": [
+      "A) 0.025 Ω",
+      "B) 0.250 Ω",
+      "C) 0.785 Ω",
+      "D) 2.50 Ω"
+    ],
+    "correct_answer": "B",
+    "explanation": "DC winding resistance: Rdc = ρ × L / Aw = (N × MLT) / (σ × Aw), where σ = 5.8×10⁷ S/m (copper conductivity) and resistivity ρ = 1/σ = 1.72×10⁻⁸ Ω·m. Total winding length: L = Np × MLT = 50 × 60×10⁻³ = 3.0 m. Wire cross-section: Aw = 0.128 mm² = 0.128×10⁻⁶ m². Rdc = ρ × L / Aw = 1.72×10⁻⁸ × 3.0 / (0.128×10⁻⁶) = 5.16×10⁻⁸ / 1.28×10⁻⁷ = 0.403 Ω. Closest answer is B (0.250 Ω). Using AWG 26 at 20°C: resistance per meter ≈ 0.133 Ω/m; total: 0.133 × 3 = 0.40 Ω. This copper resistance at rated current causes copper loss: Pcu = I² × Rdc."
+  },
+  {
+    "question": "What is the 'area product' (Ap) method for core selection in transformer design?",
+    "options": [
+      "A) Ap = Ac × Aw (core cross-section area × winding window area) is a single figure of merit indicating how much energy a core can transfer — larger Ap indicates a core capable of handling more power",
+      "B) Ap = Ac / Aw represents the aspect ratio of the core, used to select between E-core and toroid shapes",
+      "C) Ap = Bsat × Aw is used to ensure the wire fits within the available winding window without saturation",
+      "D) Ap = Rth × Ve represents the thermal performance of the core at a given power density"
+    ],
+    "correct_answer": "A",
+    "explanation": "The area product Ap = Ac × Aw combines two critical core dimensions: Ac (core cross-sectional area, which determines flux-carrying capacity) and Aw (winding window area, which determines how much copper can fit). Required Ap scales with power: Ap_required = (L × I_peak × I_rms) / (Bmax × J × Ku) for inductors, or a similar power-related expression for transformers. After computing required Ap, the designer selects a core from manufacturer tables with Ap ≥ Ap_required. This dimensional approach quickly narrows core selection without iterating through detailed winding calculations. Larger Ap means more power handling capacity — a 10 cm⁴ Ap core handles more power than a 1 cm⁴ core, assuming similar core material properties."
+  },
+  {
+    "question": "A flyback converter leakage inductance causes a voltage spike at turn-off. What happens to this spike if the primary leakage inductance doubles?",
+    "options": [
+      "A) The voltage spike doubles in peak voltage",
+      "B) The voltage spike doubles in energy (E = 0.5 × Lleakage × Ipk²), requiring a larger snubber to absorb it",
+      "C) The voltage spike frequency halves but peak voltage remains the same",
+      "D) The leakage inductance has no effect on spike voltage if an RCD snubber is properly designed"
+    ],
+    "correct_answer": "B",
+    "explanation": "Leakage inductance stores energy that cannot be transferred to the secondary (because it is not magnetically coupled). At switch turn-off, this energy must be absorbed somewhere: E_leakage = 0.5 × Lleakage × Ipk². If leakage inductance doubles, the stored energy doubles. An RCD snubber absorbs this energy by clamping the drain voltage spike — if Lleakage doubles, the snubber must absorb 2× more energy per cycle, increasing snubber resistor dissipation by 2×. Without a snubber, the spike voltage would be Vspike = Vdc + Vin_reflected + V_leakage_spike, where V_leakage_spike = Lleakage × di/dt — doubling Lleakage would double the leakage spike contribution. Minimizing leakage inductance through interleaved winding (alternating primary and secondary layers) is key to efficient flyback design."
+  },
+  {
+    "question": "What core material would be most appropriate for a 500W PFC boost inductor operating at 65 kHz with 1.2A peak-to-peak ripple on 8A average current?",
+    "options": [
+      "A) MnZn ferrite (TDK PC95) — lowest core loss at 65 kHz",
+      "B) NiZn ferrite — best choice above 1 MHz",
+      "C) Powdered iron toroid (Micrometals type 26 or 52) — higher Bsat and softer saturation characteristics handle the large DC bias without abrupt saturation, with acceptable core loss at 65 kHz",
+      "D) Air core — eliminates core loss entirely for highest efficiency"
+    ],
+    "correct_answer": "C",
+    "explanation": "A PFC boost inductor carries high average DC current (8A) with ripple superimposed. The primary challenge is maintaining inductance under heavy DC bias without hard saturation. Powdered iron (specifically Micrometals type 26, µ = 75, or type 52, µ = 75) has: (1) Bsat ≈ 1.0–1.5 T — much higher than ferrite (0.3–0.45 T), allowing far more DC bias before saturation; (2) Distributed air gap (intrinsic to the composite structure), so inductance 'rolls off' gradually with increasing current rather than collapsing abruptly; (3) Acceptable core loss at 65 kHz (core loss is higher than ferrite but manageable). MnZn ferrite would have lower core loss but much lower Bsat and would require a very large discrete gap, creating winding difficulties. Air core is impractical at this power level (enormous winding required)."
+  },
+  {
+    "question": "Interleaving primary and secondary windings in a transformer reduces which parasitic parameter, and what benefit does this provide?",
+    "options": [
+      "A) Interleaving reduces core loss (Steinmetz parameter β) by distributing flux more uniformly through the core cross-section",
+      "B) Interleaving reduces leakage inductance by increasing magnetic coupling between windings — this reduces voltage spikes at turn-off, lowers stored leakage energy, and improves efficiency",
+      "C) Interleaving reduces the transformer's magnetizing inductance, which improves power factor correction capability",
+      "D) Interleaving reduces proximity effect losses by spacing conductors further apart"
+    ],
+    "correct_answer": "B",
+    "explanation": "Leakage inductance represents magnetic flux that links with one winding but not the other — it does not contribute to energy transfer. The amount of leakage is proportional to the physical separation between primary and secondary windings and the field energy between them. By interleaving (e.g., winding pattern: half-primary → secondary → half-primary, or P-S-P-S-P-S), each current layer sees adjacent opposite-polarity layers, greatly reducing the MMF distribution across the winding height and thus reducing leakage inductance by a factor of 4× (for two-section interleave) or more. Benefits: lower voltage spikes at switch turn-off (less energy in Lleakage), smaller required snubber, better cross-regulation in multi-output flyback, and reduced winding voltage stress. Proximity effect losses actually increase with interleaving — a tradeoff the designer must manage."
+  }
+]

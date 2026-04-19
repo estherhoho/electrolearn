@@ -1,0 +1,466 @@
+{
+  "subject": "RF and Wireless Communications",
+  "description": "A comprehensive course covering RF engineering fundamentals, circuit building blocks, modulation schemes, wireless standards, and system design — from antenna theory to PCB layout and regulatory compliance.",
+  "difficulty": "intermediate",
+  "estimated_total_hours": 15,
+  "modules": [
+    {
+      "id": "mod_01",
+      "title": "RF Fundamentals",
+      "description": "Core RF concepts including the electromagnetic spectrum, transmission line theory, and antenna fundamentals.",
+      "lessons": [
+        {
+          "id": "les_01",
+          "title": "RF and Electromagnetic Spectrum",
+          "description": "Introduction to radio frequency engineering: frequency bands, wavelength, power units (dBm, dBi), and free-space path loss.",
+          "file": "lessons/01_les_01.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": [],
+          "learning_objectives": [
+            "Identify major RF frequency bands and their applications",
+            "Calculate wavelength from frequency using λ=c/f",
+            "Convert between mW and dBm and between linear and logarithmic gain",
+            "Apply the free-space path loss equation (Friis transmission formula)",
+            "Explain why RF engineers use logarithmic scales"
+          ],
+          "key_concepts": ["electromagnetic spectrum", "frequency bands", "wavelength", "dBm", "dBi", "dBd", "free-space path loss", "FSPL", "speed of light", "HF", "VHF", "UHF", "microwave"],
+          "resources": [
+            {
+              "title": "Introduction to RF Engineering",
+              "url": "https://www.allaboutcircuits.com/technical-articles/introduction-to-rf-engineering/",
+              "source": "All About Circuits",
+              "type": "article",
+              "description": "Broad overview of the RF engineering field including spectrum, units, and key concepts",
+              "is_primary": true
+            },
+            {
+              "title": "RF Basics - RF for Non-RF Engineers",
+              "url": "https://www.ti.com/lit/an/swra048/swra048.pdf",
+              "source": "Texas Instruments",
+              "type": "application note",
+              "description": "Accessible TI application note covering dBm, path loss, sensitivity, and link budgets",
+              "is_primary": false
+            },
+            {
+              "title": "dBm, dBW, dBd, dBi — What Does It All Mean?",
+              "url": "https://www.antenna-theory.com/basics/decibels.php",
+              "source": "Antenna-Theory.com",
+              "type": "tutorial",
+              "description": "Practical explainer on RF power and gain units with worked examples",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_02",
+          "title": "Transmission Lines and Impedance Matching",
+          "description": "Coaxial cables, microstrip lines, characteristic impedance, reflection coefficient, VSWR, and Smith chart navigation.",
+          "file": "lessons/02_les_02.md",
+          "duration_minutes": 60,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "Explain why characteristic impedance matters in RF systems",
+            "Calculate reflection coefficient Γ and VSWR from impedance mismatch",
+            "Identify common transmission line types and their trade-offs",
+            "Locate impedance points on a Smith chart",
+            "Design a simple L-network matching circuit"
+          ],
+          "key_concepts": ["characteristic impedance", "50 ohm standard", "coaxial cable", "microstrip", "stripline", "reflection coefficient", "VSWR", "standing waves", "Smith chart", "L-network", "quarter-wave transformer"],
+          "resources": [
+            {
+              "title": "Transmission Lines — All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/alternating-current/chpt-14/introduction-to-transmission-lines/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter on transmission line theory including standing waves and VSWR",
+              "is_primary": true
+            },
+            {
+              "title": "Smith Chart Tutorial",
+              "url": "https://www.antenna-theory.com/tutorial/smith/smithchart.php",
+              "source": "Antenna-Theory.com",
+              "type": "tutorial",
+              "description": "Step-by-step Smith chart tutorial from basics to impedance matching",
+              "is_primary": false
+            },
+            {
+              "title": "VSWR Explained",
+              "url": "https://www.electronics-notes.com/articles/antennas-propagation/vswr/what-is-vswr.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Clear explanation of VSWR, its causes, measurement, and practical implications",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_03",
+          "title": "Antennas and Radiation",
+          "description": "Dipole, monopole, and patch antennas; gain, directivity, radiation patterns, beamwidth, and polarization.",
+          "file": "lessons/03_les_03.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Explain how a dipole antenna converts current to electromagnetic radiation",
+            "Distinguish antenna gain from directivity",
+            "Interpret a radiation pattern diagram (polar plot)",
+            "Select an appropriate antenna type for a given wireless application",
+            "Explain the effects of antenna polarization mismatch"
+          ],
+          "key_concepts": ["dipole antenna", "monopole antenna", "patch antenna", "Yagi-Uda", "antenna gain", "directivity", "radiation pattern", "beamwidth", "polarization", "isotropic radiator", "antenna efficiency"],
+          "resources": [
+            {
+              "title": "Antenna Basics — Antenna-Theory.com",
+              "url": "https://www.antenna-theory.com/basics/main.php",
+              "source": "Antenna-Theory.com",
+              "type": "tutorial",
+              "description": "Comprehensive beginner-to-intermediate antenna tutorial series with clear diagrams",
+              "is_primary": true
+            },
+            {
+              "title": "Antenna Fundamentals — SparkFun",
+              "url": "https://learn.sparkfun.com/tutorials/antenna-basics/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical antenna tutorial aimed at makers and embedded engineers",
+              "is_primary": false
+            },
+            {
+              "title": "Antenna Gain vs Directivity",
+              "url": "https://www.electronics-notes.com/articles/antennas-propagation/antenna-theory/gain-directivity.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Detailed comparison of gain and directivity with practical examples",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_02",
+      "title": "RF Circuit Blocks",
+      "description": "Key RF subsystem building blocks: amplifiers, mixers, oscillators, and phase-locked loops.",
+      "lessons": [
+        {
+          "id": "les_04",
+          "title": "Low Noise Amplifiers and Power Amplifiers",
+          "description": "LNA noise figure and gain, PA classes A through E, P1dB compression, IP3 linearity, and efficiency trade-offs.",
+          "file": "lessons/04_les_04.md",
+          "duration_minutes": 55,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_03"],
+          "learning_objectives": [
+            "Calculate cascaded noise figure using Friis's noise formula",
+            "Interpret P1dB and IP3 specifications on an amplifier datasheet",
+            "Compare Class A, B, AB, C, and E amplifier efficiency and linearity",
+            "Select an LNA or PA for a specific application (e.g., WiFi, cellular)",
+            "Explain why LNA placement before other lossy components is critical"
+          ],
+          "key_concepts": ["noise figure", "noise temperature", "cascaded NF", "Friis noise formula", "gain", "P1dB", "IP3", "OIP3", "IIP3", "Class A", "Class B", "Class AB", "Class C", "Class E", "PAE", "power added efficiency"],
+          "resources": [
+            {
+              "title": "Low Noise Amplifier Design Guide",
+              "url": "https://www.minicircuits.com/appdoc/AN60-002.pdf",
+              "source": "Mini-Circuits",
+              "type": "application note",
+              "description": "Practical LNA design application note from a leading RF component vendor",
+              "is_primary": true
+            },
+            {
+              "title": "RF Amplifier Basics — Electronics Notes",
+              "url": "https://www.electronics-notes.com/articles/radio/rf-electronics-design/rf-rf-amplifier.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Overview of RF amplifier classes, specifications, and design considerations",
+              "is_primary": false
+            },
+            {
+              "title": "Understanding Amplifier Linearity: P1dB and IP3",
+              "url": "https://www.allaboutcircuits.com/technical-articles/understanding-amplifier-linearity-p1db-ip3/",
+              "source": "All About Circuits",
+              "type": "article",
+              "description": "In-depth explanation of compression point and intercept point with graphical examples",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_05",
+          "title": "Mixers and Frequency Conversion",
+          "description": "Upconversion and downconversion, IF selection, LO leakage, image frequency, double-balanced and IQ mixers.",
+          "file": "lessons/05_les_05.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Explain how a mixer produces sum and difference frequencies",
+            "Calculate the image frequency for a superheterodyne receiver",
+            "Distinguish between single-balanced and double-balanced mixer topologies",
+            "Explain the role of I and Q channels in a quadrature mixer",
+            "Identify key mixer specifications: conversion loss, isolation, LO drive level"
+          ],
+          "key_concepts": ["mixer", "frequency conversion", "upconversion", "downconversion", "IF", "LO", "RF port", "image frequency", "image rejection", "single-sideband", "double-balanced mixer", "IQ mixer", "quadrature", "conversion loss"],
+          "resources": [
+            {
+              "title": "Mixers — RF and Microwave Electronics",
+              "url": "https://www.electronics-notes.com/articles/radio/rf-electronics-design/rf-mixers.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Comprehensive mixer tutorial covering theory, types, and key specifications",
+              "is_primary": true
+            },
+            {
+              "title": "Understanding RF Mixers",
+              "url": "https://www.minicircuits.com/appdoc/AN00-009.pdf",
+              "source": "Mini-Circuits",
+              "type": "application note",
+              "description": "Industry application note on mixer fundamentals, isolation, and conversion loss",
+              "is_primary": false
+            },
+            {
+              "title": "IQ Modulation Fundamentals",
+              "url": "https://www.tek.com/document/primer/iq-modulation-fundamentals",
+              "source": "Tektronix",
+              "type": "article",
+              "description": "Clear introduction to in-phase and quadrature signal processing",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_06",
+          "title": "Oscillators and PLLs",
+          "description": "VCO design, phase noise, PLL loop dynamics, charge-pump synthesizers, and reference oscillator selection.",
+          "file": "lessons/06_les_06.md",
+          "duration_minutes": 55,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_05"],
+          "learning_objectives": [
+            "Explain Barkhausen's criterion for oscillation",
+            "Interpret a phase noise plot and understand its impact on system performance",
+            "Describe the operation of a charge-pump PLL frequency synthesizer",
+            "Select between TCXO, VCXO, and OCXO reference oscillators",
+            "Calculate PLL output frequency from reference and divider ratio"
+          ],
+          "key_concepts": ["oscillator", "Barkhausen criterion", "VCO", "VCXO", "TCXO", "OCXO", "phase noise", "dBc/Hz", "PLL", "phase detector", "loop filter", "charge pump", "divider", "frequency synthesizer", "integer-N", "fractional-N"],
+          "resources": [
+            {
+              "title": "Phase-Locked Loop Fundamentals",
+              "url": "https://www.ti.com/lit/an/swra029/swra029.pdf",
+              "source": "Texas Instruments",
+              "type": "application note",
+              "description": "TI application note on PLL architecture, loop filter design, and lock time",
+              "is_primary": true
+            },
+            {
+              "title": "Oscillator Fundamentals",
+              "url": "https://www.electronics-notes.com/articles/radio/rf-electronics-design/rf-oscillator.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Overview of RF oscillator types, topologies, and specifications",
+              "is_primary": false
+            },
+            {
+              "title": "Phase Noise in Oscillators",
+              "url": "https://www.allaboutcircuits.com/technical-articles/phase-noise-in-oscillators/",
+              "source": "All About Circuits",
+              "type": "article",
+              "description": "Detailed tutorial on phase noise causes, measurement, and mitigation",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_03",
+      "title": "Modulation and Standards",
+      "description": "Digital and analog modulation techniques, spectral efficiency, and major wireless communication standards.",
+      "lessons": [
+        {
+          "id": "les_07",
+          "title": "Modulation Schemes",
+          "description": "AM, FM, BPSK, QPSK, 16/64/256-QAM; spectral efficiency, Eb/No, BER curves, and PAPR.",
+          "file": "lessons/07_les_07.md",
+          "duration_minutes": 55,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_06"],
+          "learning_objectives": [
+            "Explain how AM and FM encode information in a carrier signal",
+            "Draw and interpret signal constellation diagrams for BPSK, QPSK, and QAM",
+            "Calculate spectral efficiency (bits/s/Hz) for common modulation schemes",
+            "Relate Eb/No to BER and explain the trade-off between modulation order and sensitivity",
+            "Explain why high-order QAM requires higher SNR and PA linearity"
+          ],
+          "key_concepts": ["amplitude modulation", "frequency modulation", "BPSK", "QPSK", "16-QAM", "64-QAM", "256-QAM", "constellation diagram", "spectral efficiency", "Eb/No", "BER", "PAPR", "OFDM", "guard interval"],
+          "resources": [
+            {
+              "title": "Digital Modulation — Electronics Notes",
+              "url": "https://www.electronics-notes.com/articles/radio/modulation/digital-modulation.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Comprehensive overview of digital modulation types with constellation diagrams",
+              "is_primary": true
+            },
+            {
+              "title": "Introduction to Digital Modulation — National Instruments",
+              "url": "https://www.ni.com/en-us/innovations/white-papers/06/introduction-to-digital-modulation.html",
+              "source": "National Instruments",
+              "type": "white paper",
+              "description": "Clear introduction to PSK, QAM, and their spectral properties",
+              "is_primary": false
+            },
+            {
+              "title": "BER vs Eb/No for Common Modulation Schemes",
+              "url": "https://www.dsprelated.com/showarticle/283.php",
+              "source": "DSPRelated",
+              "type": "article",
+              "description": "Rigorous tutorial on BER calculations and waterfall curves for digital modulations",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_08",
+          "title": "Wireless Standards",
+          "description": "WiFi 802.11 a/b/g/n/ac/ax, Bluetooth classic and BLE, Zigbee, LoRa/LoRaWAN, and 5G NR fundamentals.",
+          "file": "lessons/08_les_08.md",
+          "duration_minutes": 60,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_07"],
+          "learning_objectives": [
+            "Compare 802.11 WiFi generations by frequency, channel width, and peak data rate",
+            "Distinguish Bluetooth Classic from BLE and explain when to use each",
+            "Explain LoRa spread spectrum and why it achieves long range at low power",
+            "Describe 5G NR frequency bands (Sub-6 GHz and mmWave) and use cases",
+            "Select an appropriate wireless standard given range, data rate, and power requirements"
+          ],
+          "key_concepts": ["802.11a/b/g/n/ac/ax", "WiFi 6", "WiFi 6E", "Bluetooth Classic", "BLE", "Zigbee", "IEEE 802.15.4", "LoRa", "LoRaWAN", "spreading factor", "5G NR", "Sub-6 GHz", "mmWave", "OFDMA", "MU-MIMO"],
+          "resources": [
+            {
+              "title": "Wi-Fi Standards Explained — Electronics Notes",
+              "url": "https://www.electronics-notes.com/articles/connectivity/wifi-ieee-802-11/standards-802-11.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Side-by-side comparison of all 802.11 standards with specifications",
+              "is_primary": true
+            },
+            {
+              "title": "LoRa and LoRaWAN — A Technical Introduction",
+              "url": "https://lora-alliance.org/resource_hub/what-is-lorawan/",
+              "source": "LoRa Alliance",
+              "type": "white paper",
+              "description": "Official LoRa Alliance introduction to the technology and architecture",
+              "is_primary": false
+            },
+            {
+              "title": "5G NR Explained",
+              "url": "https://www.qualcomm.com/research/5g/5g-nr",
+              "source": "Qualcomm",
+              "type": "article",
+              "description": "Qualcomm's overview of 5G New Radio technology, bands, and capabilities",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_04",
+      "title": "RF System Design",
+      "description": "End-to-end system design: link budget analysis, PCB layout best practices, and EMC/regulatory compliance.",
+      "lessons": [
+        {
+          "id": "les_09",
+          "title": "Link Budget Analysis",
+          "description": "EIRP, receiver sensitivity, SNR margin, fade margin, Friis equation, and complete link budget worksheet.",
+          "file": "lessons/09_les_09.md",
+          "duration_minutes": 60,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_08"],
+          "learning_objectives": [
+            "Calculate EIRP from transmit power and antenna gain",
+            "Compute free-space path loss using the Friis transmission equation",
+            "Determine receiver sensitivity from noise figure, bandwidth, and required SNR",
+            "Build a complete link budget spreadsheet and interpret the link margin",
+            "Apply fade margin to account for channel variability"
+          ],
+          "key_concepts": ["EIRP", "ERP", "receiver sensitivity", "noise floor", "SNR", "link margin", "fade margin", "Friis equation", "path loss exponent", "log-distance model", "multipath fading", "link budget"],
+          "resources": [
+            {
+              "title": "RF Link Budget Analysis",
+              "url": "https://www.ti.com/lit/an/swra114d/swra114d.pdf",
+              "source": "Texas Instruments",
+              "type": "application note",
+              "description": "Step-by-step link budget guide from TI with worked examples for sub-GHz systems",
+              "is_primary": true
+            },
+            {
+              "title": "Link Budget Tutorial — Electronics Notes",
+              "url": "https://www.electronics-notes.com/articles/antennas-propagation/propagation-overview/link-budget.php",
+              "source": "Electronics Notes",
+              "type": "article",
+              "description": "Detailed link budget tutorial covering all components from TX to RX",
+              "is_primary": false
+            },
+            {
+              "title": "RF Path Loss & Friis Transmission Equation",
+              "url": "https://www.antenna-theory.com/basics/friis.php",
+              "source": "Antenna-Theory.com",
+              "type": "tutorial",
+              "description": "Mathematical derivation and practical application of the Friis equation",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_10",
+          "title": "RF PCB Layout and EMC",
+          "description": "Microstrip impedance calculation, ground planes, via stitching, RF shielding, and FCC/CE compliance.",
+          "file": "lessons/10_les_10.md",
+          "duration_minutes": 55,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_09"],
+          "learning_objectives": [
+            "Calculate microstrip trace width for 50-ohm impedance on standard PCB stackup",
+            "Explain why solid ground planes are essential in RF PCB design",
+            "Apply via stitching around RF traces to suppress ground inductance",
+            "Identify common EMC failure modes and pre-compliance test strategies",
+            "Understand the scope of FCC Part 15 and CE marking for intentional radiators"
+          ],
+          "key_concepts": ["microstrip", "stripline", "controlled impedance", "ground plane", "via stitching", "RF shield", "copper pour", "EMI", "EMC", "FCC Part 15", "CE marking", "ETSI", "pre-compliance", "spectrum analyzer", "near-field probe"],
+          "resources": [
+            {
+              "title": "RF PCB Design Guidelines — Würth Elektronik",
+              "url": "https://www.we-online.com/en/support/knowledge/blog/we-blog/2020/rf-pcb-layout-tips",
+              "source": "Würth Elektronik",
+              "type": "article",
+              "description": "Practical RF PCB layout tips from a PCB materials and components manufacturer",
+              "is_primary": true
+            },
+            {
+              "title": "Controlled Impedance PCB Design",
+              "url": "https://resources.pcb.cadence.com/blog/2020-controlled-impedance-pcb-design",
+              "source": "Cadence",
+              "type": "article",
+              "description": "Overview of impedance-controlled routing for RF and high-speed digital signals",
+              "is_primary": false
+            },
+            {
+              "title": "FCC Part 15 Overview for Hardware Developers",
+              "url": "https://learn.sparkfun.com/tutorials/are-you-ready-to-hackrf/fcc-part-15-basics",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical guide to FCC Part 15 requirements for hardware developers and makers",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

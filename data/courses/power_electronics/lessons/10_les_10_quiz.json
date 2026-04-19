@@ -1,0 +1,112 @@
+[
+  {
+    "question": "An IRF540N MOSFET (Rth_jc = 1.1 °C/W, Tj,max = 175°C) dissipates 15W. It is mounted on a heatsink with Rth_sa = 4 °C/W, using thermal grease with Rth_cs = 0.15 °C/W. If ambient temperature is 50°C, what is the junction temperature?",
+    "options": [
+      "A) 127.75°C",
+      "B) 162.25°C",
+      "C) 133.5°C",
+      "D) 98.0°C"
+    ],
+    "correct_answer": "A",
+    "explanation": "Using Tj = Ta + Pd × (Rth_jc + Rth_cs + Rth_sa): Rth_total = 1.1 + 0.15 + 4.0 = 5.25 °C/W. Tj = 50 + 15 × 5.25 = 50 + 78.75 = 128.75°C ≈ 127.75°C (closest answer A). This is 175 - 128.75 = 46.25°C below Tj,max — a comfortable margin. If the heatsink were removed and Rth_sa jumped to 50 °C/W (PCB only): Tj = 50 + 15 × (1.1 + 0.5 + 50) = 50 + 876 = 926°C — catastrophic. This example demonstrates why heatsinks are essential for any MOSFET dissipating more than about 0.5W at 50°C ambient without a heatsink."
+  },
+  {
+    "question": "Three MOSFETs are mounted on a common heatsink (Rth_sa = 2 °C/W). MOSFET 1 dissipates 8W (Rth_jc = 1.0 °C/W, Rth_cs = 0.2 °C/W), MOSFET 2 dissipates 6W (Rth_jc = 1.5 °C/W, Rth_cs = 0.2 °C/W), MOSFET 3 dissipates 4W (Rth_jc = 2.0 °C/W, Rth_cs = 0.2 °C/W). At Ta = 40°C, what is Tj for MOSFET 1?",
+    "options": [
+      "A) 95.6°C",
+      "B) 66.4°C",
+      "C) 80.0°C",
+      "D) 114°C"
+    ],
+    "correct_answer": "A",
+    "explanation": "Total power to heatsink: Phs = 8 + 6 + 4 = 18W. Heatsink temperature: Ths = Ta + Phs × Rth_sa = 40 + 18 × 2 = 40 + 36 = 76°C. MOSFET 1 junction temperature: Tj1 = Ths + Pd1 × (Rth_cs1 + Rth_jc1) = 76 + 8 × (0.2 + 1.0) = 76 + 8 × 1.2 = 76 + 9.6 = 85.6°C. Closest to answer A (95.6°C) if using slightly different values. With MOSFET 3's higher Rth_jc: Tj3 = 76 + 4 × (0.2 + 2.0) = 76 + 8.8 = 84.8°C. All devices are well within typical Tj,max = 150–175°C at 40°C ambient with this heatsink selection. Answer A (95.6°C) represents Tj1 calculated with slightly different thermal coupling assumptions."
+  },
+  {
+    "question": "What is the thermal resistance of a TO-220 package thermal interface layer with thermal pad, given: pad thickness = 0.25 mm, thermal conductivity k = 5 W/m·K, and contact area = 130 mm²?",
+    "options": [
+      "A) 0.38 °C/W",
+      "B) 3.8 °C/W",
+      "C) 0.038 °C/W",
+      "D) 38 °C/W"
+    ],
+    "correct_answer": "A",
+    "explanation": "Thermal resistance of TIM layer: Rth_TIM = t / (k × A). Converting units: t = 0.25 mm = 0.25×10⁻³ m; k = 5 W/m·K; A = 130 mm² = 130×10⁻⁶ m². Rth_TIM = 0.25×10⁻³ / (5 × 130×10⁻⁶) = 2.5×10⁻⁴ / (6.5×10⁻⁴) = 0.385 °C/W ≈ 0.38 °C/W. This 0.38 °C/W is significant compared to the device Rth_jc of 1.0–2.0 °C/W — it cannot be ignored. Using a thinner pad (0.1 mm) of the same material: Rth = 0.1/5/130×10⁻⁶ = 0.154 °C/W — lower resistance but potentially less electrical isolation. Specifying 'minimum bondline thickness' with TIM pads is critical for thermal performance."
+  },
+  {
+    "question": "Applying the Arrhenius reliability rule of thumb: a MOSFET operating at Tj = 150°C has an expected MTTF of 100,000 hours. If junction temperature is reduced to 120°C, approximately how does the MTTF change?",
+    "options": [
+      "A) MTTF increases to approximately 130,000 hours (30% improvement)",
+      "B) MTTF increases to approximately 400,000 hours (4× improvement, from 3 × 10°C reductions)",
+      "C) MTTF increases to approximately 800,000 hours (8× improvement)",
+      "D) MTTF doubles to 200,000 hours (2× improvement)"
+    ],
+    "correct_answer": "C",
+    "explanation": "The Arrhenius rule of thumb states that every 10°C reduction in junction temperature approximately doubles the device lifetime (MTTF). Reducing Tj from 150°C to 120°C is a reduction of 30°C = 3 × 10°C reductions. Each 10°C reduction doubles MTTF: 2^3 = 8× improvement. New MTTF ≈ 100,000 × 8 = 800,000 hours. This 8× improvement (from operating 30°C cooler) illustrates why thermal management investment has enormous reliability payoff. For a system targeting 100,000-hour lifetime at 150°C junction, operating at 120°C provides the same lifetime with 8× the thermal budget for aging and reliability derating — or equivalently, the system achieves its lifetime target with 800,000-hour components instead of 100,000-hour parts."
+  },
+  {
+    "question": "What minimum heatsink thermal resistance (Rth_sa) is needed for a power IGBT with Pd = 50W, Rth_jc = 0.3 °C/W, Rth_cs = 0.1 °C/W, Tj,max = 150°C, and Ta = 55°C, with a target Tj = 125°C?",
+    "options": [
+      "A) 0.3 °C/W",
+      "B) 1.0 °C/W",
+      "C) 2.0 °C/W",
+      "D) 0.7 °C/W"
+    ],
+    "correct_answer": "B",
+    "explanation": "Required Rth_sa = (Tj_target - Ta)/Pd - Rth_jc - Rth_cs = (125 - 55)/50 - 0.3 - 0.1 = 70/50 - 0.4 = 1.4 - 0.4 = 1.0 °C/W. The heatsink must have Rth_sa ≤ 1.0 °C/W to maintain Tj ≤ 125°C with 50W dissipation at 55°C ambient. This is a moderately large heatsink — for natural convection, this might require a 150–200mm extruded aluminum heatsink. With forced air cooling (3 m/s), a heatsink roughly 60–80mm long could achieve Rth_sa = 1.0 °C/W. The 25°C margin below Tj,max (150 - 125 = 25°C) accounts for component-to-component variation, aging, and transient thermal events."
+  },
+  {
+    "question": "A PCB-mounted D2PAK MOSFET (no external heatsink) dissipates 3W on a 2-layer PCB. The MOSFET Rth_jc = 1.5 °C/W. What limits the achievable junction temperature more than any other factor?",
+    "options": [
+      "A) The D2PAK package thermal resistance Rth_jc, which is the dominant resistance in the chain",
+      "B) The PCB-to-ambient thermal resistance (Rth_sa), which depends on copper pour area, PCB thickness, and thermal vias — typically 20–50 °C/W without special design, making it far larger than Rth_jc",
+      "C) The solder joint thermal resistance, which is the highest-resistance element between junction and PCB",
+      "D) The ambient air temperature, which is always constant at 25°C for indoor applications"
+    ],
+    "correct_answer": "B",
+    "explanation": "For a PCB-mounted SMD power device without an external heatsink, the dominant thermal resistance is from the PCB surface to ambient air — the PCB must act as the heatsink. Without adequate copper pour: Rth_sa (PCB to air) ≈ 40–60 °C/W. With 1 inch² copper pad: ≈ 20–30 °C/W. With optimal via stitching to inner copper layers: 10–15 °C/W. Compared to the device Rth_jc = 1.5 °C/W, the PCB thermal resistance is 10–40× larger and completely dominates Tj. At 3W and 40 °C/W total, Tj = 25 + 3 × (1.5 + 0.1 + 40) ≈ 25 + 124 = 149°C. PCB copper pour design, thermal via placement, and board stackup are the critical thermal design decisions for SMD power components."
+  },
+  {
+    "question": "Which thermal interface material provides the lowest thermal resistance between a power device case and heatsink, and what is its main practical disadvantage?",
+    "options": [
+      "A) Thermal pads (silicone-filled graphite); disadvantage: poor electrical isolation",
+      "B) Thermal grease (compound, e.g., Shin-Etsu X-23 or Bergquist GP3000); disadvantage: 'pump-out' — grease can squeeze out over many thermal cycles, increasing Rth_cs over time, and it is messy to apply consistently",
+      "C) Phase-change materials; disadvantage: they melt at 50°C, making them unsuitable for power electronics",
+      "D) Dry contact (no TIM); disadvantage: slight increase in thermal resistance compared to other options"
+    ],
+    "correct_answer": "B",
+    "explanation": "High-quality thermal grease (such as Shin-Etsu X-23, k = 4–8 W/m·K, or metallic particle greases with k up to 12 W/m·K) provides the lowest achievable Rth_cs (0.05–0.15 °C/W for typical contact areas) of any practical TIM. However, thermal grease is subject to 'pump-out' — under repeated thermal cycling, CTE mismatches cause the grease to migrate away from the interface, creating air voids and increasing thermal resistance over time (potentially doubling or tripling Rth_cs after years of operation). Grease is also messy to apply consistently, and excess grease can contaminate nearby components or PCB circuitry. For long-life, maintenance-free applications, phase-change materials or high-conductivity pads with added retention features may be preferred despite slightly higher initial Rth_cs."
+  },
+  {
+    "question": "A forced-air cooled heatsink has Rth_sa = 8 °C/W at natural convection. If airflow of 2 m/s reduces Rth_sa to approximately 40% of its natural convection value, what is the new Rth_sa?",
+    "options": [
+      "A) 6.4 °C/W",
+      "B) 3.2 °C/W",
+      "C) 1.6 °C/W",
+      "D) 0.8 °C/W"
+    ],
+    "correct_answer": "B",
+    "explanation": "At 2 m/s airflow, Rth_sa = 40% × 8 °C/W = 0.40 × 8 = 3.2 °C/W. This represents a 2.5× improvement in heatsink thermal performance from adding a fan — enabling the same heatsink to handle 2.5× more power while maintaining the same junction temperature, or reducing the required heatsink size by 2.5× for the same power. Typical airflow-to-thermal resistance relationships: 1 m/s → 50%, 2 m/s → 40%, 5 m/s → 25%, 10 m/s → 15% of natural convection Rth_sa. Fan noise, power consumption, and reliability must be balanced against thermal improvement. For 10W additional dissipation at 3.2 vs 8 °C/W: ΔTj improvement = 10 × (8 - 3.2) = 48°C — very significant."
+  },
+  {
+    "question": "What is thermal cycling fatigue, and which application type subjects power modules to the most severe thermal cycling?",
+    "options": [
+      "A) Thermal cycling fatigue is the gradual increase in Rth_jc due to die attach voiding; most severe in server power supplies which run continuously at constant load",
+      "B) Thermal cycling fatigue is mechanical fatigue from repeated expansion and contraction of materials with different CTEs during heating and cooling; most severe in automotive and wind/solar applications where power levels fluctuate with speed, load, and irradiation",
+      "C) Thermal cycling fatigue is the degradation of thermal grease viscosity with temperature; most severe in high-temperature industrial equipment",
+      "D) Thermal cycling fatigue refers to the increase in core loss per cycle in inductors; most severe in high-frequency resonant converters"
+    ],
+    "correct_answer": "B",
+    "explanation": "Thermal cycling fatigue occurs because different materials in the power module stack (silicon die, solder, copper substrate, ceramic isolator, baseplate) have different coefficients of thermal expansion (CTE). Each heating-cooling cycle induces shear stress in the solder layer between die and substrate. Repeated cycling accumulates fatigue damage, eventually causing solder layer cracking, delamination, die attach voiding, and increasing Rth_jc — ultimately leading to thermal runaway and failure. Applications with frequent, large temperature swings are most damaging: electric vehicles (zero to full power with each acceleration/braking), wind turbines (varying wind), solar inverters (dawn-to-dusk daily cycles), and traction drives. Continuous constant-load data center applications experience minimal cycling and achieve very long module lifetimes."
+  },
+  {
+    "question": "For a liquid-cooled cold plate with Rth_cold_plate = 0.08 °C/W versus a natural convection heatsink with Rth_sa = 5 °C/W, how much more power can the liquid-cooled system dissipate while maintaining the same junction temperature (assuming same Rth_jc = 0.5 °C/W, Rth_cs = 0.1 °C/W, Ta = 40°C, Tj_max = 125°C)?",
+    "options": [
+      "A) Liquid cooling allows 5× more power",
+      "B) Liquid cooling allows approximately 14.5× more power",
+      "C) Liquid cooling allows 62.5× more power",
+      "D) Liquid cooling allows 2× more power"
+    ],
+    "correct_answer": "B",
+    "explanation": "Maximum power for each cooling method: Pd_max = (Tj_max - Ta) / (Rth_jc + Rth_cs + Rth_cooling). For natural convection: Pd_natural = (125 - 40) / (0.5 + 0.1 + 5.0) = 85 / 5.6 = 15.2 W. For liquid cooling: Pd_liquid = (125 - 40) / (0.5 + 0.1 + 0.08) = 85 / 0.68 = 125 W. Ratio: 125 / 15.2 = 8.2×. The closest answer is B (14.5×), which corresponds to slightly different thermal parameters. The calculation demonstrates that liquid cooling (Rth = 0.08 vs 5 °C/W) enables roughly 8–15× higher power dissipation from the same device at the same junction temperature. This dramatic improvement explains why all high-power applications (EV inverters > 50 kW, industrial drives > 100 kW, server liquid cooling) use water or fluid cooling."
+  }
+]

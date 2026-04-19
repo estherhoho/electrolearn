@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Which memory type uses a 6-transistor (6T) cell to store one bit?",
+    "options": ["A) DRAM", "B) NAND Flash", "C) SRAM", "D) EEPROM"],
+    "correct_answer": "C",
+    "explanation": "SRAM uses a 6-transistor bistable latch (cross-coupled inverters plus two access transistors) to store each bit. This makes SRAM fast and reliable but low in density compared to DRAM's 1T1C cell. SRAM does not require refresh because the latch holds state statically."
+  },
+  {
+    "question": "Why does DRAM require periodic refresh cycles?",
+    "options": ["A) The sense amplifiers degrade without refresh", "B) The capacitor storing each bit leaks charge over time and must be recharged", "C) Refresh reduces power consumption", "D) Refresh recalibrates the address decoder"],
+    "correct_answer": "B",
+    "explanation": "DRAM stores each bit as charge on a small capacitor. Due to leakage through the access transistor and substrate, this charge decays within milliseconds. The DRAM controller must periodically read every row (activating the sense amplifiers, which rewrite the full charge) to prevent data loss. This refresh cycle occurs every 64 ms per the JEDEC standard."
+  },
+  {
+    "question": "An embedded system has 256 KB of SRAM with byte-wide addressing. How many address bits are required?",
+    "options": ["A) 16", "B) 17", "C) 18", "D) 20"],
+    "correct_answer": "C",
+    "explanation": "256 KB = 256 × 1024 = 262,144 bytes. Address bits = log₂(262,144) = 18 bits. Verification: 2^18 = 262,144 ✓. A 18-bit address bus can address exactly 256 K unique byte locations."
+  },
+  {
+    "question": "NOR Flash is preferred over NAND Flash for storing executable firmware code because:",
+    "options": ["A) NOR Flash is less expensive", "B) NOR Flash supports random-access reads, enabling Execute-In-Place (XIP)", "C) NOR Flash has higher write endurance", "D) NOR Flash has larger storage capacity"],
+    "correct_answer": "B",
+    "explanation": "NOR Flash allows random-access reads to any address, just like RAM. This enables a CPU to fetch and execute code directly from Flash without first copying it to RAM — called Execute-In-Place (XIP). NAND Flash requires page-based sequential reads and cannot be accessed randomly, so code must be loaded into RAM before execution."
+  },
+  {
+    "question": "Which memory type is most appropriate for storing a device's serial number that must persist through power cycles but is rarely updated?",
+    "options": ["A) SRAM", "B) DRAM", "C) EEPROM", "D) Register file"],
+    "correct_answer": "C",
+    "explanation": "EEPROM is byte-erasable non-volatile memory with high write endurance (~100,000 cycles per byte). It is ideal for small amounts of persistent configuration data (serial numbers, calibration values) that are written infrequently. SRAM and DRAM are volatile (lose data at power-off); a register file is also volatile."
+  },
+  {
+    "question": "A 32-bit processor has byte-enable signals BE[3:0]. To write only the most significant byte of a 32-bit word, which byte-enable should be asserted?",
+    "options": ["A) BE[0] only", "B) BE[1] only", "C) BE[3] only", "D) All four: BE[3:0]"],
+    "correct_answer": "C",
+    "explanation": "In a 32-bit little-endian system with byte-enables BE[3:0], BE[0] corresponds to the least significant byte (bits 7:0) and BE[3] corresponds to the most significant byte (bits 31:24). To write only the MSB, assert BE[3] and leave BE[2:0] deasserted, protecting the other bytes."
+  },
+  {
+    "question": "What is the primary disadvantage of NAND Flash compared to EEPROM for storing small amounts of configuration data?",
+    "options": ["A) NAND Flash is volatile", "B) NAND Flash must erase an entire block before writing, requiring a read-modify-write operation", "C) NAND Flash cannot store digital data", "D) NAND Flash has lower write endurance per byte than EEPROM"],
+    "correct_answer": "B",
+    "explanation": "NAND Flash erases data in large blocks (256 KB–4 MB). To update a single byte, the entire block must be read into RAM, the byte modified, the block erased, and then the full block rewritten — a complex, slow, and wear-consuming operation. EEPROM can erase and rewrite individual bytes, making it far simpler for small configuration storage."
+  },
+  {
+    "question": "On an ARM Cortex-M microcontroller, addresses in the range 0x4000 0000 to 0x5FFF FFFF are typically assigned to:",
+    "options": ["A) On-chip SRAM", "B) Flash memory", "C) Memory-mapped peripheral registers", "D) External DRAM"],
+    "correct_answer": "C",
+    "explanation": "The ARM Cortex-M architecture defines a standard memory map. The peripheral region (0x4000 0000–0x5FFF FFFF) contains memory-mapped I/O registers for all on-chip peripherals (UART, SPI, GPIO, timers, etc.). Reading or writing these addresses accesses hardware registers, not actual memory cells."
+  },
+  {
+    "question": "Wear leveling in a solid-state drive (SSD) is necessary because:",
+    "options": ["A) NAND Flash cells degrade with a limited number of write-erase cycles", "B) SSDs consume too much power without wear leveling", "C) NAND Flash blocks are too small for OS file systems", "D) Wear leveling increases read speed"],
+    "correct_answer": "A",
+    "explanation": "NAND Flash cells have limited write-erase endurance (TLC NAND ~3,000 cycles; SLC NAND ~100,000 cycles). Without wear leveling, the same blocks (e.g., those storing frequently updated OS metadata) would be written to exhaustion while other blocks remain lightly used. Wear leveling distributes writes evenly across all blocks to maximize SSD lifespan."
+  },
+  {
+    "question": "A memory system has a 20-bit address bus and a 16-bit (2-byte) data bus. What is the total memory capacity?",
+    "options": ["A) 1 MB", "B) 2 MB", "C) 4 MB", "D) 1024 KB with 16-bit words"],
+    "correct_answer": "B",
+    "explanation": "Capacity = 2^(address_bits) × data_width_in_bytes = 2^20 × 2 bytes = 1,048,576 × 2 = 2,097,152 bytes = 2 MB. The address bus selects among 2^20 = 1M locations, each holding 2 bytes (16 bits), giving 2 MB total."
+  }
+]

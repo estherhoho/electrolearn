@@ -1,0 +1,62 @@
+[
+  {
+    "question": "According to schematic naming best practices, which net name is most appropriate for a 3.3 V digital power supply rail?",
+    "options": ["A) power_supply_33", "B) VDD_3V3", "C) +3v3", "D) Digital_power"],
+    "correct_answer": "B",
+    "explanation": "Professional schematic convention uses ALL_CAPS for power rail net names and includes the voltage level in the name. VDD_3V3 immediately communicates both the voltage domain (VDD = digital supply) and the voltage level (3.3 V). This naming is unambiguous and follows the convention used by major IC manufacturers in their reference designs."
+  },
+  {
+    "question": "In KiCad, what is the functional difference between a 'Net Label' and a 'Global Label'?",
+    "options": ["A) Net Labels use text; Global Labels use graphical arrows -- they are otherwise equivalent", "B) Net Labels are local to the current schematic sheet; Global Labels connect identically-named nets across all sheets in a hierarchical design", "C) Net Labels can only be used for power nets; Global Labels are for signal nets", "D) Global Labels require a wire connection; Net Labels can be placed without connecting to a wire"],
+    "correct_answer": "B",
+    "explanation": "In KiCad, a Net Label creates a named connection that applies only within the current schematic sheet. A Global Label creates a named net that is shared across all sheets in the entire project hierarchy -- any two Global Labels with the same name on any sheet are electrically connected. This allows large designs to distribute signals across hierarchical sheets without drawing connecting wires."
+  },
+  {
+    "question": "A schematic ERC reports the error: 'Pin unconnected: U5, pin 14 (VDD)'. What is the most appropriate fix?",
+    "options": ["A) Delete the component from the schematic, as it has an unconnected pin", "B) Run the netlist export to automatically connect all unconnected pins", "C) Connect a VDD power symbol to pin 14 and add a decoupling capacitor to that net", "D) Add a no-connect marker (X) on pin 14 to suppress the error"],
+    "correct_answer": "C",
+    "explanation": "An unconnected VDD pin on an IC means the component's power supply is disconnected -- the IC will not function. The correct fix is to connect the appropriate power symbol (e.g., VDD_3V3) to pin 14 and add a 100 nF decoupling capacitor between VDD and GND near that pin. A no-connect marker would be appropriate for unused I/O pins, not for a power supply pin."
+  },
+  {
+    "question": "What is the correct IEEE 315 reference designator prefix for a crystal oscillator?",
+    "options": ["A) C (same as capacitor)", "B) X or XTAL", "C) Y", "D) OSC"],
+    "correct_answer": "C",
+    "explanation": "IEEE 315 specifies 'Y' as the reference designator prefix for crystals and crystal oscillators (e.g., Y1, Y2). Capacitors use 'C'; inductors use 'L'; integrated circuits use 'U'. The designator 'X' is sometimes used colloquially, but the IEEE standard specifies 'Y' for quartz resonators and oscillators."
+  },
+  {
+    "question": "An engineer places a 100 nF decoupling capacitor in the schematic but its reference designator is C12, which is not adjacent to U3 (the IC it should decouple). What potential problem does this create?",
+    "options": ["A) The ERC will flag a net mismatch because the capacitor is not adjacent to the IC in the schematic", "B) The layout engineer may not know which cap goes near which IC pin, increasing the risk that C12 is placed far from U3's power pin and loses effectiveness at high frequencies", "C) The netlist will not export correctly because schematic proximity determines net connectivity", "D) The BOM will incorrectly show C12 as a standalone component rather than part of a subcircuit"],
+    "correct_answer": "B",
+    "explanation": "Schematic proximity does not affect electrical connectivity (the netlist handles that), but it provides crucial guidance to the layout engineer. When a decoupling capacitor is scattered far from its associated IC on the schematic, the layout engineer loses the visual cue to place it close on the PCB. A decoupling cap placed 5–10 mm from its IC power pin adds inductance that makes it ineffective above ~10 MHz."
+  },
+  {
+    "question": "Which of the following is NOT a valid reason to use a hierarchical schematic with multiple sheets?",
+    "options": ["A) The design has more components than fit readably on a single A3 page", "B) Different engineers are working on different functional blocks simultaneously", "C) The design contains reusable blocks (e.g., multiple identical sensor channels)", "D) The ERC cannot run on single-sheet schematics with more than 100 components"],
+    "correct_answer": "D",
+    "explanation": "ERC runs correctly on both single-sheet and multi-sheet hierarchical schematics. The valid reasons to use hierarchical sheets are: managing visual complexity (too many components for one sheet), enabling parallel work by multiple engineers, and reusing blocks via hierarchical sheet symbols. ERC capability is not a factor in the hierarchy decision."
+  },
+  {
+    "question": "A self-resonant frequency (SRF) of a 100 nF ceramic capacitor in an 0402 package is approximately 15.9 MHz assuming 1 nH of equivalent series inductance (ESL). Which formula gives this SRF?",
+    "options": ["A) f_SRF = 1 / (2π × C × ESR)", "B) f_SRF = 1 / (2π × √(L_ESL × C))", "C) f_SRF = ESR / (2π × L_ESL)", "D) f_SRF = √(L_ESL / C) / (2π)"],
+    "correct_answer": "B",
+    "explanation": "The self-resonant frequency of a capacitor is determined by the series resonance of the capacitance (C) and the equivalent series inductance (L_ESL). f_SRF = 1 / (2π × √(L_ESL × C)). With L_ESL = 1 nH and C = 100 nF: f_SRF = 1 / (2π × √(1e-9 × 100e-9)) = 1 / (2π × 10e-9) ≈ 15.9 MHz. Above this frequency, the capacitor behaves inductively and is no longer an effective bypass element."
+  },
+  {
+    "question": "On a schematic, two wires cross each other. In standard schematic notation, what does the presence or absence of a dot at the crossing indicate?",
+    "options": ["A) A dot means the wires are two separate layers of the PCB; no dot means they are on the same layer", "B) A dot means the wires are electrically connected at the crossing; no dot means they cross without electrical connection", "C) A dot means the crossing is a test point; no dot means it is a regular routing node", "D) The dot and no-dot distinction only applies to power nets, not signal nets"],
+    "correct_answer": "B",
+    "explanation": "In standard schematic notation (IEEE, IEC, and all major EDA tools), a filled dot (junction dot) at a wire crossing indicates that the wires are electrically connected at that point. The absence of a dot indicates that the wires cross without connecting -- this is analogous to two traces on different layers of a PCB. This convention is fundamental to reading any professional schematic correctly."
+  },
+  {
+    "question": "For an active-low chip select signal on an SPI bus, which net name follows professional naming conventions?",
+    "options": ["A) ChipSelect", "B) SPI_CS_ACTIVE_LOW", "C) SPI1_CS_N", "D) not_cs"],
+    "correct_answer": "C",
+    "explanation": "Professional convention uses ALL_CAPS net names with the '_N' suffix (or overbar notation) to indicate active-low logic. SPI1_CS_N communicates: this is the chip select for SPI bus 1, it is active-low. The name is concise, uppercase, uses underscores, and follows widely accepted active-low naming conventions used by STMicroelectronics, TI, NXP, and other major IC vendors in their documentation."
+  },
+  {
+    "question": "A schematic ERC reports 'No power connected to net VCC'. The schematic has many components connected to VCC, but the error persists. What is likely missing?",
+    "options": ["A) A battery symbol to supply DC power in the simulation", "B) A PWR_FLAG symbol on the VCC net to indicate to the ERC that the net is driven by a power source", "C) A 0 Ω resistor between VCC and the power regulator output", "D) A dedicated sheet for all power-supply components"],
+    "correct_answer": "B",
+    "explanation": "In KiCad and some other EDA tools, the ERC cannot automatically determine whether a power net (like VCC) is actually supplied by a power source or is simply floating. A PWR_FLAG is a special zero-size power symbol that explicitly marks a net as having a power source driver. Placing a PWR_FLAG on VCC (and GND) tells the ERC that these nets are intentionally driven, resolving the 'no power connected' error."
+  }
+]

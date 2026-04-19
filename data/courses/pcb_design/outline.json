@@ -1,0 +1,478 @@
+{
+  "subject": "PCB Design",
+  "description": "Practical printed circuit board design for engineers and makers. Learn layer stackups, schematic capture, footprints, routing, signal integrity, EMC, DFM, and the full manufacturing handoff workflow.",
+  "difficulty": "intermediate",
+  "estimated_total_hours": 12,
+  "modules": [
+    {
+      "id": "mod_01",
+      "title": "PCB Fundamentals",
+      "description": "The physical and conceptual foundations of printed circuit boards: materials, layers, stackups, schematics, and component footprints.",
+      "lessons": [
+        {
+          "id": "les_01",
+          "title": "PCB Basics and Layer Stackup",
+          "description": "What a PCB is made of, how layers are structured, how copper weight and via types affect design choices, and why impedance-controlled stackups matter.",
+          "file": "lessons/01_les_01.md",
+          "duration_minutes": 45,
+          "difficulty": "beginner",
+          "prerequisites": [],
+          "learning_objectives": [
+            "Describe the physical composition of an FR4 PCB",
+            "Explain copper weight and its effect on current capacity and trace width",
+            "Identify the common PCB layer counts (2, 4, 6, 8) and when each is appropriate",
+            "Distinguish between through-hole vias, blind vias, and buried vias",
+            "Explain what impedance-controlled stackups are and why they are needed for high-speed signals"
+          ],
+          "key_concepts": ["FR4", "copper weight", "layer stackup", "via types", "impedance control", "prepreg", "core", "soldermask", "silkscreen"],
+          "practical_application": "Choosing the correct layer count and stackup for a new design based on signal speed, cost, and routing density requirements",
+          "resources": [
+            {
+              "title": "PCB Basics - SparkFun Learn",
+              "url": "https://learn.sparkfun.com/tutorials/pcb-basics/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Excellent beginner introduction to PCB materials, layers, and terminology with clear diagrams",
+              "is_primary": true
+            },
+            {
+              "title": "PCB Stackup Design Guide",
+              "url": "https://resources.altium.com/p/pcb-stackup-design-guide",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "In-depth stackup design guide covering layer arrangements, impedance control, and material selection",
+              "is_primary": false
+            },
+            {
+              "title": "IPC-2141A: Controlled Impedance Circuit Boards",
+              "url": "https://www.ipc.org/TOC/IPC-2141A.pdf",
+              "source": "IPC",
+              "type": "standard",
+              "description": "The industry standard specification for impedance-controlled PCBs",
+              "is_primary": false
+            },
+            {
+              "title": "JLCPCB Stackup Options",
+              "url": "https://jlcpcb.com/impedance",
+              "source": "JLCPCB",
+              "type": "reference",
+              "description": "Real fab stackup options and impedance calculators useful for practical design",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_02",
+          "title": "Schematic Capture Best Practices",
+          "description": "How to create clean, readable, and reliable schematics: net naming, power symbols, hierarchical sheets, ERC, and decoupling placement annotations.",
+          "file": "lessons/02_les_02.md",
+          "duration_minutes": 40,
+          "difficulty": "beginner",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "Apply consistent net naming conventions in KiCad, Altium, or Eagle",
+            "Use power symbols and global labels to connect nets across schematic sheets",
+            "Structure a hierarchical schematic with parent and child sheets",
+            "Run an Electrical Rules Check (ERC) and resolve common errors",
+            "Add decoupling capacitor placement notes as schematic annotations"
+          ],
+          "key_concepts": ["net names", "power symbols", "hierarchical schematics", "ERC", "decoupling annotations", "reference designators", "net ties"],
+          "practical_application": "Designing a schematic for a microcontroller board that another engineer can read, simulate, and hand off to layout without ambiguity",
+          "resources": [
+            {
+              "title": "KiCad Getting Started Guide",
+              "url": "https://docs.kicad.org/7.0/en/getting_started_in_kicad/getting_started_in_kicad.html",
+              "source": "KiCad Documentation",
+              "type": "tutorial",
+              "description": "Official KiCad tutorial covering schematic capture workflow from start to finish",
+              "is_primary": true
+            },
+            {
+              "title": "Schematic Checklist for PCB Design",
+              "url": "https://resources.altium.com/p/schematic-checklist-pcb-design",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Comprehensive schematic review checklist used by professional PCB designers",
+              "is_primary": false
+            },
+            {
+              "title": "SparkFun PCB Design Tutorial - Schematic",
+              "url": "https://learn.sparkfun.com/tutorials/using-eagle-schematic/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Hands-on Eagle schematic tutorial with best practice examples",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_03",
+          "title": "Component Footprints and Land Patterns",
+          "description": "How to create and verify component footprints per IPC-7351, the differences between SMD and through-hole, courtyard and fabrication layers, and 3D model integration.",
+          "file": "lessons/03_les_03.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Explain the IPC-7351 standard for land pattern design",
+            "Distinguish SMD and through-hole footprint requirements",
+            "Define courtyard, fabrication, and silkscreen layers and their purposes",
+            "Add or link a 3D STEP model to a footprint in KiCad or Altium",
+            "Verify a footprint against a component datasheet"
+          ],
+          "key_concepts": ["IPC-7351", "land pattern", "SMD", "through-hole", "courtyard", "fab layer", "3D model", "pad stack", "annular ring"],
+          "practical_application": "Creating a correct land pattern for a new QFN IC from its datasheet so it solders reliably in production",
+          "resources": [
+            {
+              "title": "IPC-7351 Land Pattern Standard Overview",
+              "url": "https://resources.altium.com/p/ipc-7351-land-pattern-standard",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Clear explanation of IPC-7351 naming conventions and courtyard/land area definitions",
+              "is_primary": true
+            },
+            {
+              "title": "KiCad Footprint Editor Documentation",
+              "url": "https://docs.kicad.org/7.0/en/pcbnew/pcbnew.html#footprint-editor",
+              "source": "KiCad Documentation",
+              "type": "tutorial",
+              "description": "Official reference for creating and editing footprints in KiCad",
+              "is_primary": false
+            },
+            {
+              "title": "Footprint Creation for PCB Design",
+              "url": "https://learn.sparkfun.com/tutorials/designing-pcbs-advanced-smd/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical SMD footprint creation walkthrough with real component examples",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_02",
+      "title": "Layout and Routing",
+      "description": "Translating a schematic into a physical PCB: placement strategy, trace routing, and power distribution.",
+      "lessons": [
+        {
+          "id": "les_04",
+          "title": "PCB Layout Workflow",
+          "description": "Systematic placement strategy covering component priority, orientation rules, thermal management, and keep-out zones.",
+          "file": "lessons/04_les_04.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_03"],
+          "learning_objectives": [
+            "Apply a placement priority sequence: connectors, power, ICs, passives",
+            "Orient decoupling capacitors to minimize loop inductance",
+            "Plan thermal relief for power dissipating components",
+            "Define and apply keep-out zones for antennas, mounting holes, and high-voltage regions"
+          ],
+          "key_concepts": ["placement priority", "component orientation", "thermal management", "keep-out zones", "ratsnest", "design grid", "courtyard clearance"],
+          "practical_application": "Laying out a 4-layer STM32 microcontroller board with USB, power regulation, and external flash memory",
+          "resources": [
+            {
+              "title": "PCB Layout Best Practices",
+              "url": "https://resources.altium.com/p/pcb-layout-best-practices",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Professional layout workflow with placement strategy and common pitfalls",
+              "is_primary": true
+            },
+            {
+              "title": "How to Layout a PCB - Phil's Lab",
+              "url": "https://www.youtube.com/watch?v=iRKrAdHRHjE",
+              "source": "Phil's Lab (YouTube)",
+              "type": "video",
+              "description": "Step-by-step 4-layer PCB layout video demonstrating professional placement workflow",
+              "is_primary": false
+            },
+            {
+              "title": "KiCad PCB Layout Tutorial",
+              "url": "https://docs.kicad.org/7.0/en/getting_started_in_kicad/getting_started_in_kicad.html#layout",
+              "source": "KiCad Documentation",
+              "type": "tutorial",
+              "description": "Official KiCad layout tutorial from schematic import through DRC",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_05",
+          "title": "Signal Routing Techniques",
+          "description": "Trace width selection, current capacity, 45-degree corners, differential pair routing, and avoiding crosstalk.",
+          "file": "lessons/05_les_05.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Calculate trace width for a target current capacity using IPC-2152",
+            "Explain why 90-degree corners are avoided and how 45-degree routing mitigates concerns",
+            "Route differential pairs with matched length and consistent spacing",
+            "Identify and mitigate crosstalk using spacing rules (3W rule)"
+          ],
+          "key_concepts": ["trace width", "current capacity", "IPC-2152", "45-degree corners", "differential pairs", "crosstalk", "3W rule", "length matching"],
+          "practical_application": "Routing USB 2.0 differential pairs and high-current power traces on a battery management board",
+          "resources": [
+            {
+              "title": "PCB Trace Width Calculator (IPC-2152)",
+              "url": "https://www.pcbway.com/pcb_prototype/pcb_trace_width_calculator.html",
+              "source": "PCBWay",
+              "type": "reference",
+              "description": "Online calculator based on IPC-2152 for trace width vs current capacity",
+              "is_primary": true
+            },
+            {
+              "title": "Differential Pair Routing in PCB Design",
+              "url": "https://resources.altium.com/p/differential-pair-routing-pcb-design",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Comprehensive guide on differential pair constraints, spacing, and length matching",
+              "is_primary": false
+            },
+            {
+              "title": "PCB Routing Techniques - Phil's Lab",
+              "url": "https://www.youtube.com/watch?v=8z-rkcm4sLo",
+              "source": "Phil's Lab (YouTube)",
+              "type": "video",
+              "description": "Video demonstrating professional routing techniques for mixed-signal boards",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_06",
+          "title": "Power and Ground Planes",
+          "description": "Designing solid and split planes, managing return current paths, using stitching vias, and implementing effective decoupling strategies.",
+          "file": "lessons/06_les_06.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_05"],
+          "learning_objectives": [
+            "Explain why a solid ground plane reduces EMI and impedance",
+            "Correctly split power planes for mixed-voltage designs",
+            "Place stitching vias to connect ground planes across layers",
+            "Implement a complete decoupling capacitor strategy for ICs"
+          ],
+          "key_concepts": ["ground plane", "power plane", "split planes", "return current", "stitching vias", "decoupling", "plane capacitance", "anti-pad"],
+          "practical_application": "Implementing a 4-layer stackup with dedicated ground and power planes for a digital mixed-signal PCB",
+          "resources": [
+            {
+              "title": "Ground Planes and Their Role in PCB Design",
+              "url": "https://resources.altium.com/p/pcb-ground-plane",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Explains return current paths, plane impedance, and when to split planes",
+              "is_primary": true
+            },
+            {
+              "title": "Decoupling Capacitors Guide",
+              "url": "https://learn.sparkfun.com/tutorials/capacitors/application-examples",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical decoupling capacitor placement and value selection tutorial",
+              "is_primary": false
+            },
+            {
+              "title": "Power Delivery Network Design",
+              "url": "https://resources.altium.com/p/power-delivery-network-design-pcb",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Advanced power delivery network design covering PDN impedance and simulation",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_03",
+      "title": "Signal Integrity and EMC",
+      "description": "Ensuring signals are clean and circuits pass electromagnetic compatibility requirements.",
+      "lessons": [
+        {
+          "id": "les_07",
+          "title": "High-Speed Design and Signal Integrity",
+          "description": "Transmission line effects, controlled impedance, reflections, termination strategies, and 50Ω/100Ω design rules.",
+          "file": "lessons/07_les_07.md",
+          "duration_minutes": 55,
+          "difficulty": "advanced",
+          "prerequisites": ["les_06"],
+          "learning_objectives": [
+            "Explain when a trace must be treated as a transmission line (rise time vs. trace length)",
+            "Calculate characteristic impedance for microstrip and stripline geometries",
+            "Identify and prevent signal reflections through proper termination",
+            "Apply 50Ω single-ended and 100Ω differential impedance rules for common interfaces"
+          ],
+          "key_concepts": ["transmission line", "characteristic impedance", "microstrip", "stripline", "reflection", "termination", "50Ω", "100Ω", "signal integrity", "via stub"],
+          "practical_application": "Designing a PCB with DDR4 memory, PCIe, and USB 3.0 interfaces that meet signal integrity requirements",
+          "resources": [
+            {
+              "title": "Signal Integrity for PCB Designers",
+              "url": "https://resources.altium.com/p/signal-integrity-pcb-designers",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Comprehensive signal integrity guide covering transmission lines, reflections, and termination",
+              "is_primary": true
+            },
+            {
+              "title": "EEVblog #1176 - PCB Signal Integrity",
+              "url": "https://www.youtube.com/watch?v=ySuUZEjARPY",
+              "source": "EEVblog (YouTube)",
+              "type": "video",
+              "description": "Dave Jones explains signal integrity fundamentals with practical PCB examples",
+              "is_primary": false
+            },
+            {
+              "title": "Saturn PCB Design Toolkit",
+              "url": "https://saturnpcb.com/pcb_toolkit/",
+              "source": "Saturn PCB",
+              "type": "reference",
+              "description": "Free toolkit with impedance calculators for microstrip, stripline, and differential pairs",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_08",
+          "title": "EMC Design Techniques",
+          "description": "Designing PCBs to minimize electromagnetic emissions and maximize immunity: filtering, shielding, guard rings, common-mode chokes, and FCC Part 15 compliance.",
+          "file": "lessons/08_les_08.md",
+          "duration_minutes": 50,
+          "difficulty": "advanced",
+          "prerequisites": ["les_07"],
+          "learning_objectives": [
+            "Identify common EMI sources on a PCB (clock lines, switching regulators, differential signals)",
+            "Apply filtering techniques: ferrite beads, LC filters, feed-through capacitors",
+            "Design guard rings around sensitive analog circuitry",
+            "Understand FCC Part 15 Class A and Class B limits and the pre-compliance testing process"
+          ],
+          "key_concepts": ["EMI", "EMC", "FCC Part 15", "ferrite bead", "guard ring", "common-mode choke", "shielding", "radiated emissions", "conducted emissions"],
+          "practical_application": "Designing the power input filtering and clock distribution of a product that must pass FCC Part 15 Class B certification",
+          "resources": [
+            {
+              "title": "EMC Design Techniques for PCBs",
+              "url": "https://resources.altium.com/p/emc-design-techniques-pcbs",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Practical EMC checklist and design rules for reducing radiated and conducted emissions",
+              "is_primary": true
+            },
+            {
+              "title": "Henry Ott Electromagnetic Compatibility Engineering",
+              "url": "https://www.wiley.com/en-us/Electromagnetic+Compatibility+Engineering-p-9780470189306",
+              "source": "Wiley",
+              "type": "textbook",
+              "description": "The definitive EMC engineering reference by Henry Ott, widely used in industry",
+              "is_primary": false
+            },
+            {
+              "title": "FCC Part 15 Regulations",
+              "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15",
+              "source": "FCC / eCFR",
+              "type": "standard",
+              "description": "Official FCC Part 15 rules governing unintentional radiators",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_04",
+      "title": "Manufacturing and Verification",
+      "description": "Preparing designs for fabrication: DFM rules, Gerber output, and working with PCB manufacturers.",
+      "lessons": [
+        {
+          "id": "les_09",
+          "title": "Design for Manufacturing (DFM)",
+          "description": "Minimum trace/space rules, via drill sizes, DRC, solder mask design, silkscreen guidelines, and panelization strategies.",
+          "file": "lessons/09_les_09.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_06"],
+          "learning_objectives": [
+            "Apply minimum trace width, spacing, and via drill size rules for standard and advanced fabrication",
+            "Configure and run Design Rule Check (DRC) in KiCad or Altium",
+            "Design solder mask expansion and solder mask defined vs. non-solder-mask-defined pads",
+            "Create a panelized board with appropriate V-score or tab-rout breakouts"
+          ],
+          "key_concepts": ["DFM", "DRC", "minimum trace", "annular ring", "solder mask", "silkscreen", "panelization", "V-score", "tab-rout", "copper-to-edge clearance"],
+          "practical_application": "Preparing a consumer product PCB for mass production at JLCPCB or PCBWay with zero manufacturing issues",
+          "resources": [
+            {
+              "title": "JLCPCB PCB Manufacturing Capabilities",
+              "url": "https://jlcpcb.com/capabilities/pcb-capabilities",
+              "source": "JLCPCB",
+              "type": "reference",
+              "description": "Real fab DFM rules for trace width, drill size, annular ring, and spacing",
+              "is_primary": true
+            },
+            {
+              "title": "PCB Design for Manufacturing Guidelines",
+              "url": "https://resources.altium.com/p/design-manufacturing-dfm-guidelines",
+              "source": "Altium Resources",
+              "type": "article",
+              "description": "Comprehensive DFM guide covering all aspects of manufacturable PCB design",
+              "is_primary": false
+            },
+            {
+              "title": "PCBWay PCB Capabilities",
+              "url": "https://www.pcbway.com/pcb_prototype/PCB_Manufacturing_Capabilities_Comparison.html",
+              "source": "PCBWay",
+              "type": "reference",
+              "description": "PCBWay manufacturing specs useful for DFM rule setup in KiCad/Altium",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_10",
+          "title": "Gerber Files and PCB Ordering",
+          "description": "Generating Gerber RS-274X files, drill files, fabrication notes, BOM, and assembly files, then ordering from JLCPCB and OSHPark.",
+          "file": "lessons/10_les_10.md",
+          "duration_minutes": 40,
+          "difficulty": "beginner",
+          "prerequisites": ["les_09"],
+          "learning_objectives": [
+            "Generate a complete Gerber RS-274X file set from KiCad or Altium",
+            "Create Excellon drill files and understand drill layer conventions",
+            "Write a clear fabrication notes document for the board house",
+            "Generate a BOM and position file for PCB assembly (SMT pick-and-place)",
+            "Order a board from JLCPCB or OSHPark using the generated files"
+          ],
+          "key_concepts": ["Gerber RS-274X", "Excellon drill file", "fabrication notes", "BOM", "CPL/position file", "assembly drawing", "JLCPCB", "OSHPark"],
+          "practical_application": "Ordering your first professional PCB from a fab house and receiving it ready for assembly",
+          "resources": [
+            {
+              "title": "KiCad Gerber Export Guide",
+              "url": "https://docs.kicad.org/7.0/en/pcbnew/pcbnew.html#creating-gerber-files",
+              "source": "KiCad Documentation",
+              "type": "tutorial",
+              "description": "Official guide to exporting Gerber and drill files from KiCad",
+              "is_primary": true
+            },
+            {
+              "title": "JLCPCB Gerber File Ordering Guide",
+              "url": "https://jlcpcb.com/help/article/how-to-generate-gerber-and-drill-files-in-kicad-7",
+              "source": "JLCPCB",
+              "type": "tutorial",
+              "description": "Step-by-step guide for generating and uploading Gerber files to JLCPCB",
+              "is_primary": false
+            },
+            {
+              "title": "OSHPark Design Guide",
+              "url": "https://docs.oshpark.com/",
+              "source": "OSHPark",
+              "type": "tutorial",
+              "description": "OSHPark's design rules and ordering documentation for US-manufactured PCBs",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

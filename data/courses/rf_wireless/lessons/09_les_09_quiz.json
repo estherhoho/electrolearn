@@ -1,0 +1,112 @@
+[
+  {
+    "question": "A transmitter outputs +27 dBm, uses a 0.5 dB cable, and feeds a 5 dBi antenna. What is the EIRP?",
+    "options": [
+      "A) +27 dBm",
+      "B) +31.5 dBm",
+      "C) +32 dBm",
+      "D) +32.5 dBm"
+    ],
+    "correct_answer": "B",
+    "explanation": "EIRP = P_TX + G_ant – L_cable = 27 + 5 – 0.5 = +31.5 dBm ≈ 1.41 W. This value is what FCC and CE regulations compare against the permitted EIRP limit for the frequency band. For LoRa in the 915 MHz US ISM band, FCC Part 15.247 allows up to +30 dBm EIRP, so this example would require either reducing TX power or using a lower-gain antenna."
+  },
+  {
+    "question": "The free-space path loss at 2.4 GHz over 50 m is approximately:",
+    "options": [
+      "A) 60 dB",
+      "B) 68 dB",
+      "C) 74 dB",
+      "D) 88 dB"
+    ],
+    "correct_answer": "C",
+    "explanation": "FSPL = 20·log₁₀(0.05 km) + 20·log₁₀(2400 MHz) + 32.45 = 20·(–1.30) + 20·(3.38) + 32.45 = –26.0 + 67.6 + 32.45 = 74.05 dB ≈ 74 dB. This is the free-space loss only — indoor environments add 10–20 dB of additional attenuation through walls and furniture, making the effective path loss 84–94 dB at 50 m indoors."
+  },
+  {
+    "question": "A receiver has NF = 6 dB and bandwidth = 10 MHz. What is its noise floor?",
+    "options": [
+      "A) –174 dBm",
+      "B) –114 dBm",
+      "C) –108 dBm",
+      "D) –98 dBm"
+    ],
+    "correct_answer": "D",
+    "explanation": "Receiver noise floor = –174 dBm/Hz + 10·log₁₀(BW) + NF. At BW = 10 MHz: 10·log₁₀(10⁷) = 70 dB. Thermal noise power = –174 + 70 = –104 dBm. Adding NF = 6 dB: –104 + 6 = –98 dBm. This is the total system noise floor — the minimum signal power the receiver can detect (at 0 dB SNR). For a usable link, the received signal must exceed –98 dBm by at least the required SNR (e.g., 10 dB for BPSK → sensitivity = –88 dBm)."
+  },
+  {
+    "question": "A link budget shows received power of –85 dBm and receiver sensitivity of –95 dBm. The link margin is:",
+    "options": [
+      "A) –10 dB (link fails)",
+      "B) +10 dB (link works with margin)",
+      "C) –180 dB",
+      "D) +180 dB"
+    ],
+    "correct_answer": "B",
+    "explanation": "Link margin = P_received – Sensitivity = –85 – (–95) = –85 + 95 = +10 dB. A positive link margin means the received signal exceeds the minimum required by 10 dB. This provides moderate robustness against channel variability — a 10 dB fade or additional 10 dB of path loss would still leave the link functional. For outdoor links, a minimum of 10–15 dB margin is recommended to account for shadowing and multipath fading."
+  },
+  {
+    "question": "For a log-normal shadowing model with σ = 8 dB, what fade margin is needed for 99% link reliability?",
+    "options": [
+      "A) 8 dB",
+      "B) 13.2 dB",
+      "C) 18.6 dB",
+      "D) 24 dB"
+    ],
+    "correct_answer": "C",
+    "explanation": "Fade margin = σ × Q⁻¹(1–R) where R = 99% = 0.99. Q⁻¹(0.01) = 2.326 (from standard normal distribution tables). FM = 8 × 2.326 = 18.6 dB. For 95% reliability: Q⁻¹(0.05) = 1.645, FM = 8 × 1.645 = 13.2 dB. This shows that the jump from 95% to 99% reliability requires 5.4 dB more fade margin — a significant power/antenna investment for the last 4 percentage points of availability."
+  },
+  {
+    "question": "Doubling the transmit power improves the received power by:",
+    "options": [
+      "A) 6 dB",
+      "B) 3 dB",
+      "C) 10 dB",
+      "D) It depends on the antenna gain"
+    ],
+    "correct_answer": "B",
+    "explanation": "Doubling power = ×2 in linear = 10·log₁₀(2) ≈ 3 dB improvement. In a free-space link, this 3 dB improvement in EIRP translates to √2 ≈ 41% increase in maximum range (since FSPL ∝ d² in dB, a 3 dB improvement allows the same path loss at 41% greater distance). To double the range in free space, you need 6 dB more EIRP (4× power). This is why improving antenna gain or receiver sensitivity is often more effective than simply increasing transmitter power."
+  },
+  {
+    "question": "The Friis transmission equation assumes which propagation condition?",
+    "options": [
+      "A) Urban multipath environment",
+      "B) Free-space (line-of-sight) propagation with no reflections or obstructions",
+      "C) Rayleigh fading channel",
+      "D) Ionospheric reflection propagation"
+    ],
+    "correct_answer": "B",
+    "explanation": "The Friis transmission equation derives from the inverse-square law for electromagnetic wave spreading in free space — no obstructions, reflections, or atmospheric effects. It represents the ideal minimum path loss for a given distance and frequency. Real wireless links add: additional path loss from buildings (20–30 dB), trees (10–20 dB), rain (variable, significant above 10 GHz), diffraction, and multipath fading. Link budgets must add these losses as additional terms beyond FSPL."
+  },
+  {
+    "question": "A LoRa node transmits at +14 dBm with a 2.15 dBi antenna. The gateway is 3 km away, operating at 868 MHz, with a 3 dBi antenna. The FSPL is 107.5 dB. What is the received power at the gateway?",
+    "options": [
+      "A) –88.4 dBm",
+      "B) –90.5 dBm",
+      "C) –88.4 dBm",
+      "D) –80 dBm"
+    ],
+    "correct_answer": "A",
+    "explanation": "P_r = P_t + G_t + G_r – FSPL = 14 + 2.15 + 3 – 107.5 = –88.35 dBm ≈ –88.4 dBm. With LoRa SF10 sensitivity of approximately –133 dBm, the link margin = –88.4 – (–133) = 44.6 dB — extremely robust, tolerating 40+ dB of additional building penetration loss for indoor sensors. This illustrates why LoRa is dominant in LPWAN IoT applications where sensors are inside buildings at multi-kilometer distances from gateways."
+  },
+  {
+    "question": "Path loss exponent n = 4 (urban NLOS) vs n = 2 (free space). At 1 km vs 100 m in an urban environment, what additional path loss does the log-distance model predict compared to free space?",
+    "options": [
+      "A) The same as free space (n=2)",
+      "B) An additional 20 dB at 1 km compared to free space",
+      "C) An additional 40 dB at 1 km compared to free space",
+      "D) An additional 2 dB at 1 km"
+    ],
+    "correct_answer": "B",
+    "explanation": "Log-distance model: PL(d) = PL(d₀) + 10·n·log₁₀(d/d₀). The difference between n=4 and n=2 at d = 1 km with d₀ = 100 m: PL_extra = 10·(4–2)·log₁₀(1000/100) = 10·2·log₁₀(10) = 20·1 = 20 dB. Urban NLOS environments suffer 20 dB more path loss per decade of distance compared to free space, which is why urban cellular coverage requires many base stations compared to rural deployments, and why indoor range predictions must account for building penetration."
+  },
+  {
+    "question": "What does EIRP stand for, and what does it represent physically?",
+    "options": [
+      "A) Effective Impedance Ratio Power — ratio of output to input impedance",
+      "B) Effective Isotropic Radiated Power — the transmit power that an isotropic antenna would need to produce the same signal strength in the direction of maximum gain",
+      "C) Equivalent Interference Rejection Parameter — measure of adjacent channel rejection",
+      "D) Enhanced Input Receiver Performance — receiver sensitivity metric"
+    ],
+    "correct_answer": "B",
+    "explanation": "EIRP = P_TX × G_ant (linear) = P_TX(dBm) + G_ant(dBi). It represents the total transmit power that a hypothetical isotropic radiator would need to produce the same power density in the beam's peak direction as the actual antenna. EIRP is the standard regulatory metric because it captures both transmitter power and antenna gain in a single number that directly determines the electromagnetic field strength at a given distance from the system."
+  }
+]

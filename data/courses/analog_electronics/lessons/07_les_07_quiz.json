@@ -1,0 +1,62 @@
+[
+  {
+    "question": "An inverting amplifier has R_in = 10kΩ and R_f = 47kΩ. What is the voltage gain?",
+    "options": ["A) +4.7", "B) −4.7", "C) +5.7", "D) −5.7"],
+    "correct_answer": "B",
+    "explanation": "A_v = −R_f/R_in = −47k/10k = −4.7. The negative sign indicates phase inversion. Input impedance = R_in = 10kΩ."
+  },
+  {
+    "question": "A non-inverting amplifier has R_in = 4.7kΩ and R_f = 47kΩ. What is the voltage gain?",
+    "options": ["A) −10", "B) +10", "C) +11", "D) −11"],
+    "correct_answer": "C",
+    "explanation": "A_v = 1 + R_f/R_in = 1 + 47k/4.7k = 1 + 10 = +11. The '+1' comes from the direct path from V_in to output through the non-inverting topology. Always ≥ 1 and non-inverting."
+  },
+  {
+    "question": "Why is the voltage follower useful despite having a gain of only 1?",
+    "options": ["A) It provides 1dB gain which is enough for most audio applications", "B) It transforms impedance: very high Z_in doesn't load the source; very low Z_out drives heavy loads — signal level is preserved while driving capability is dramatically increased", "C) It inverts the signal which is useful for phase correction", "D) It filters noise because gain = 1 means no noise amplification"],
+    "correct_answer": "B",
+    "explanation": "A voltage follower (emitter follower's op-amp equivalent) presents megaohm input impedance to the source and sub-ohm output impedance to the load. The signal passes through at exactly the same level while the op-amp's output current capability replaces the source's — this is impedance buffering."
+  },
+  {
+    "question": "A summing amplifier has V1 = 1V, V2 = 2V, V3 = 0.5V, all through equal 10kΩ input resistors, with R_f = 10kΩ. What is V_out?",
+    "options": ["A) +3.5 V", "B) −3.5 V", "C) +1.17 V", "D) −1.17 V"],
+    "correct_answer": "B",
+    "explanation": "V_out = −R_f × (V1/R1 + V2/R2 + V3/R3) = −10k × (1/10k + 2/10k + 0.5/10k) = −(1 + 2 + 0.5) = −3.5V. The inverting nature and unity-gain (R_f = R_in) gives the negative sum."
+  },
+  {
+    "question": "In an audio mixing summing amplifier, why does changing one input channel's resistor value not affect the other channels?",
+    "options": ["A) The channels are AC-coupled so DC interactions are blocked", "B) The virtual ground at the inverting input keeps it at 0V regardless of input currents — each channel sees a constant 0V termination, preventing interaction", "C) The op-amp's high gain isolates the channels from each other", "D) Each channel has its own separate op-amp"],
+    "correct_answer": "B",
+    "explanation": "The virtual ground holds V− at 0V. Each input channel drives current into this 0V node independently of all others. Changing R2 changes I2 but not I1 or I3. The channels are completely isolated at the summing junction — perfect for audio mixing."
+  },
+  {
+    "question": "A difference amplifier with R1 = R2 = 10kΩ and R_f = R3 = 100kΩ measures V1 = 24.1V and V2 = 24.0V. What is V_out?",
+    "options": ["A) 10 V", "B) −1 V", "C) 1 V", "D) 241 V"],
+    "correct_answer": "B",
+    "explanation": "V_out = (R_f/R1) × (V2 − V1) = (100k/10k) × (24.0 − 24.1) = 10 × (−0.1) = −1V. The amplifier successfully extracts the 100mV difference while rejecting the 24V common-mode level — practical for current sensing above ground."
+  },
+  {
+    "question": "Why does a practical difference amplifier require very precise (0.1% or better) resistors for high CMRR?",
+    "options": ["A) Precision resistors reduce thermal noise", "B) Any mismatch between the resistor pairs causes the circuit to amplify some common-mode signal in addition to the differential signal — reducing CMRR", "C) The op-amp's CMRR improves with lower resistor values", "D) Precision resistors are needed to set the gain accurately, not the CMRR"],
+    "correct_answer": "B",
+    "explanation": "CMRR ≈ 20log(R_f/R × 1/resistor_mismatch). With 1% resistors, worst-case mismatch is 2% → CMRR ≈ 34dB. With 0.1% resistors → ~54dB. Integrated instrumentation amplifiers use on-chip laser-trimmed resistors for 80–120dB CMRR."
+  },
+  {
+    "question": "To design an inverting amplifier with gain = −50 and input impedance of at least 10kΩ, which resistor pair is most appropriate?",
+    "options": ["A) R_in = 1kΩ, R_f = 50kΩ (Z_in = 1kΩ < requirement)", "B) R_in = 10kΩ, R_f = 500kΩ (Z_in = 10kΩ, gain = −50)", "C) R_in = 100Ω, R_f = 5kΩ (high precision, low noise)", "D) R_in = 1MΩ, R_f = 50MΩ (very high impedance, maximum precision)"],
+    "correct_answer": "B",
+    "explanation": "R_in = 10kΩ satisfies Z_in ≥ 10kΩ. R_f = 50 × R_in = 500kΩ gives A_v = −500k/10k = −50. Option A fails the impedance requirement. Option D uses very large resistors that increase Johnson noise and make the circuit susceptible to stray capacitance."
+  },
+  {
+    "question": "What happens to the output of a non-inverting amplifier (gain = 10) if V_in is pushed to +2V with a ±12V supply?",
+    "options": ["A) V_out = +20V", "B) V_out saturates at approximately +10V–+11V (within 1–2V of the positive rail for a standard op-amp)", "C) V_out = +12V exactly (equal to supply)", "D) V_out = 0V — the op-amp shuts down to prevent damage"],
+    "correct_answer": "B",
+    "explanation": "Required V_out = 10 × 2 = 20V, but the supply is only ±12V. The output clips (saturates) at approximately 10–11V for standard op-amps (1–2V below the rail). This is clipping distortion. Rail-to-rail op-amps would reach closer to +12V, but still can't exceed the supply."
+  },
+  {
+    "question": "You have three audio signals: bass (V1), midrange (V2), treble (V3). You want to sum them with V1 having twice the contribution of V2 and V3. How do you configure a summing amplifier?",
+    "options": ["A) R1 = R2 = R3 with an output scaling resistor", "B) R1 = R/2 (half the other resistors), R2 = R3 = R — the lower R1 passes twice the current for the same input voltage", "C) Apply V1 to two input channels while V2 and V3 each use one", "D) Set R_f = 2 × the other resistors"],
+    "correct_answer": "B",
+    "explanation": "V_out = −R_f × (V1/R1 + V2/R2 + V3/R3). To double V1's contribution without changing V1: halve R1. With R1 = R/2: contribution = V1/(R/2) = 2V1/R — twice the current of V2/R or V3/R. This is how analog mixers implement per-channel volume control."
+  }
+]

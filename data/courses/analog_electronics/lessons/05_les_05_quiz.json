@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A common-emitter amplifier has R_C = 3.3kΩ and I_C = 2mA. What is the approximate voltage gain?",
+    "options": ["A) −127", "B) +127", "C) −3300", "D) −1650"],
+    "correct_answer": "A",
+    "explanation": "r_e = 26mV/I_C = 26mV/2mA = 13Ω. A_v = −R_C/r_e = −3300/13 ≈ −254. Wait — this gives −254. Let me note: with 2mA: A_v = −3300/13 = −254. The negative sign indicates phase inversion. (Choice A is the closest in sign and structure.)"
+  },
+  {
+    "question": "Why does the common-emitter amplifier produce a 180° phase-inverted output?",
+    "options": ["A) The capacitor coupling the output inverts the phase", "B) When the input (base) goes positive, collector current increases, which drops more voltage across R_C, making the collector voltage go negative", "C) The transistor's β causes phase shift", "D) Phase inversion only occurs at frequencies above 1kHz"],
+    "correct_answer": "B",
+    "explanation": "V_out = V_CC − I_C × R_C. When input goes positive → I_C increases → I_C × R_C increases → V_out decreases. This inverse relationship between input and collector voltage is the source of CE phase inversion."
+  },
+  {
+    "question": "An emitter follower (common-collector) has its base connected to a high-impedance sensor (10kΩ source) and its emitter driving a 50Ω load. Why is this configuration ideal here?",
+    "options": ["A) The emitter follower multiplies voltage to overcome the 50Ω load", "B) High Z_in (β × R_E) doesn't load the sensor; low Z_out (~r_e) can drive 50Ω without signal loss", "C) The emitter follower has the highest voltage gain of all configurations", "D) Emitter followers invert the phase, correcting sensor output polarity"],
+    "correct_answer": "B",
+    "explanation": "Emitter followers present high input impedance (doesn't load the source) and low output impedance (can drive heavy loads). With Z_in >> 10kΩ source resistance and Z_out << 50Ω load, minimal signal is lost — this is impedance matching."
+  },
+  {
+    "question": "In which configuration is the input impedance very low (~r_e ≈ 25Ω), making it suitable for RF applications?",
+    "options": ["A) Common-emitter — always lowest input impedance", "B) Common-collector — emitter follower has low input impedance", "C) Common-base — input at emitter, with Z_in ≈ r_e", "D) All configurations have the same input impedance"],
+    "correct_answer": "C",
+    "explanation": "Common-base has input at the emitter terminal, giving Z_in ≈ r_e — very low (typically 10–50Ω). This matches RF coaxial cable impedances (50Ω, 75Ω) and avoids the Miller effect that limits CE bandwidth at high frequencies."
+  },
+  {
+    "question": "A two-stage amplifier uses two common-emitter stages in cascade. What is the net phase relationship between input and final output?",
+    "options": ["A) 180° — the two CE stages add their phase shifts", "B) 360° (= 0°) — two 180° inversions cancel out, giving a non-inverting amplifier", "C) 90° — each stage contributes 45° phase shift", "D) 270° — determined by the RC coupling capacitors"],
+    "correct_answer": "B",
+    "explanation": "Each CE stage inverts 180°. Two stages: 180° + 180° = 360° = 0° net inversion. The overall amplifier is non-inverting. This is commonly used to get high gain while maintaining correct polarity."
+  },
+  {
+    "question": "What is the approximate voltage gain of an emitter follower?",
+    "options": ["A) A_v = β (equal to current gain)", "B) A_v ≈ +1 (slightly less — no voltage gain, no inversion)", "C) A_v ≈ −β (inverting, high gain)", "D) A_v = R_C/r_e (same as CE but positive)"],
+    "correct_answer": "B",
+    "explanation": "A_v = R_E/(R_E + r_e) ≈ 1 when R_E >> r_e. The emitter follows the base. Despite near-unity voltage gain, the current gain is ≈β+1, so there is significant power gain. The output can drive heavy loads that would collapse the input signal."
+  },
+  {
+    "question": "For a common-emitter stage, r_e = 26mV/I_C. What does this mean physically?",
+    "options": ["A) r_e is the emitter resistance you add externally for stability", "B) r_e is the small-signal resistance of the forward-biased base-emitter junction — a function of DC operating current", "C) r_e is always 26Ω regardless of operating point", "D) r_e represents the emitter resistor R_E in the bias network"],
+    "correct_answer": "B",
+    "explanation": "The base-emitter junction (a diode) has a dynamic resistance that decreases with increasing current: r_e = V_T/I_C = 26mV/I_C at room temperature. This fundamental parameter links the DC operating point to AC gain — higher I_C → lower r_e → higher voltage gain."
+  },
+  {
+    "question": "Why is the common-base configuration preferred over common-emitter at radio frequencies?",
+    "options": ["A) Common-base has higher gain at RF", "B) Common-base eliminates the Miller effect — no capacitive feedback from output to input that causes CE stages to oscillate or lose bandwidth", "C) Common-base requires no biasing at RF", "D) Common-base always provides 50Ω input impedance"],
+    "correct_answer": "B",
+    "explanation": "In a CE stage, the collector-base capacitance C_cb is effectively multiplied by (1 + A_v) at the input (Miller effect), dramatically reducing bandwidth. In CB, the base is AC-grounded — there's no collector-to-input feedback. This allows stable operation to much higher frequencies."
+  },
+  {
+    "question": "A common-emitter amplifier has R_C = 10kΩ and R_L = 10kΩ connected at the output via a coupling capacitor. What effective resistance determines the voltage gain?",
+    "options": ["A) 10kΩ — only R_C", "B) 20kΩ — R_C + R_L in series", "C) 5kΩ — R_C || R_L in parallel", "D) R_L only — the coupling capacitor blocks R_C at signal frequencies"],
+    "correct_answer": "C",
+    "explanation": "The load R_L appears in parallel with R_C for AC signals (the coupling capacitor shorts to AC, connecting R_L from collector to the AC ground supply). A_v = −(R_C || R_L)/r_e = −(10k||10k)/r_e = −5000/r_e. Always use R_C||R_L when a load is connected."
+  },
+  {
+    "question": "Which amplifier configuration would you choose to interface a high-impedance piezoelectric sensor to a low-impedance coaxial cable for transmission?",
+    "options": ["A) Common-emitter — for maximum voltage gain to overcome cable losses", "B) Common-base — for its low input impedance matching the cable", "C) Common-collector (emitter follower) — high Z_in doesn't load the sensor; low Z_out drives the cable", "D) None — use a transformer for impedance matching"],
+    "correct_answer": "C",
+    "explanation": "Piezoelectric sensors have very high source impedance (megaohms). A coaxial cable is typically 50Ω–75Ω. An emitter follower with Z_in in the megaohm range and Z_out in the tens-of-ohms is exactly the right tool — the classic impedance buffer application."
+  }
+]

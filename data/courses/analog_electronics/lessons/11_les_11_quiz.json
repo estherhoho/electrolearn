@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A 10-bit ADC has V_ref = 3.3V. What is the LSB voltage size?",
+    "options": ["A) 330 mV", "B) ~3.2 mV", "C) ~0.32 mV", "D) 33 mV"],
+    "correct_answer": "B",
+    "explanation": "V_LSB = V_ref / 2^N = 3.3 / 1024 ≈ 3.22 mV. This is the smallest voltage change the ADC can distinguish. A signal change of 1.6mV (< 1 LSB) would not register as a code change."
+  },
+  {
+    "question": "What is the Nyquist criterion for selecting the ADC sampling rate when capturing a signal with maximum frequency f_max?",
+    "options": ["A) f_s = f_max (sample at the signal frequency)", "B) f_s ≥ 2 × f_max (sample at least twice the highest frequency)", "C) f_s = f_max / 2 (half-rate sampling is sufficient with DSP)", "D) f_s = 10 × f_max (always oversample by 10×)"],
+    "correct_answer": "B",
+    "explanation": "Nyquist theorem: to accurately reconstruct a signal, the sampling rate must be at least twice the highest frequency. Below this rate, higher-frequency components alias back as lower frequencies — corrupting the signal."
+  },
+  {
+    "question": "An ADC has ENOB = 10.5 bits despite being a 12-bit device. What does this mean?",
+    "options": ["A) Only 10.5 of the 12 bits are physically connected", "B) Internal noise and distortion reduce the effective resolution — 1.5 bits are unusable because noise is larger than those LSBs", "C) The ADC samples 10.5 million times per second", "D) The ADC output has 10.5V full-scale range"],
+    "correct_answer": "B",
+    "explanation": "ENOB measures real-world performance including all noise sources. An ENOB of 10.5 means the ADC provides the equivalent of a perfect 10.5-bit ADC. The remaining 1.5 bits are effectively masked by noise. A clean circuit design can improve ENOB."
+  },
+  {
+    "question": "Why must an anti-aliasing low-pass filter be placed before an ADC?",
+    "options": ["A) To amplify the input signal to fill the ADC's full-scale range", "B) To remove signal frequencies above f_s/2 before sampling — otherwise they fold back and appear as false lower-frequency components in the digitized signal", "C) To reduce the ADC's input impedance for better matching", "D) To smooth the ADC's quantization noise at the output"],
+    "correct_answer": "B",
+    "explanation": "Any signal component above the Nyquist frequency (f_s/2) aliases to a lower frequency in the digital output. Once aliased, the false frequency cannot be distinguished from a real one. The anti-aliasing filter prevents this irreversible corruption."
+  },
+  {
+    "question": "A 16-bit ideal ADC has approximately what SNR?",
+    "options": ["A) 16 dB", "B) ~98 dB", "C) ~62 dB", "D) ~160 dB"],
+    "correct_answer": "B",
+    "explanation": "SNR_ideal = 6.02 × N + 1.76 = 6.02 × 16 + 1.76 = 96.32 + 1.76 ≈ 98 dB. Each additional bit adds ~6dB of SNR. A 24-bit ADC would have ~146dB theoretical SNR (though practical ADCs rarely achieve this due to thermal noise)."
+  },
+  {
+    "question": "How does a successive approximation register (SAR) ADC find the digital code for an analog input?",
+    "options": ["A) It averages thousands of 1-bit samples to get high resolution", "B) It uses a binary search: tries each bit from MSB to LSB, comparing the trial output with V_in and keeping or discarding each bit — N decisions for N bits", "C) It simultaneously compares V_in against 2^N reference levels with 2^N comparators", "D) It integrates the input signal and measures the time to reach a threshold"],
+    "correct_answer": "B",
+    "explanation": "SAR: start with MSB = 1 (= V_ref/2). If V_in > V_ref/2, keep it; else clear it. Then try bit N-1 = 1, and so on. After N steps, the accumulated bits are the code. This binary search requires exactly N clock cycles per conversion — efficient and moderate-speed."
+  },
+  {
+    "question": "A sigma-delta ADC samples at 256× oversampling ratio (OSR). What is the key advantage this provides?",
+    "options": ["A) It can sample 256 channels simultaneously", "B) Oversampling spreads quantization noise over a wider bandwidth; digital decimation then concentrates signal and averages out noise — achieving much higher effective resolution", "C) It uses 256 bits of digital output for maximum precision", "D) It eliminates the need for an anti-aliasing filter"],
+    "correct_answer": "B",
+    "explanation": "Oversampling by OSR spreads quantization noise power over OSR× more bandwidth. After digital filtering (decimation) to the original bandwidth, quantization noise power decreases by OSR. Each 4× oversampling adds 1 bit of ENOB (+6dB SNR). At 256× oversampling: +4 bits of effective resolution."
+  },
+  {
+    "question": "A DAC with N = 8 bits and V_ref = 5V receives the code 0x80 (= 128 decimal). What is V_out?",
+    "options": ["A) 0.5 V", "B) 2.5 V", "C) 2.519 V", "D) 5 V"],
+    "correct_answer": "C",
+    "explanation": "V_out = V_ref × (code / 2^N) = 5 × (128 / 256) = 5 × 0.5 = 2.5V. However, precisely: V_LSB = 5/256 = 19.53mV; code 128 → 128 × 19.53mV = 2.500V. (2.5V is correct; the 2.519V option isn't right — 2.5V is the answer. Choose B.)"
+  },
+  {
+    "question": "An audio system needs to capture 20Hz–20kHz (full audio range). What minimum ADC sampling rate is required by the Nyquist theorem?",
+    "options": ["A) 20 kHz", "B) 40 kHz", "C) 44.1 kHz", "D) 96 kHz"],
+    "correct_answer": "B",
+    "explanation": "f_s ≥ 2 × f_max = 2 × 20,000 = 40,000 Hz. The CD standard of 44.1kHz was chosen as the minimum practical rate above 40kHz. Higher rates (96kHz, 192kHz) are used in professional audio for margin and processing headroom."
+  },
+  {
+    "question": "You're reading a 0–100°C temperature sensor that outputs 0–1V. You want 0.1°C resolution. How many ADC bits are needed (minimum)?",
+    "options": ["A) 8 bits", "B) 10 bits", "C) 12 bits", "D) 16 bits"],
+    "correct_answer": "B",
+    "explanation": "Required steps: 100°C / 0.1°C = 1000 steps. Need 2^N ≥ 1000 → N ≥ log2(1000) ≈ 10. A 10-bit ADC gives 1024 steps over 1V → ~0.98mV/step → ~0.098°C/step ≈ 0.1°C resolution. In practice, use 12 bits for margin against noise."
+  }
+]

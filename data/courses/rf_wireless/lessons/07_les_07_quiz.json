@@ -1,0 +1,112 @@
+[
+  {
+    "question": "QPSK carries how many bits per symbol compared to BPSK?",
+    "options": [
+      "A) The same — 1 bit per symbol",
+      "B) Twice as many — 2 bits per symbol",
+      "C) Four times as many — 4 bits per symbol",
+      "D) Eight times as many — 8 bits per symbol"
+    ],
+    "correct_answer": "B",
+    "explanation": "BPSK has M = 2 states (0° and 180°) → log₂(2) = 1 bit/symbol. QPSK has M = 4 states (four phase positions separated by 90°) → log₂(4) = 2 bits/symbol. In the same bandwidth (same symbol rate), QPSK achieves twice the data rate. Crucially, QPSK requires the same Eb/No as BPSK to achieve the same BER — making it a 'free' improvement of 2× throughput for the same noise performance."
+  },
+  {
+    "question": "256-QAM carries how many bits per symbol?",
+    "options": [
+      "A) 6 bits/symbol",
+      "B) 8 bits/symbol",
+      "C) 10 bits/symbol",
+      "D) 256 bits/symbol"
+    ],
+    "correct_answer": "B",
+    "explanation": "256-QAM has M = 256 constellation points → log₂(256) = log₂(2⁸) = 8 bits/symbol. The constellation is a 16×16 grid in the I-Q plane. WiFi 6 (802.11ax) introduced 1024-QAM (10 bits/symbol), and WiFi 7 (802.11be) adds 4096-QAM (12 bits/symbol). Each doubling of constellation size adds 1 bit/symbol but requires approximately 4 dB more Eb/No and proportionally higher PA linearity."
+  },
+  {
+    "question": "Why does OFDM use a cyclic prefix (guard interval)?",
+    "options": [
+      "A) To increase signal power without distortion",
+      "B) To provide time for the transmitter to switch from transmit to receive mode",
+      "C) To eliminate inter-symbol interference (ISI) caused by multipath delay spread",
+      "D) To synchronize the frequency of the transmitter and receiver"
+    ],
+    "correct_answer": "C",
+    "explanation": "Multipath propagation causes signal copies to arrive at the receiver with different delays. If consecutive OFDM symbols overlap in time due to these delays, inter-symbol interference (ISI) corrupts demodulation. The cyclic prefix (guard interval) is a copy of the last portion of the OFDM symbol prepended to its front. As long as the maximum multipath delay spread is shorter than the guard interval, the delayed reflections of the previous symbol do not overlap with the FFT window of the current symbol, eliminating ISI."
+  },
+  {
+    "question": "FM broadcasting uses a maximum frequency deviation of 75 kHz and audio bandwidth of 15 kHz. Using Carson's rule, the approximate occupied bandwidth is:",
+    "options": [
+      "A) 75 kHz",
+      "B) 150 kHz",
+      "C) 180 kHz",
+      "D) 375 kHz"
+    ],
+    "correct_answer": "C",
+    "explanation": "Carson's rule: BW_FM ≈ 2(Δf + f_max) = 2(75 kHz + 15 kHz) = 2 × 90 kHz = 180 kHz. This is why FM stations are spaced 200 kHz apart in most countries — 180 kHz occupied bandwidth plus 10 kHz guard band on each side. FM's wide bandwidth (vs. 10 kHz for AM) provides higher-fidelity audio and better noise performance but requires more spectrum."
+  },
+  {
+    "question": "Which modulation scheme has the highest PAPR (Peak-to-Average Power Ratio)?",
+    "options": [
+      "A) BPSK",
+      "B) GFSK (used in Bluetooth)",
+      "C) 256-QAM with OFDM",
+      "D) FM (constant envelope)"
+    ],
+    "correct_answer": "C",
+    "explanation": "256-QAM combined with OFDM has very high PAPR — typically 10–12 dB. Each OFDM subcarrier independently varies in amplitude, and when many subcarriers constructively add simultaneously, the peak amplitude greatly exceeds the average. FM and GFSK are constant-envelope modulations (PAPR = 0 dB) — ideal for battery-powered devices with nonlinear PAs. High PAPR forces PAs to operate at large backoff (reduced efficiency) to avoid clipping."
+  },
+  {
+    "question": "Approximately how much additional Eb/No is required when upgrading from 64-QAM to 256-QAM at BER = 10⁻³?",
+    "options": [
+      "A) 1 dB",
+      "B) 2 dB",
+      "C) 4 dB",
+      "D) 10 dB"
+    ],
+    "correct_answer": "C",
+    "explanation": "Each doubling of the modulation order (doubling M) adds approximately 4 dB to the required Eb/No for the same BER. From 64-QAM (6 bits/symbol) to 256-QAM (8 bits/symbol) is one doubling in bits/symbol (from 6 to 8, a 2-bit increase = 2 halvings in minimum distance). Reference values: 64-QAM ≈ 14.5 dB, 256-QAM ≈ 18.5 dB, both at BER = 10⁻³ uncoded — a difference of 4 dB."
+  },
+  {
+    "question": "LoRa spreading factor SF12 vs SF7: what is the trade-off?",
+    "options": [
+      "A) SF12 is faster but has shorter range than SF7",
+      "B) SF12 has better sensitivity (longer range) but much lower data rate than SF7",
+      "C) SF12 and SF7 have the same sensitivity; SF12 is just lower bandwidth",
+      "D) SF12 requires higher transmit power than SF7"
+    ],
+    "correct_answer": "B",
+    "explanation": "Higher spreading factors in LoRa increase the number of chips per symbol (2^SF), spreading the signal over a longer time and providing more processing gain. SF12 achieves sensitivity of approximately –137 dBm (about 9 dB better than SF7's ~–128 dBm at 125 kHz BW), extending range by approximately 3× vs. SF7. However, SF12 reduces data rate from ~5.5 kbps (SF7) to ~250 bps — a 22× reduction. Each SF increase of 1 halves the data rate and improves sensitivity by ~2.5 dB."
+  },
+  {
+    "question": "A wireless system transmits at 1 Mbps using BPSK over a 1 MHz channel. What is the spectral efficiency?",
+    "options": [
+      "A) 0.5 bits/s/Hz",
+      "B) 1.0 bit/s/Hz",
+      "C) 2.0 bits/s/Hz",
+      "D) 6.0 bits/s/Hz"
+    ],
+    "correct_answer": "B",
+    "explanation": "Spectral efficiency = R_b / BW = 1 Mbps / 1 MHz = 1.0 bit/s/Hz. For BPSK with ideal Nyquist pulse shaping, the theoretical spectral efficiency is exactly 1 bit/s/Hz (1 symbol/s/Hz × 1 bit/symbol). In practice, with raised cosine filtering and roll-off factor 0.25–0.5, effective spectral efficiency is 0.67–0.8 bits/s/Hz for BPSK, and 4–5.3 bits/s/Hz for 64-QAM."
+  },
+  {
+    "question": "The waterfall BER curve for BPSK shows rapid BER improvement above a threshold Eb/No because:",
+    "options": [
+      "A) The receiver switches to a different modulation above the threshold",
+      "B) The Q-function (Gaussian tail probability) falls very rapidly with increasing argument",
+      "C) The amplifier gain increases above the threshold",
+      "D) Forward error correction activates above the threshold"
+    ],
+    "correct_answer": "B",
+    "explanation": "BER for BPSK = Q(√(2·Eb/No)), where Q(x) is the Q-function. The Q-function decreases approximately exponentially for large arguments: Q(x) ≈ exp(–x²/2)/(x√(2π)). As Eb/No increases by 1 dB (factor 1.26), the argument √(2·Eb/No) increases by √1.26, and BER drops by roughly an order of magnitude. This steep sensitivity to SNR is why 3–4 dB of extra link margin can improve BER from 10⁻³ to 10⁻⁶ — three orders of magnitude improvement."
+  },
+  {
+    "question": "Which modulation is used in Bluetooth Low Energy (BLE)?",
+    "options": [
+      "A) BPSK",
+      "B) QPSK",
+      "C) GFSK (Gaussian Frequency Shift Keying)",
+      "D) 16-QAM"
+    ],
+    "correct_answer": "C",
+    "explanation": "BLE uses GFSK (Gaussian Frequency Shift Keying) with a BT = 0.5 Gaussian filter and modulation index h = 0.5 (Bluetooth Classic) or h ≈ 0.32–0.5 (BLE, varies by implementation). GFSK is a constant-envelope modulation, allowing efficient nonlinear PAs and simple FM discriminator receivers. At 1 Mbps symbol rate, the ±250 kHz peak frequency deviation fits within the 2 MHz BLE channel spacing. BLE 5.0's LE2M PHY doubles the symbol rate to 2 Mbps while maintaining GFSK."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A PCB is 1.6 mm thick and a designer wants to use through-hole vias with 0.2 mm finished hole diameter. What is the via aspect ratio, and does it comply with standard fab DFM rules?",
+    "options": ["A) Aspect ratio = 8:1 -- compliant with standard fabs that allow up to 10:1", "B) Aspect ratio = 8:1 -- not compliant; standard fabs only allow 6:1", "C) Aspect ratio = 0.125:1 -- compliant, since lower is better", "D) Aspect ratio = 20:1 -- requires advanced fab process"],
+    "correct_answer": "A",
+    "explanation": "Via aspect ratio = board thickness / drill diameter = 1.6 mm / 0.2 mm = 8:1. Standard PCB fabs (JLCPCB, PCBWay) allow a maximum aspect ratio of 10:1 for through-hole vias with mechanical drilling. An 8:1 ratio is within spec, though near the limit. Note that 0.2 mm is also at or near the minimum drill size for standard mechanical drilling (JLCPCB: 0.2 mm minimum). For finished hole of 0.2 mm, the drill would be ~0.3 mm to account for plating, giving 1.6/0.3 = 5.3:1, well within limits."
+  },
+  {
+    "question": "A designer uses 0.1 mm soldermask expansion per side on 0402 pads. Two adjacent 0402 pads have copper dimensions of 0.5 × 0.5 mm and are placed 0.8 mm center-to-center (0.3 mm copper gap between pad edges). What is the soldermask web width between the two solder mask openings?",
+    "options": ["A) 0.1 mm (borderline compliant with standard fab minimum of 0.1 mm)", "B) 0.3 mm (well within standard fab requirements)", "C) 0.0 mm (the openings touch but do not overlap -- DFM violation)", "D) 0.5 mm (not affected by the soldermask expansion)"],
+    "correct_answer": "A",
+    "explanation": "Each soldermask opening = copper pad width + expansion each side = 0.5 + 0.1 + 0.1 = 0.7 mm. The copper gap between pads is 0.8 mm (C-C) - 0.5 mm (pad width) = 0.3 mm. The soldermask web = copper gap - (2 × expansion per side) = 0.3 - 0.1 - 0.1 = 0.1 mm. The resulting web is exactly 0.1 mm, which is the borderline minimum for standard fabs (JLCPCB, PCBWay). Reducing expansion to 0.075 mm or increasing pad spacing would provide more margin."
+  },
+  {
+    "question": "Which pad type (SMD vs. NSMD) is generally preferred for BGA assembly and why?",
+    "options": ["A) SMD (Solder Mask Defined): the mask constrains the solder to a precise area, improving positional accuracy of BGA balls", "B) NSMD (Non-Solder Mask Defined): the copper pad is smaller than the mask opening, allowing solder to wet the full pad surface and self-center, producing a stronger and more reliable solder joint", "C) SMD is required for all BGA packages per IPC-7351 Level C only", "D) Both are equivalent; the choice is purely aesthetic"],
+    "correct_answer": "B",
+    "explanation": "NSMD (Non-Solder Mask Defined) pads are preferred for BGA assembly. In NSMD, the soldermask opening is larger than the copper pad, allowing solder to wet the full circumference of the copper pad -- including the sidewalls. Surface tension then centers the BGA ball over the pad. The solder fillets the pad sides, creating a stronger mechanical joint. SMD pads restrict solder to the pad center via mask overlap, producing joints with less mechanical strength. NSMD is recommended by IPC-7351, Amkor, ASE, and most BGA package manufacturers."
+  },
+  {
+    "question": "A designer is panelizing a circular PCB design for assembly. Which panelization method must they use, and why can't V-score be used?",
+    "options": ["A) V-score can be used for any board shape including circular boards", "B) Tab-rout (mouse bites) must be used because V-score only produces straight line cuts and cannot singulate non-rectangular boards", "C) Only through-panel routing (full isolation route) can be used for circular boards", "D) Circular boards cannot be panelized and must be ordered one at a time"],
+    "correct_answer": "B",
+    "explanation": "V-score (V-groove) machining cuts a straight line through the panel, suitable only for rectangular board shapes. Circular, L-shaped, or any non-rectangular board requires tab-rout (also called mouse bites or perforated tabs). Tab-rout mills the board outline along its full perimeter, leaving small tabs with multiple small drilled holes (0.5 mm holes spaced 0.8–1 mm apart) at specific attachment points. The tabs are broken after assembly to singulate the boards, and the perforations provide clean break lines."
+  },
+  {
+    "question": "Per IPC-2221 Table 6-1, what is the minimum conductor clearance required for 240 VAC (peak voltage ≈ 339 V) between mains-side conductors on an uncoated external PCB layer at sea level?",
+    "options": ["A) 0.1 mm (same as low-voltage digital signals)", "B) 0.6 mm", "C) 2.5 mm", "D) 3.2 mm"],
+    "correct_answer": "C",
+    "explanation": "IPC-2221 Table 6-1 specifies minimum clearances based on peak voltage. For 240 VAC, the peak voltage is 240 × √2 ≈ 339 V, which falls in the 301–500 V range. For uncoated external conductors at sea level, the minimum clearance is 2.5 mm. This is why mains-connected PCBs have wide gaps between primary (mains) and secondary (low-voltage) conductors, and often include PCB slots to extend the creepage path. Using the RMS voltage (240 V) to look up the table, the 201–300 V range requires 1.5 mm, but the correct approach uses peak voltage."
+  },
+  {
+    "question": "A DRC run in KiCad reports: 'Courtyard overlap between U3 and C12'. What does this error indicate and how should it be resolved?",
+    "options": ["A) The schematic symbol of U3 and C12 share a net, creating a conflict in the netlist", "B) The physical body boundary (courtyard) of U3 and C12 overlap, meaning the two components cannot both physically fit in their current positions. One must be moved.", "C) The solder mask openings of U3 and C12 overlap, requiring adjustment to the soldermask expansion settings", "D) U3 and C12 are connected to the same power net, which DRC flags as a potential short circuit"],
+    "correct_answer": "B",
+    "explanation": "Courtyard overlap means the physical keepout boundaries (courtyard) of two components overlap in the PCB layout. This indicates the components are placed so close together that they physically cannot both be installed -- their bodies, pins, or required clearance zones intersect. The fix is to move one or both components until their courtyard boundaries no longer overlap. The courtyard represents the component body plus assembly clearance margin, so overlap = physical interference."
+  },
+  {
+    "question": "What is 'Via-in-Pad Plated Over' (VIPPO) and when is it required?",
+    "options": ["A) A via placed in a test pad that is later covered with conformal coating for protection", "B) A via placed within an SMD component pad (e.g., BGA pad or QFN thermal pad), which is then filled with conductive or non-conductive resin and plated flat, preventing solder from wicking into the via during reflow", "C) A process where vias are added post-manufacturing by drilling through pads with a laser", "D) A DFM rule requiring vias to be placed over existing copper pours rather than in open areas"],
+    "correct_answer": "B",
+    "explanation": "Via-in-pad (VIP) places a via directly within a component's SMD pad. During reflow soldering, solder wicks into the open via hole, depriving the joint of solder and causing weak, cold, or failed connections. VIPPO (Via In Pad Plated Over) fills the via with resin (non-conductive epoxy) or conductive fill, then plates and planarizes the via surface so it is flat and solder-wettable, just like a solid pad. VIPPO is required for any via placed in a BGA pad, QFN thermal pad, or any SMD pad where the via is needed for routing or thermal conduction."
+  },
+  {
+    "question": "JLCPCB's standard 2-layer PCB process allows a minimum drill hole of 0.3 mm. A component datasheet specifies a lead diameter of 0.3 mm. What drill size should the designer specify?",
+    "options": ["A) 0.3 mm -- exactly matching the lead diameter for a tight mechanical fit", "B) 0.4–0.5 mm (lead diameter + 0.1–0.2 mm) to allow insertion while accounting for plating reducing the finished hole size", "C) 0.6 mm (2× lead diameter for maximum solder flow)", "D) 0.25 mm -- slightly smaller than lead for friction retention"],
+    "correct_answer": "B",
+    "explanation": "IPC-2222 recommends drill diameter = lead diameter + 0.1 to 0.3 mm for standard through-hole leads. For a 0.3 mm lead, the drill should be 0.4–0.6 mm. Additionally, copper plating reduces the finished hole diameter by approximately 0.1 mm from the drill diameter. With JLCPCB's 0.3 mm minimum drill, a 0.3 mm lead needs 0.4 mm drill (0.3 mm finished ≈ 0.4 - 0.1 plating) -- which at JLCPCB's minimum drill is 0.3 mm drill (0.2 mm finished hole) too small for a 0.3 mm lead. Use the smallest compliant drill: 0.4 mm or 0.5 mm."
+  },
+  {
+    "question": "What is the minimum copper-to-board-edge clearance required by most standard PCB fabricators, and why is this rule necessary?",
+    "options": ["A) 0.05 mm -- to prevent the routing bit from removing copper during board singulation", "B) 0.3 mm -- the routing bit (typically 0.2 mm radius) and its mechanical tolerance require copper to be set back from the board edge to prevent it from being partially cut away or exposed during routing/V-scoring", "C) 1.0 mm -- to prevent electrostatic discharge from copper to the board edge in dry environments", "D) No minimum -- copper can extend to the board edge as long as it is covered by soldermask"],
+    "correct_answer": "B",
+    "explanation": "Standard PCB routers use bits with a typical radius of 0.05–0.1 mm, plus the mechanical registration tolerance of the router is ±0.1–0.2 mm. The required 0.3 mm copper-to-edge clearance ensures that even in the worst-case routing position offset, the copper trace is not cut into or exposed at the board edge (which would create conductive edges that can short to enclosures or neighboring boards). For connectors with pads intentionally at the board edge (castellated pads, USB card-edge), this rule is explicitly waived for those pads."
+  },
+  {
+    "question": "A designer runs DRC and gets zero violations, then submits the design to JLCPCB. The fab emails back that they cannot manufacture the board because a via has a 15:1 aspect ratio. Why did DRC not catch this?",
+    "options": ["A) DRC in KiCad and Altium automatically checks aspect ratio and always catches this violation", "B) The designer did not configure a DRC rule for maximum aspect ratio. DRC only checks rules that have been explicitly configured; unconfigured parameters are not checked.", "C) Aspect ratio is not a DFM concern -- the fab is wrong to reject the board", "D) DRC catches all manufacturing violations automatically without configuration"],
+    "correct_answer": "B",
+    "explanation": "DRC tools (KiCad, Altium) check only the rules that have been explicitly defined and enabled by the designer. Via aspect ratio is not checked by default in most EDA tools unless the designer has added a custom rule. Zero DRC violations means all configured rules pass, not that the design is manufacturable. Always supplement automated DRC with a manual DFM review against the specific fab's published capabilities. Creating a custom DRC rule for maximum aspect ratio (e.g., 10:1 for standard fabs) prevents this error."
+  }
+]

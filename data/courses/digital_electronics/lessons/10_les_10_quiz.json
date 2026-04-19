@@ -1,0 +1,62 @@
+[
+  {
+    "question": "According to the Nyquist-Shannon sampling theorem, to correctly capture a signal with a maximum frequency of 4 kHz, the minimum sampling frequency must be:",
+    "options": ["A) 2 kHz", "B) 4 kHz", "C) Greater than 8 kHz", "D) Exactly 8 kHz"],
+    "correct_answer": "C",
+    "explanation": "The Nyquist theorem states f_s > 2 × f_max. For f_max = 4 kHz: f_s > 8 kHz. The sampling rate must be strictly greater than 8 kHz. Sampling at exactly 8 kHz is the theoretical minimum that requires perfect reconstruction — practical systems use 10–20% margin above the Nyquist rate."
+  },
+  {
+    "question": "A 7 kHz tone is sampled at f_s = 10 kHz (below the Nyquist rate for this signal). At what frequency does the alias appear?",
+    "options": ["A) 3 kHz", "B) 5 kHz", "C) 7 kHz", "D) 17 kHz"],
+    "correct_answer": "A",
+    "explanation": "Alias frequency = |f_signal − f_s| = |7000 − 10000| = 3000 Hz = 3 kHz. The 7 kHz tone aliases to a spurious 3 kHz component in the sampled signal. This cannot be removed after sampling — hence the need for an anti-aliasing filter before the ADC."
+  },
+  {
+    "question": "Which of the following is a defining characteristic of an FIR (Finite Impulse Response) filter?",
+    "options": ["A) It uses feedback from previous output samples", "B) It can be unstable in fixed-point implementation", "C) It computes output using only current and previous INPUT samples, with no feedback", "D) It always has non-linear phase response"],
+    "correct_answer": "C",
+    "explanation": "An FIR filter computes its output as a weighted sum of the current and past input samples only — no feedback from previous outputs. This is why FIR filters are inherently stable (no poles at non-zero locations in the z-plane) and can achieve exactly linear phase when the coefficients are symmetric."
+  },
+  {
+    "question": "An IIR filter is preferred over an FIR filter when:",
+    "options": ["A) Linear phase response is required", "B) Absolute stability regardless of coefficient quantization is required", "C) A sharp frequency response is needed with minimum computational cost", "D) The filter must have zero delay in the feedback path"],
+    "correct_answer": "C",
+    "explanation": "IIR filters achieve steep roll-off (sharp frequency selectivity) with far fewer coefficients than FIR filters for the same specification. A 4th-order Butterworth IIR may need only 9 multiply-accumulate operations per sample; an equivalent FIR filter might need 200+ taps. The trade-off is non-linear phase and potential fixed-point instability."
+  },
+  {
+    "question": "An FFT is performed on N = 512 samples acquired at f_s = 16,000 Hz. What is the frequency resolution (bin width) of the FFT output?",
+    "options": ["A) 15.625 Hz", "B) 31.25 Hz", "C) 62.5 Hz", "D) 125 Hz"],
+    "correct_answer": "B",
+    "explanation": "Frequency resolution Δf = f_s / N = 16,000 / 512 = 31.25 Hz per bin. This means each FFT output bin represents a 31.25 Hz-wide frequency range. Bin 0 represents DC, bin 1 represents 31.25 Hz, and bin 256 represents the Nyquist frequency (8000 Hz)."
+  },
+  {
+    "question": "For a real-valued signal, the highest meaningful frequency bin in an N-point FFT is at bin index:",
+    "options": ["A) N", "B) N/2", "C) N−1", "D) N/4"],
+    "correct_answer": "B",
+    "explanation": "For a real-valued input signal, the DFT output has conjugate symmetry: X[k] = X*[N-k]. The useful frequency information spans from bin 0 (DC) to bin N/2 (Nyquist frequency = f_s/2). Bins N/2+1 through N-1 are mirror images of bins N/2-1 through 1 and contain no additional information."
+  },
+  {
+    "question": "Spectral leakage in an FFT analysis occurs when:",
+    "options": ["A) The sampling frequency is too high", "B) The signal frequency does not align exactly with an FFT bin, causing energy to spread into adjacent bins", "C) The FFT size is too large", "D) The signal is sampled below the Nyquist rate"],
+    "correct_answer": "B",
+    "explanation": "Spectral leakage happens because the FFT processes a finite block of samples, equivalent to multiplying by a rectangular window. If the signal frequency does not fall exactly on an FFT bin frequency, the rectangular window's sidelobes cause energy to spread into neighboring bins. Window functions (Hanning, Hamming, Blackman) reduce sidelobe levels at the cost of slightly wider main lobe."
+  },
+  {
+    "question": "In Q1.15 fixed-point format (16-bit, 1 sign bit + 15 fractional bits), what is the decimal value represented by the binary word 0100 0000 0000 0000?",
+    "options": ["A) 0.25", "B) 0.5", "C) 1.0", "D) 2.0"],
+    "correct_answer": "B",
+    "explanation": "In Q1.15, the binary point is between bit 14 (value 2^0 = 1.0) and bit 15 (sign). The bit pattern 0100 0000 0000 0000 has bit 14 = 0 and bit 13 = 1. Bit 13 has value 2^(-1) = 0.5. Therefore this pattern = 0.5. Alternatively: the integer value is 0x4000 = 16384. Scaled by 2^(-15) = 1/32768: 16384/32768 = 0.5."
+  },
+  {
+    "question": "Why do DSP processors often provide saturation arithmetic instructions?",
+    "options": ["A) To reduce power consumption during multiplication", "B) To prevent overflow from wrapping around to the opposite sign, which would cause catastrophic distortion", "C) To improve the speed of FFT computation", "D) To convert fixed-point results to floating-point automatically"],
+    "correct_answer": "B",
+    "explanation": "Without saturation, a 16-bit fixed-point accumulator that overflows +32767 wraps to -32768 — an instantaneous signal inversion that causes extreme distortion (a loud pop in audio). Saturation clamps the value at the maximum (+32767) or minimum (-32768), producing clipping distortion instead, which is far less objectionable and recoverable."
+  },
+  {
+    "question": "The computational advantage of the FFT over a direct DFT computation for N = 1024 points is approximately:",
+    "options": ["A) 10×", "B) 100×", "C) 1000×", "D) No advantage — FFT and DFT have the same complexity"],
+    "correct_answer": "B",
+    "explanation": "Direct DFT requires O(N²) = 1024² ≈ 1,048,576 complex multiplications. The Cooley-Tukey FFT requires O(N log₂N) = 1024 × 10 = 10,240 complex multiplications. Ratio: 1,048,576 / 10,240 ≈ 102×, approximately 100 times fewer operations. This speedup makes real-time spectrum analysis feasible."
+  }
+]

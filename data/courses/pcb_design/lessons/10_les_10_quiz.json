@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What Gerber file format should always be used for modern PCB fabrication, and why is the legacy alternative no longer acceptable?",
+    "options": ["A) RS-274D (legacy) -- it is universally supported by all fabs, including older equipment", "B) RS-274X (Extended Gerber) -- it includes aperture definitions within the file itself, eliminating the need for a separate D-code file and enabling reliable file transfer without missing data", "C) ODB++ -- the only format that supports impedance-controlled layers", "D) DXF -- the only format compatible with both PCB and mechanical CAD tools"],
+    "correct_answer": "B",
+    "explanation": "RS-274X (Extended Gerber) is the required format for modern PCB fabrication. It embeds aperture definitions (shape descriptions) within the same file, making each Gerber file self-contained. The legacy RS-274D format requires a separate aperture file (D-code file); if this file is lost or mismatched, the fab cannot interpret the shapes correctly. RS-274X has been the industry standard since the 1990s and is required by essentially all modern fabs including JLCPCB, PCBWay, and OSHPark."
+  },
+  {
+    "question": "A 4-layer PCB design generates Gerber files. Which file extension conventionally represents the Bottom Copper layer in Protel/Altium naming convention?",
+    "options": ["A) .GTL (Gerber Top Layer)", "B) .G2 (Gerber Layer 2)", "C) .GBL (Gerber Bottom Layer)", "D) .GBO (Gerber Bottom Overlay/Silkscreen)"],
+    "correct_answer": "C",
+    "explanation": ".GBL is the Protel/Altium convention for Gerber Bottom Layer (copper). The standard extensions are: .GTL = Top copper, .GBL = Bottom copper, .G2/.G3 = Inner layers, .GTS = Top soldermask, .GBS = Bottom soldermask, .GTO = Top silkscreen (overlay), .GBO = Bottom silkscreen, .GKO = Board outline (keep-out). These extensions are used by JLCPCB and PCBWay as hints for layer identification, though modern Gerber viewers also read layer type from the file content."
+  },
+  {
+    "question": "A designer generates Gerber files for a 2-layer board but forgets to include the drill files (.drl). What will most likely happen when submitted to JLCPCB?",
+    "options": ["A) JLCPCB will use default 0.3 mm holes for all vias and through-hole pads", "B) JLCPCB's automated system will either reject the order with an error or contact the designer for missing drill data, as drill files are required for board fabrication", "C) JLCPCB will use the board outline file to infer drill hole locations", "D) The board will be fabricated without any drilled holes, which can be corrected by the customer with a hand drill"],
+    "correct_answer": "B",
+    "explanation": "Drill files (Excellon .drl format) are required for PCB fabrication -- without them, the fab has no information about where or what size to drill holes. JLCPCB's automated upload system will flag the missing drill file as an error and reject the Gerber set or email the designer requesting the missing file. This is one of the most common first-time ordering mistakes. Always zip all Gerbers together with both the PTH and NPTH drill files and verify the archive contents before uploading."
+  },
+  {
+    "question": "What is the difference between a PTH drill file and an NPTH drill file?",
+    "options": ["A) PTH = Plated Through Holes (vias, component holes with copper plating for electrical connection); NPTH = Non-Plated Through Holes (mounting holes, mechanical slots that should NOT be copper-plated)", "B) PTH = Primary Top/High-priority holes drilled first; NPTH = Next Priority Through Holes drilled second", "C) PTH and NPTH contain the same data; the distinction is only for administrative labeling", "D) PTH files use metric units; NPTH files use imperial units"],
+    "correct_answer": "A",
+    "explanation": "PTH (Plated Through Hole) drill files contain all holes that require copper plating inside the barrel -- these include signal vias, power vias, and through-hole component leads that need electrical connection. NPTH (Non-Plated Through Hole) drill files contain mechanical holes: mounting holes for standoffs/screws, board positioning holes, and any clearance holes that should not have copper plating. Mixing these up causes the fab to either plate holes that should be insulating (short circuits) or leave unplated holes that need electrical connection (open circuits)."
+  },
+  {
+    "question": "A designer uses KiCad's CPL export for JLCPCB SMT assembly. Component R5 appears at (X=25.4, Y=15.2, Rotation=270) in the CPL file. The JLCPCB assembly preview shows R5 rotated incorrectly (90 degrees off). What is the most likely cause and fix?",
+    "options": ["A) The component's 3D model is incorrect -- update the STEP file in the footprint", "B) KiCad uses counterclockwise-positive rotation while JLCPCB may use a different rotation convention. Correct by adding or subtracting 90 degrees from affected components in the CPL file or using a post-processing script.", "C) The X/Y coordinates are swapped in the CPL file format", "D) The CPL file format is incompatible with JLCPCB -- use Altium instead"],
+    "correct_answer": "B",
+    "explanation": "Rotation conventions differ between EDA tools and assembly houses. KiCad uses counterclockwise positive rotation (0° = component default orientation, 90° = 90° counterclockwise). Some assembly houses (including JLCPCB for some component types) use clockwise positive rotation or different reference orientations. The JLCPCB assembly preview visually shows where each component will be placed, making it easy to spot rotation errors before manufacturing. Fix by manually adjusting rotation values in the CPL CSV or using a JLCPCB-specific KiCad plugin that applies the correct rotation offset."
+  },
+  {
+    "question": "When ordering PCBs from OSHPark, what is the signature characteristic that distinguishes OSHPark boards from other fabs?",
+    "options": ["A) OSHPark uses aluminum-backed PCBs for all orders, providing superior heat dissipation", "B) OSHPark uses deep purple soldermask with ENIG surface finish as their standard process, and manufactures in the USA on FR408 substrate", "C) OSHPark offers only flexible PCBs (flex circuits) and not rigid PCBs", "D) OSHPark requires all designs to be submitted in Altium format only"],
+    "correct_answer": "B",
+    "explanation": "OSHPark is instantly recognizable by their distinctive deep purple soldermask, which is their standard (and only) soldermask color. They also use ENIG (Electroless Nickel Immersion Gold) surface finish at no extra charge, and manufacture in the USA using FR408 (a higher-quality Rogers substrate vs. generic FR4), with higher guaranteed impedance control tolerances. These features make OSHPark popular for RF, precision analog, and high-reliability boards despite their higher per-unit cost and longer lead time compared to Chinese fabs."
+  },
+  {
+    "question": "A BOM for JLCPCB SMT assembly lists a component with Mouser part number '710-885012206045'. JLCPCB's assembly team cannot find this part. What information is missing from the BOM?",
+    "options": ["A) The component's package type (e.g., 0402)", "B) The LCSC (JLCPCB's component supplier) part number, which is different from Mouser/DigiKey part numbers and is required for JLCPCB's assembly service", "C) The component's RoHS compliance status", "D) The component's body dimensions in millimeters"],
+    "correct_answer": "B",
+    "explanation": "JLCPCB's SMT assembly service sources components exclusively from LCSC (their affiliated component supplier). Mouser, DigiKey, and other distributor part numbers are not recognized by JLCPCB's assembly system. The BOM must include the LCSC part number (formatted as 'CXXXXXXX', e.g., 'C14663') which can be found using JLCPCB's parts search at https://jlcpcb.com/parts. If a component is not available at LCSC, the designer must arrange 'customer-supplied parts' or use an equivalent LCSC component."
+  },
+  {
+    "question": "A designer verifies their Gerber files in the JLCPCB online Gerber viewer and notices that the top copper layer appears to be mirrored (text reads backwards, component positions are reflected). What caused this error and how should it be fixed?",
+    "options": ["A) The board outline is incorrect -- a closed polygon is required for the viewer to orient layers correctly", "B) The top copper layer was exported with 'Mirror' option accidentally checked in the plot settings, or the layer was exported from the back side perspective. Re-export with mirroring disabled.", "C) This is normal -- Gerbers are always stored in mirror view and fabs un-mirror them automatically", "D) The Gerber viewer is showing a bottom-layer file that was accidentally labeled as the top layer"],
+    "correct_answer": "B",
+    "explanation": "Mirrored Gerbers occur when the EDA tool exports a layer with mirror enabled (a common accident in KiCad's Plot dialog if 'Mirror' is accidentally checked, or in some Altium configurations). The top copper layer should read correctly (text un-mirrored) when viewed from above. A mirrored top layer Gerber will produce a PCB where all copper is on the wrong side -- potentially connecting nets that should be separate and disconnecting nets that should be connected. Always verify in a Gerber viewer before submitting, looking for readable text on the copper and silk layers."
+  },
+  {
+    "question": "What is the purpose of 'fabrication notes' submitted with PCB Gerber files, and what critical information should they include for a 4-layer controlled-impedance design?",
+    "options": ["A) Fabrication notes are optional marketing documents that explain the product's end use to the fab", "B) Fabrication notes communicate non-geometric specifications to the fab that cannot be conveyed in Gerber files: board thickness, copper weight, surface finish, material, controlled impedance targets with stackup, via treatment, and special requirements", "C) Fabrication notes replace the Gerber files for simple designs and specify component placement", "D) Fabrication notes are required only by OSHPark; JLCPCB and PCBWay get all information from the order form"],
+    "correct_answer": "B",
+    "explanation": "Gerber files contain only 2D geometric data (copper shapes, mask openings, drill holes). Critical fabrication parameters -- board thickness, copper weight, dielectric material, surface finish, controlled impedance requirements, via tenting, VIPPO requirements -- cannot be expressed in Gerber format and must be communicated in fabrication notes. For a controlled-impedance 4-layer design, fab notes must specify the target impedance (e.g., 50 Ω ± 10%), the trace width and reference layer, and the stackup to be used (e.g., JLCPCB JLC7628 standard stackup) so the fab can verify it meets specs."
+  },
+  {
+    "question": "A student completes their first PCB design and wants to order 5 copies of a 50 mm × 40 mm 2-layer board from JLCPCB with ENIG finish. Approximately what will the base board cost be (excluding shipping), based on JLCPCB's 2025 pricing?",
+    "options": ["A) $0.10 per board ($0.50 total)", "B) Approximately $2–4 base board cost + $10–15 ENIG surcharge, totaling approximately $12–19", "C) $100 per board for small quantities", "D) JLCPCB does not offer ENIG for 2-layer boards"],
+    "correct_answer": "B",
+    "explanation": "JLCPCB (as of 2025) prices small 2-layer boards (≤ 100×100 mm) at approximately $2–4 for 5 pieces as the base price. However, HASL-lead-free is the standard surface finish at that price. Upgrading to ENIG (Electroless Nickel Immersion Gold) adds approximately $10–15 to the order. A 5-piece order of a 50×40 mm board with ENIG would cost approximately $12–19 before shipping. Shipping from JLCPCB (China) ranges from $5–25 depending on the shipping method and speed chosen."
+  }
+]

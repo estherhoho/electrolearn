@@ -1,0 +1,412 @@
+{
+  "subject": "Analog Electronics",
+  "description": "Analog circuit design and analysis for working professionals. Learn semiconductor devices, amplifiers, op-amps, filters, oscillators, and power supplies.",
+  "difficulty": "intermediate",
+  "estimated_total_hours": 14,
+  "modules": [
+    {
+      "id": "mod_01",
+      "title": "Semiconductor Devices",
+      "description": "Diodes, bipolar junction transistors, and field-effect transistors — the building blocks of all analog circuits.",
+      "lessons": [
+        {
+          "id": "les_01",
+          "title": "Diodes and Rectifier Circuits",
+          "description": "How diodes work, their V-I characteristics, and practical rectifier circuit designs.",
+          "file": "lessons/01_les_01.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": [],
+          "learning_objectives": [
+            "Explain p-n junction behavior and the diode equation",
+            "Identify forward bias, reverse bias, and breakdown regions",
+            "Design half-wave and full-wave bridge rectifiers",
+            "Select diodes using datasheet specifications"
+          ],
+          "key_concepts": ["p-n junction", "forward voltage", "reverse bias", "breakdown", "rectifier", "PIV", "ripple"],
+          "practical_application": "Building the AC-to-DC conversion stage inside every power supply",
+          "resources": [
+            {
+              "title": "Diodes - SparkFun Learn",
+              "url": "https://learn.sparkfun.com/tutorials/diodes/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Beginner-friendly diode tutorial with real-world applications",
+              "is_primary": true
+            },
+            {
+              "title": "Diodes and Diode Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-3/introduction-to-diodes-and-rectifiers/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter on diode theory and rectifier design",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_02",
+          "title": "Bipolar Junction Transistors (BJT)",
+          "description": "NPN and PNP transistor structure, operating regions, and basic switching and amplification concepts.",
+          "file": "lessons/02_les_02.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "Explain NPN and PNP transistor structure and current flow",
+            "Identify cutoff, active, and saturation regions",
+            "Calculate base current needed to switch a transistor on",
+            "Explain current gain β (hFE) and its significance"
+          ],
+          "key_concepts": ["NPN", "PNP", "base", "collector", "emitter", "beta", "saturation", "cutoff", "active region"],
+          "practical_application": "Using a small signal from a microcontroller to switch a high-current load like a motor or relay",
+          "resources": [
+            {
+              "title": "Transistors - SparkFun Learn",
+              "url": "https://learn.sparkfun.com/tutorials/transistors/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Comprehensive BJT tutorial with switch and amplifier examples",
+              "is_primary": true
+            },
+            {
+              "title": "BJT - Electronics Tutorials",
+              "url": "https://www.electronics-tutorials.ws/transistor/tran_1.html",
+              "source": "Electronics Tutorials",
+              "type": "article",
+              "description": "Detailed BJT theory with operating regions and characteristic curves",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_03",
+          "title": "Field-Effect Transistors (MOSFET and JFET)",
+          "description": "Voltage-controlled transistors: how MOSFETs and JFETs work, their advantages, and key applications.",
+          "file": "lessons/03_les_03.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Distinguish N-channel and P-channel MOSFETs",
+            "Explain enhancement vs depletion mode operation",
+            "Interpret MOSFET gate threshold voltage from a datasheet",
+            "Explain why MOSFETs dominate digital logic and power switching"
+          ],
+          "key_concepts": ["MOSFET", "JFET", "gate", "drain", "source", "threshold voltage", "enhancement mode", "depletion mode", "Rds(on)"],
+          "practical_application": "Selecting the right MOSFET for a high-efficiency DC motor driver or battery management circuit",
+          "resources": [
+            {
+              "title": "MOSFET Tutorial",
+              "url": "https://www.electronics-tutorials.ws/transistor/tran_6.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Clear MOSFET theory with enhancement and depletion mode comparisons",
+              "is_primary": true
+            },
+            {
+              "title": "How MOSFETs Work",
+              "url": "https://learn.sparkfun.com/tutorials/transistors/all#mosfets",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical MOSFET guide focused on real circuit use",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_02",
+      "title": "Transistor Amplifiers",
+      "description": "Biasing transistors for linear operation and configuring them as amplifiers.",
+      "lessons": [
+        {
+          "id": "les_04",
+          "title": "Transistor Biasing and the Q-Point",
+          "description": "Setting up the DC operating point for a transistor amplifier to maximize linear signal swing.",
+          "file": "lessons/04_les_04.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Explain why biasing is necessary for linear amplification",
+            "Calculate the Q-point for a voltage divider bias circuit",
+            "Design a stable bias network using emitter degeneration",
+            "Explain thermal runaway and how emitter resistance prevents it"
+          ],
+          "key_concepts": ["Q-point", "DC bias", "voltage divider bias", "emitter degeneration", "load line", "thermal runaway"],
+          "practical_application": "Ensuring an audio preamplifier doesn't clip or distort when the temperature changes",
+          "resources": [
+            {
+              "title": "BJT Biasing Circuits",
+              "url": "https://www.electronics-tutorials.ws/amplifier/amp_2.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive guide to BJT biasing methods including voltage divider bias",
+              "is_primary": true
+            }
+          ]
+        },
+        {
+          "id": "les_05",
+          "title": "BJT Amplifier Configurations",
+          "description": "Common-emitter, common-collector, and common-base amplifiers — their gains, impedances, and use cases.",
+          "file": "lessons/05_les_05.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Calculate voltage gain for common-emitter, common-collector, and common-base stages",
+            "Compare input and output impedance for each configuration",
+            "Select the correct configuration for a given application",
+            "Explain phase inversion in the common-emitter stage"
+          ],
+          "key_concepts": ["common-emitter", "common-collector", "common-base", "voltage gain", "input impedance", "output impedance", "emitter follower"],
+          "practical_application": "Building a microphone preamplifier (CE stage) or an impedance buffer (CC stage)",
+          "resources": [
+            {
+              "title": "Amplifier Classes and Configurations",
+              "url": "https://www.electronics-tutorials.ws/amplifier/amp_1.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Detailed comparison of all three BJT amplifier configurations",
+              "is_primary": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_03",
+      "title": "Operational Amplifiers",
+      "description": "The op-amp as a universal analog building block — ideal behavior, real limitations, and key circuit topologies.",
+      "lessons": [
+        {
+          "id": "les_06",
+          "title": "Op-Amp Fundamentals",
+          "description": "The ideal op-amp model, open-loop vs closed-loop behavior, and the two golden rules of op-amp analysis.",
+          "file": "lessons/06_les_06.md",
+          "duration_minutes": 35,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_05"],
+          "learning_objectives": [
+            "State the two golden rules of ideal op-amp operation",
+            "Explain the difference between open-loop and closed-loop gain",
+            "Explain why negative feedback is essential for linear operation",
+            "Identify key real-world op-amp limitations: offset voltage, slew rate, bandwidth"
+          ],
+          "key_concepts": ["op-amp", "open-loop gain", "negative feedback", "virtual ground", "virtual short", "slew rate", "GBW product"],
+          "practical_application": "Understanding why virtually every analog signal conditioning circuit uses an op-amp with negative feedback",
+          "resources": [
+            {
+              "title": "Op Amp Introduction - All About Circuits",
+              "url": "https://www.allaboutcircuits.com/textbook/semiconductors/chpt-8/introduction-operational-amplifiers/",
+              "source": "All About Circuits",
+              "type": "textbook",
+              "description": "Free textbook chapter introducing op-amp fundamentals and the golden rules",
+              "is_primary": true
+            },
+            {
+              "title": "Operational Amplifiers - Khan Academy",
+              "url": "https://www.khanacademy.org/science/electrical-engineering/ee-amplifiers/ee-op-amps/v/ee-op-amp-intro",
+              "source": "Khan Academy",
+              "type": "video",
+              "description": "Video introduction to op-amps and feedback",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_07",
+          "title": "Op-Amp Circuit Topologies",
+          "description": "Inverting amplifier, non-inverting amplifier, voltage follower, summing amplifier, and difference amplifier.",
+          "file": "lessons/07_les_07.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_06"],
+          "learning_objectives": [
+            "Calculate gain for inverting and non-inverting amplifier configurations",
+            "Design a summing amplifier for audio mixing",
+            "Calculate common-mode rejection for a difference amplifier",
+            "Apply the virtual short principle to analyze any op-amp circuit"
+          ],
+          "key_concepts": ["inverting amplifier", "non-inverting amplifier", "voltage follower", "summing amplifier", "difference amplifier", "CMRR"],
+          "practical_application": "Building a 3-channel audio mixer or a differential measurement circuit for a sensor bridge",
+          "resources": [
+            {
+              "title": "Op-Amp Circuits Overview",
+              "url": "https://www.electronics-tutorials.ws/opamp/opamp_2.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive coverage of inverting, non-inverting, and summing op-amp circuits",
+              "is_primary": true
+            },
+            {
+              "title": "Op-Amp Applications - TI Reference Design",
+              "url": "https://www.ti.com/lit/an/sloa034/sloa034.pdf",
+              "source": "Texas Instruments",
+              "type": "article",
+              "description": "TI application note covering practical op-amp circuit configurations",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_04",
+      "title": "Signal Processing Circuits",
+      "description": "Active filters and oscillators for shaping and generating signals.",
+      "lessons": [
+        {
+          "id": "les_08",
+          "title": "Active Filters",
+          "description": "Low-pass, high-pass, band-pass, and band-stop filters using op-amps for gain and sharp roll-off.",
+          "file": "lessons/08_les_08.md",
+          "duration_minutes": 45,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_07"],
+          "learning_objectives": [
+            "Explain how active filters differ from passive RC filters",
+            "Design a first-order and second-order Sallen-Key low-pass filter",
+            "Calculate the cutoff frequency and Q factor for a second-order filter",
+            "Choose between Butterworth, Chebyshev, and Bessel filter responses"
+          ],
+          "key_concepts": ["active filter", "Sallen-Key", "Butterworth", "cutoff frequency", "Q factor", "Chebyshev", "roll-off", "band-pass"],
+          "practical_application": "Removing 60Hz power-line hum from a sensor signal or separating audio frequency bands",
+          "resources": [
+            {
+              "title": "Active Filter Design",
+              "url": "https://www.electronics-tutorials.ws/filter/filter_5.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive active filter tutorial covering LP, HP, and BP designs",
+              "is_primary": true
+            },
+            {
+              "title": "TI Filter Design Tool",
+              "url": "https://webench.ti.com/filter-design-tool/",
+              "source": "Texas Instruments",
+              "type": "tutorial",
+              "description": "Free browser-based active filter design tool with Butterworth/Chebyshev options",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_09",
+          "title": "Oscillators and Waveform Generators",
+          "description": "RC, LC, and crystal oscillators, plus op-amp-based square and triangle wave generators.",
+          "file": "lessons/09_les_09.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_08"],
+          "learning_objectives": [
+            "Explain the Barkhausen criterion for sustained oscillation",
+            "Analyze a Wien bridge oscillator circuit",
+            "Design a 555-timer astable circuit for a given frequency",
+            "Explain why crystal oscillators are so frequency-stable"
+          ],
+          "key_concepts": ["oscillator", "Barkhausen criterion", "Wien bridge", "555 timer", "crystal oscillator", "astable", "phase shift"],
+          "practical_application": "Generating a clock signal for a microcontroller test bench or a tone generator for audio applications",
+          "resources": [
+            {
+              "title": "Oscillator Circuits and Design",
+              "url": "https://www.electronics-tutorials.ws/oscillator/oscillators.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Overview of oscillator types including RC, LC, and crystal",
+              "is_primary": true
+            },
+            {
+              "title": "555 Timer Tutorial",
+              "url": "https://www.electronics-tutorials.ws/waveforms/555_oscillator.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Complete 555 astable and monostable circuit guide with formulas",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_05",
+      "title": "Power Circuits and Data Conversion",
+      "description": "Linear voltage regulators, power supply design, and analog-to-digital/digital-to-analog conversion.",
+      "lessons": [
+        {
+          "id": "les_10",
+          "title": "Voltage Regulators and Linear Power Supplies",
+          "description": "Zener diodes, linear IC regulators (78xx series, LDO), and complete linear power supply design.",
+          "file": "lessons/10_les_10.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "Explain how a zener diode provides voltage regulation",
+            "Design a 78xx-series linear regulator circuit with bypass capacitors",
+            "Calculate power dissipation in a linear regulator",
+            "Explain the advantage of LDO regulators in battery-powered designs"
+          ],
+          "key_concepts": ["zener diode", "linear regulator", "78xx series", "LDO", "dropout voltage", "PSRR", "thermal dissipation"],
+          "practical_application": "Building a 5V bench supply from a 12V wall adapter for powering microcontroller projects",
+          "resources": [
+            {
+              "title": "Voltage Regulator Tutorial",
+              "url": "https://www.electronics-tutorials.ws/blog/voltage-regulator-tutorial.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive guide to zener, 78xx, and LDO regulators",
+              "is_primary": true
+            },
+            {
+              "title": "LM7805 Datasheet",
+              "url": "https://www.ti.com/lit/ds/symlink/lm7805.pdf",
+              "source": "Texas Instruments",
+              "type": "article",
+              "description": "Industry-standard linear regulator datasheet — practice reading real specifications",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_11",
+          "title": "ADC and DAC Fundamentals",
+          "description": "How analog-to-digital and digital-to-analog converters work, key specifications, and practical interface considerations.",
+          "file": "lessons/11_les_11.md",
+          "duration_minutes": 40,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_10"],
+          "learning_objectives": [
+            "Explain quantization, resolution, and the relationship between bits and LSB size",
+            "Calculate the Nyquist sampling rate for a given signal bandwidth",
+            "Explain successive approximation ADC operation",
+            "Interpret ADC key specs: ENOB, SNR, THD, full-scale range"
+          ],
+          "key_concepts": ["ADC", "DAC", "quantization", "resolution", "Nyquist", "sampling rate", "ENOB", "successive approximation", "sigma-delta"],
+          "practical_application": "Selecting the right ADC for reading a temperature sensor or microphone signal in a microcontroller project",
+          "resources": [
+            {
+              "title": "ADC and DAC Basics",
+              "url": "https://www.allaboutcircuits.com/technical-articles/an-introduction-to-the-digital-to-analog-converter/",
+              "source": "All About Circuits",
+              "type": "article",
+              "description": "Technical article covering DAC and ADC fundamentals with worked examples",
+              "is_primary": true
+            },
+            {
+              "title": "Analog-to-Digital Conversion",
+              "url": "https://learn.sparkfun.com/tutorials/analog-to-digital-conversion/all",
+              "source": "SparkFun Learn",
+              "type": "tutorial",
+              "description": "Practical guide to ADC concepts with Arduino examples",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

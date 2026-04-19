@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A 10μF capacitor is in a 60Hz circuit. If frequency doubles to 120Hz, what happens to capacitive reactance?",
+    "options": ["A) It doubles — harder for AC to flow", "B) It halves — more AC current passes", "C) It stays the same — reactance depends only on capacitance", "D) It quadruples — reactance depends on frequency squared"],
+    "correct_answer": "B",
+    "explanation": "XC = 1/(2πfC). Frequency is in the denominator, so doubling f halves XC. At 60Hz: XC ≈ 265Ω; at 120Hz: XC ≈ 133Ω. Capacitors pass high frequencies easily — basis of high-pass filtering."
+  },
+  {
+    "question": "An inductor has XL = 100Ω at 1kHz. What is its inductance, and what is XL at 5kHz?",
+    "options": ["A) L ≈ 16mH; XL at 5kHz = 500Ω", "B) L ≈ 16mH; XL at 5kHz = 20Ω", "C) L ≈ 100mH; XL at 5kHz = 500Ω", "D) L ≈ 100mH; XL at 5kHz = 100Ω"],
+    "correct_answer": "A",
+    "explanation": "L = XL/(2πf) = 100/(2π×1000) ≈ 15.9mH ≈ 16mH. XL ∝ f, so at 5kHz (5× freq): XL = 5×100 = 500Ω. Inductors block high frequencies — opposite behavior from capacitors."
+  },
+  {
+    "question": "A series RL circuit has R = 30Ω and XL = 40Ω. What is the total impedance magnitude?",
+    "options": ["A) 70Ω — add them directly (series)", "B) 50Ω — Pythagorean theorem: √(30² + 40²)", "C) 35Ω — average them", "D) 10Ω — subtract because they oppose each other"],
+    "correct_answer": "B",
+    "explanation": "Z = √(R² + XL²) = √(900+1600) = √2500 = 50Ω. R and XL are 90° out of phase — voltage across R is in-phase with current; voltage across L leads by 90°. Vector (phasor) addition requires the Pythagorean theorem."
+  },
+  {
+    "question": "A motor circuit has R = 60Ω and XL = 80Ω, giving Z = 100Ω. What is the power factor?",
+    "options": ["A) 0.80 — 80% of apparent power is useful", "B) 0.60 — 60% of apparent power is useful", "C) 1.00 — all power used efficiently", "D) 0.75 — reactive power equals real power"],
+    "correct_answer": "B",
+    "explanation": "PF = R/Z = 60/100 = 0.60. Only 60% of apparent power (VA) is real power (watts). The remaining 40% is reactive — oscillates between source and inductor, contributing no useful work but increasing I²R losses. Utilities penalize low power factor."
+  },
+  {
+    "question": "At what frequency does a 100mH inductor have the same reactance as a 1μF capacitor?",
+    "options": ["A) ~503 Hz — resonant frequency where XL = XC", "B) ~1000 Hz — where both reactances equal zero", "C) ~159 Hz — where both reactances are maximum", "D) ~503 Hz — where both reactances are infinite"],
+    "correct_answer": "A",
+    "explanation": "Setting XL = XC: f = 1/(2π√LC) = 1/(2π√(0.1×10⁻⁶)) ≈ 503Hz. At resonance, equal and opposite reactances cancel — only R determines impedance. Foundation of tuned circuits in radio receivers."
+  },
+  {
+    "question": "What is the impedance of a series RLC circuit at resonance where R = 10Ω, L = 50mH, C = 50μF?",
+    "options": ["A) 0 Ω — L and C cancel everything", "B) 10 Ω — only R remains", "C) 100 Ω — the full XL value", "D) Depends on frequency"],
+    "correct_answer": "B",
+    "explanation": "At resonance XL = XC and they cancel completely. Z = √(R² + (XL-XC)²) = √(R² + 0) = R = 10Ω. Maximum current flows through the circuit."
+  },
+  {
+    "question": "A capacitor and resistor are in series with an AC source. The voltage across R is 3V and across C is 4V. What is the source voltage?",
+    "options": ["A) 7 V — add them directly", "B) 1 V — subtract them", "C) 5 V — phasor addition: √(3² + 4²)", "D) 3.5 V — average them"],
+    "correct_answer": "C",
+    "explanation": "V_source = √(V_R² + V_C²) = √(9+16) = 5V. Voltage across R is in-phase with current; voltage across C lags current by 90°. They cannot be added arithmetically — phasor (vector) addition is required."
+  },
+  {
+    "question": "An industrial facility has a power factor of 0.7 lagging. What does 'lagging' mean and what causes it?",
+    "options": ["A) The current leads the voltage — caused by capacitive loads", "B) The current lags the voltage — caused by inductive loads like motors", "C) The voltage lags the current — caused by resistive heating", "D) The power lags the voltage by 70%"],
+    "correct_answer": "B",
+    "explanation": "Lagging power factor means current lags behind voltage — caused by inductive loads (motors, transformers). Leading power factor means current leads voltage — caused by capacitive loads. Adding capacitors to an inductive system corrects (improves) the power factor."
+  },
+  {
+    "question": "You need to improve a facility's power factor from 0.7 to 0.95. What type of component would you add?",
+    "options": ["A) Additional resistors — to absorb the reactive power", "B) Capacitor banks — to provide leading reactive power that cancels inductive reactive power", "C) More inductors — to increase total reactance", "D) A transformer — to step up the voltage"],
+    "correct_answer": "B",
+    "explanation": "Inductive loads cause lagging current. Capacitors provide leading reactive power (current leads voltage) that cancels the lagging inductive reactive power. Power factor correction capacitor banks are standard equipment in industrial facilities."
+  },
+  {
+    "question": "In a series RC circuit, the voltage across the resistor and capacitor are equal in magnitude. What is the phase angle between current and source voltage?",
+    "options": ["A) 0° — purely resistive response", "B) 90° — purely capacitive response", "C) 45° — current leads voltage when XC = R", "D) 30° — current lags voltage"],
+    "correct_answer": "C",
+    "explanation": "When V_R = V_C, we have IR = IXC, so R = XC. Phase angle θ = arctan(XC/R) = arctan(1) = 45°. In an RC circuit, current always leads voltage (capacitive). At 45°, the circuit is equally resistive and capacitive — a useful design reference point."
+  }
+]

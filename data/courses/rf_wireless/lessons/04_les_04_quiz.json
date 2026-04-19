@@ -1,0 +1,112 @@
+[
+  {
+    "question": "The thermal noise power at room temperature (290 K) in a 1 MHz bandwidth is approximately:",
+    "options": [
+      "A) –174 dBm",
+      "B) –114 dBm",
+      "C) –104 dBm",
+      "D) –90 dBm"
+    ],
+    "correct_answer": "B",
+    "explanation": "Noise floor = kTB = –174 dBm/Hz + 10·log₁₀(BW). For BW = 1 MHz: –174 + 10·log₁₀(10⁶) = –174 + 60 = –114 dBm. The –174 dBm/Hz figure is the thermal noise spectral density at 290 K (Johnson noise). Any signal below –114 dBm in a 1 MHz channel is indistinguishable from thermal noise without processing gain (such as LoRa spreading)."
+  },
+  {
+    "question": "An LNA has a noise figure of 2 dB and a gain of 20 dB. It is followed by a mixer with 7 dB noise figure. Using Friis's formula, the cascaded noise figure is approximately:",
+    "options": [
+      "A) 2.1 dB",
+      "B) 2.5 dB",
+      "C) 4.5 dB",
+      "D) 9.0 dB"
+    ],
+    "correct_answer": "A",
+    "explanation": "F_LNA = 10^(2/10) = 1.585; G_LNA = 10^(20/10) = 100; F_mixer = 10^(7/10) = 5.01. F_total = F_LNA + (F_mixer – 1)/G_LNA = 1.585 + (5.01 – 1)/100 = 1.585 + 0.04 = 1.625. NF_total = 10·log₁₀(1.625) ≈ 2.1 dB. This demonstrates Friis's key insight: a 20 dB gain LNA reduces the mixer's noise contribution by a factor of 100, making the mixer's 7 dB NF nearly irrelevant to total system NF."
+  },
+  {
+    "question": "A power amplifier has an output P1dB of +28 dBm. For linear operation with a 64-QAM signal, the typical operating output power should be:",
+    "options": [
+      "A) +28 dBm (operate at P1dB)",
+      "B) +25 dBm (3 dB backoff)",
+      "C) +22 dBm (6 dB backoff from P1dB)",
+      "D) +18 dBm (10 dB backoff)"
+    ],
+    "correct_answer": "C",
+    "explanation": "64-QAM requires approximately 6 dB output power backoff from P1dB to maintain acceptable EVM (Error Vector Magnitude) and spectral purity. Operating at P1dB causes 1 dB gain compression and significant spectral regrowth (adjacent channel interference). For 256-QAM or 1024-QAM, 8–10 dB backoff is typical. The OIP3 rule of thumb (OIP3 ≈ OP1dB + 10 dB) confirms that at OP1dB – 6 dB, the third-order IMD products are approximately 20 dB below the fundamental."
+  },
+  {
+    "question": "Which PA class offers the highest linearity for linear modulation standards like LTE or WiFi?",
+    "options": [
+      "A) Class C",
+      "B) Class E",
+      "C) Class A or AB",
+      "D) Class F"
+    ],
+    "correct_answer": "C",
+    "explanation": "Class A operates with the transistor conducting for the full 360° of the input cycle, providing the most linear transfer characteristic (ideal for QAM, OFDM). Class AB is the practical choice for most RF PAs — slightly better efficiency than Class A while maintaining adequate linearity for modern standards. Class C, E, and F are switching/near-switching modes with poor linearity, unsuitable for amplitude-modulated signals like QAM."
+  },
+  {
+    "question": "Why must the LNA be placed before other lossy components (filters, cables) in a receive chain?",
+    "options": [
+      "A) LNAs cannot function after lossy components",
+      "B) Friis's formula shows that losses before the LNA directly add to system NF, degrading sensitivity",
+      "C) The LNA provides impedance matching that the filter requires",
+      "D) Regulatory requirements mandate LNA placement first"
+    ],
+    "correct_answer": "B",
+    "explanation": "A passive component (cable, filter) at room temperature has NF equal to its insertion loss in dB. Friis's formula shows that any loss before the first active stage adds directly to system NF: F_total = L₁ + (F_LNA – 1)/(1/L₁) = L₁ × F_LNA. A 3 dB filter loss before an NF = 2 dB LNA raises system NF to ~5 dB, degrading sensitivity by 3 dB. Moving the same filter after the LNA (with 20 dB gain) adds only 3/100 = 0.03 dB to system NF — negligible."
+  },
+  {
+    "question": "A Class E power amplifier achieves 90% PAE. If it delivers +30 dBm (1 W) output and receives +0 dBm (1 mW) input, what DC power does it consume?",
+    "options": [
+      "A) 0.9 W",
+      "B) 1.1 W",
+      "C) 1.11 W",
+      "D) 2.0 W"
+    ],
+    "correct_answer": "C",
+    "explanation": "PAE = (P_out – P_in) / P_DC → P_DC = (P_out – P_in) / PAE = (1 W – 0.001 W) / 0.90 = 0.999 / 0.90 ≈ 1.11 W. This shows Class E's high efficiency — 1 W useful RF output from only 1.11 W DC input vs. Class A which might need 4+ W DC for the same output. The 0.11 W DC overhead is dissipated as heat, making thermal management easy compared to Class A."
+  },
+  {
+    "question": "The IIP3 of a receive chain is +5 dBm. Two equal interferers at +5 dBm each are present at the input. What is the approximate level of the IMD3 products at the output, relative to the fundamentals?",
+    "options": [
+      "A) IMD3 equals the fundamentals (0 dBc)",
+      "B) IMD3 is 20 dB below the fundamentals",
+      "C) IMD3 is 40 dB below the fundamentals",
+      "D) IMD3 cannot be determined without knowing the gain"
+    ],
+    "correct_answer": "A",
+    "explanation": "IIP3 is defined as the extrapolated input power where the third-order IMD3 equals the fundamental output power. When input power equals IIP3 (+5 dBm = IIP3), by definition the IMD3 products equal the fundamentals in level (0 dBc). In practice, the amplifier would be in heavy compression at this power level. The IMD3 level relative to fundamentals = 2 × (IIP3 – P_in): at P_in = IIP3, this is 0 dBc."
+  },
+  {
+    "question": "What does NF (Noise Figure) of 0 dB represent?",
+    "options": [
+      "A) A device that adds no noise and does not degrade SNR",
+      "B) A device with infinite bandwidth",
+      "C) A device with 100% efficiency",
+      "D) It is impossible — NF must always be positive in dB"
+    ],
+    "correct_answer": "A",
+    "explanation": "NF = 0 dB means SNR_out = SNR_in — the device adds no noise above what was already in the signal. This is an ideal (theoretical) device. In practice, all physical devices add some noise, so NF > 0 dB always. Cryogenically cooled LNAs used in radio astronomy can approach NF = 0.2–0.5 dB. The best commercial room-temperature LNAs for cellular/WiFi achieve NF = 0.7–1.5 dB."
+  },
+  {
+    "question": "A WiFi receiver has NF = 8 dB, BW = 20 MHz, and requires SNR = 25 dB for 54 Mbps. What is the receiver sensitivity?",
+    "options": [
+      "A) –114 dBm",
+      "B) –68 dBm",
+      "C) –66 dBm",
+      "D) –41 dBm"
+    ],
+    "correct_answer": "B",
+    "explanation": "Sensitivity = –174 dBm/Hz + 10·log₁₀(BW) + NF + SNR_req = –174 + 10·log₁₀(20×10⁶) + 8 + 25. Step by step: 10·log₁₀(2×10⁷) = 73 dB. –174 + 73 = –101 dBm (thermal noise floor at 20 MHz). +8 dB NF → –93 dBm. +25 dB required SNR → –68 dBm. Real 802.11g chips are typically specified at –65 to –70 dBm for 54 Mbps (64-QAM, rate 3/4), which matches this calculation."
+  },
+  {
+    "question": "The spur-free dynamic range (SFDR) of an amplifier with IIP3 = +10 dBm and noise floor = –90 dBm is:",
+    "options": [
+      "A) 100 dB",
+      "B) 66.7 dB",
+      "C) 50 dB",
+      "D) 80 dB"
+    ],
+    "correct_answer": "B",
+    "explanation": "SFDR = (2/3) × (IIP3 – Noise Floor) = (2/3) × (10 – (–90)) = (2/3) × 100 = 66.7 dB. SFDR is the range of input signal powers for which the output is neither below the noise floor (too weak) nor limited by third-order intermodulation distortion (too strong). A higher IIP3 or lower noise floor both improve SFDR. This metric is critical for receivers that must handle both weak desired signals and strong adjacent-channel interferers simultaneously."
+  }
+]

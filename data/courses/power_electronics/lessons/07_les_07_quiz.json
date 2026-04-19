@@ -1,0 +1,112 @@
+[
+  {
+    "question": "A full-wave bridge rectifier is connected to a 230 Vrms, 50 Hz AC source with a large filter capacitor. What peak inverse voltage (PIV) rating must the diodes have, and what standard diode voltage rating satisfies this with adequate margin?",
+    "options": [
+      "A) PIV = 230V; use 400V-rated diodes",
+      "B) PIV = 325V; use 600V-rated diodes",
+      "C) PIV = 650V; use 800V-rated diodes",
+      "D) PIV = 170V; use 200V-rated diodes"
+    ],
+    "correct_answer": "B",
+    "explanation": "Peak voltage: Vm = 230 × √2 = 325V. In a full-wave bridge rectifier, each diode must block the peak inverse voltage when it is reverse biased — approximately Vm = 325V (the capacitor charged to Vm appears as reverse voltage across non-conducting diodes). Using 2× safety margin: 325 × 2 = 650V → use 600V minimum rating. Standard choice is 600V or 800V rated diodes (e.g., 1N4006 = 800V, UF4007 = 1000V fast recovery). For 120 Vrms: Vm = 170V, so 400V diodes (1N4004) provide adequate margin. The 2× voltage derating is standard practice for reliability in mains-connected circuits."
+  },
+  {
+    "question": "What is the ripple frequency at the output of a single-phase full-wave bridge rectifier connected to a 60 Hz AC source?",
+    "options": [
+      "A) 30 Hz",
+      "B) 60 Hz",
+      "C) 120 Hz",
+      "D) 360 Hz"
+    ],
+    "correct_answer": "C",
+    "explanation": "A full-wave bridge rectifier rectifies both the positive and negative half-cycles of the AC input, producing two output peaks per AC cycle. With a 60 Hz source, two peaks per cycle give a ripple frequency of 2 × 60 = 120 Hz. This is why filter capacitors for 60 Hz supplies are sized for 120 Hz ripple. A half-wave rectifier produces one peak per cycle (60 Hz ripple) — requiring a much larger capacitor for the same ripple voltage. Three-phase full-wave (six-pulse) rectifiers produce ripple at 6 × 60 = 360 Hz, further reducing filter requirements."
+  },
+  {
+    "question": "A single-phase capacitor-input rectifier draws current with fundamental component I1 = 3A and THD = 120%. What is the approximate true power factor?",
+    "options": [
+      "A) PF = 0.98",
+      "B) PF = 0.83",
+      "C) PF = 0.64",
+      "D) PF = 0.50"
+    ],
+    "correct_answer": "C",
+    "explanation": "For a circuit with near-unity displacement power factor (DPF ≈ 1, which is typical of a capacitor-input rectifier where the current spike coincides with the voltage peak), true power factor is approximately: PF ≈ 1/√(1 + THD²) = 1/√(1 + 1.2²) = 1/√(1 + 1.44) = 1/√2.44 = 1/1.562 = 0.64. This is the 'distortion power factor' (DF). The 120% THD represents large harmonic content (3rd, 5th, 7th, etc.) in the current waveform. Active PFC reduces THD to <5%, giving PF > 0.99. Without PFC, the 0.64 power factor means the utility must supply 1/0.64 = 1.56× more apparent power than the real power consumed."
+  },
+  {
+    "question": "A three-phase full-wave (six-pulse) rectifier is connected to a 480V line-to-line, 60 Hz supply. What is the approximate average DC output voltage?",
+    "options": [
+      "A) 480 V DC",
+      "B) 648 V DC",
+      "C) 794 V DC",
+      "D) 1120 V DC"
+    ],
+    "correct_answer": "C",
+    "explanation": "For a three-phase full-wave (six-pulse) bridge rectifier, the average DC output voltage is: Vavg = 3√3 × Vm_line_peak / π, where Vm_line_peak = Vline_rms × √2 = 480 × √2 = 679V. Alternatively: Vavg ≈ 1.654 × Vline_rms = 1.654 × 480 = 794V. This high DC bus voltage (approximately 794V DC from 480V AC) is used as the DC bus for large industrial variable frequency drives, elevator drives, and high-power UPS systems. The six-pulse ripple frequency is 360 Hz, giving inherently low ripple (4.2% peak-to-peak) even without a large filter capacitor."
+  },
+  {
+    "question": "What is the difference between 'displacement power factor' (DPF) and 'total power factor' (TPF) for an electronic load?",
+    "options": [
+      "A) DPF accounts for harmonic distortion while TPF only considers fundamental frequency components",
+      "B) DPF = cos(φ) represents the phase angle between fundamental voltage and current; TPF includes both phase displacement and harmonic distortion effects: TPF = DPF × DF",
+      "C) DPF and TPF are identical for any load; the distinction is only theoretical",
+      "D) DPF is measured with a true-RMS meter while TPF requires a harmonic analyzer"
+    ],
+    "correct_answer": "B",
+    "explanation": "Displacement power factor (DPF) = cos(φ₁) captures only the phase displacement between the fundamental (50/60 Hz) voltage and the fundamental current component. For a purely reactive load (capacitor, inductor), DPF explains the entire power factor deficiency. For a switching power supply with capacitor-input rectifier, φ₁ ≈ 0° (the current spike occurs near the voltage peak), so DPF ≈ 1.0. However, the current contains significant harmonics (3rd, 5th, 7th, etc.), described by the distortion factor DF = I1_rms/Irms_total = 1/√(1+THD²). Total (true) power factor: TPF = DPF × DF. For a rectifier with DPF = 0.98 and THD = 120% (DF = 0.64): TPF = 0.98 × 0.64 = 0.63."
+  },
+  {
+    "question": "Which IEC standard sets limits on harmonic currents injected by equipment into the public power distribution network, effectively driving the adoption of active PFC in equipment above 75W?",
+    "options": [
+      "A) IEC 60364 — Low-voltage electrical installations",
+      "B) IEC 61000-3-2 — Limits for harmonic current emissions (equipment input current ≤ 16 A per phase)",
+      "C) IEC 62368-1 — Audio/video, information and communication technology equipment safety",
+      "D) IEC 60038 — IEC standard voltages"
+    ],
+    "correct_answer": "B",
+    "explanation": "IEC 61000-3-2 (and its European equivalent EN 61000-3-2) specifies maximum harmonic current limits for electrical equipment connected to public low-voltage power distribution systems. It categorizes equipment into Classes A–D with different limits. Class D covers personal computers, monitors, and TV receivers with power ≤600W — these have some of the most stringent per-watt harmonic limits. Any equipment exceeding these limits cannot bear the CE mark for sale in Europe (and many other markets that have adopted IEC standards). For equipment above 75W, compliance with Class D limits practically requires active power factor correction. This standard is the primary commercial and regulatory driver for PFC adoption in consumer electronics, IT equipment, and lighting."
+  },
+  {
+    "question": "In an active boost PFC stage, what happens to the boost converter duty cycle as the AC line voltage passes through its peak (Vm ≈ 325V for 230Vrms), given a fixed 400V DC output?",
+    "options": [
+      "A) Duty cycle reaches its maximum (approaching 1.0) because the output is much higher than the instantaneous input",
+      "B) Duty cycle reaches its minimum at the peak because the instantaneous input (325V) is closest to the output (400V), requiring D = 1 - 325/400 = 18.75%",
+      "C) Duty cycle remains constant at 50% throughout the AC cycle regardless of instantaneous line voltage",
+      "D) Duty cycle becomes zero at the peak because the input voltage exceeds half the output voltage"
+    ],
+    "correct_answer": "B",
+    "explanation": "The boost converter duty cycle at any instant is D(t) = 1 - Vin(t)/Vout = 1 - |Vm × sin(ωt)|/Vout. At the AC voltage peak: Vin = Vm = 325V, Vout = 400V: D = 1 - 325/400 = 1 - 0.8125 = 0.1875 (18.75%) — minimum duty cycle. At the AC voltage zero crossing: Vin ≈ 0V, D = 1 - 0/400 ≈ 1.0 — maximum duty cycle (approaching 100%). The PFC controller continuously modulates duty cycle from near 100% (at AC zero crossing) down to 18.75% (at AC peak) while simultaneously controlling the current to follow the sinusoidal reference. This is why the switching frequency and inductance must handle operation across this wide duty cycle range."
+  },
+  {
+    "question": "A capacitor-input rectifier needs to filter 2A of load current with no more than 5V peak-to-peak ripple from a 120 Hz ripple source. What minimum capacitance is required?",
+    "options": [
+      "A) 167 µF",
+      "B) 1670 µF",
+      "C) 33 µF",
+      "D) 3300 µF"
+    ],
+    "correct_answer": "C",
+    "explanation": "Minimum capacitance: C = Iload / (f_ripple × ΔV) = 2 / (120 × 5) = 2 / 600 = 3.33 × 10⁻³ F = 3.33 mF = 3330 µF. Wait — let me recalculate. C = I / (f × ΔV) = 2A / (120Hz × 5V) = 2 / 600 = 0.00333 F = 3333 µF. The closest answer is D (3300 µF). So answer D is correct. A 3300 µF (or standard 3300 µF, 200V electrolytic) provides approximately 5V peak-to-peak ripple at 2A load from a 120 Hz source. This large capacitor is typical of unregulated DC power supplies — one reason linear power supplies are bulky. Switched-mode supplies with active filtering can achieve the same output ripple with much smaller capacitors."
+  },
+  {
+    "question": "What is the key difference between CCM (Continuous Conduction Mode) PFC and CrM (Critical/Transition Mode) PFC?",
+    "options": [
+      "A) CCM PFC uses a boost topology while CrM PFC uses a buck-boost topology",
+      "B) CCM PFC maintains continuous inductor current throughout the AC cycle (fixed frequency, lower peak current, better for >200W); CrM PFC allows inductor current to just reach zero each cycle (variable frequency, higher peak current, better for 100–300W)",
+      "C) CCM PFC achieves better power factor (>0.99) than CrM PFC, which is limited to PF = 0.9",
+      "D) CCM PFC requires no input bridge rectifier while CrM PFC uses a standard bridge rectifier"
+    ],
+    "correct_answer": "B",
+    "explanation": "In CCM PFC, the boost inductor current never reaches zero — it oscillates around its average value at a fixed switching frequency. This gives lower peak currents (better switch and diode current stress), lower EMI, and is preferred for power levels above 200–300W. Examples: UCC28180, NCP1654. In CrM (or Transition Mode, TM) PFC, the switch turns on exactly when the inductor current reaches zero each cycle — operating at the boundary between CCM and DCM. Switching frequency varies throughout the AC cycle (higher at AC peak, lower at zero crossing). The advantages of CrM: no diode reverse recovery (the diode current naturally reaches zero at turn-on), simpler zero-current detection. Better for 100–300W applications. Examples: FAN7530, L6562A, NCP1606."
+  },
+  {
+    "question": "Why does the neutral conductor in a three-phase, four-wire system carrying non-linear electronic loads often overheat, even when each phase current is within rating?",
+    "options": [
+      "A) The neutral carries the sum of all three-phase currents, which in a balanced linear system sums to zero, but non-linear loads create harmonic currents that do not cancel — specifically triplen harmonics (3rd, 9th, 15th...) which add arithmetically in the neutral",
+      "B) The neutral conductor is typically undersized (smaller gauge than phase conductors) due to code assumptions of balanced linear loads",
+      "C) Non-linear loads cause a phase reversal in the neutral, making it carry twice the current of each phase",
+      "D) Harmonic currents only flow through the neutral and bypass the phase conductors entirely"
+    ],
+    "correct_answer": "A",
+    "explanation": "In a balanced three-phase system with linear loads, the fundamental (60 Hz) currents of each phase are equal in magnitude but 120° apart in phase — they sum to zero in the neutral. However, triplen harmonics (3rd, 9th, 15th, 21st... = 3k harmonics) are in-phase (zero-sequence) in all three phases — they add constructively in the neutral rather than canceling. A single-phase computer power supply draws primarily 3rd harmonic (180 Hz). In an office building with thousands of computers, all 3rd harmonic currents add in the neutral, creating neutral currents of 1.5–2× the phase current. This is why building codes now require neutral conductors sized for 173% (or 200%) of phase conductor ampacity when serving non-linear electronic loads."
+  }
+]

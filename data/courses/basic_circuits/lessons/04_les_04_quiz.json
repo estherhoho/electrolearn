@@ -1,0 +1,62 @@
+[
+  {
+    "question": "At a junction, three wires carry current in (2A, 3A, 1A) and two carry current out. One outgoing wire carries 4A. What is the current in the other outgoing wire?",
+    "options": ["A) 6A — sum of all incoming currents", "B) 2A — total in (6A) minus the 4A leaving = 2A", "C) 0A — current is fully conserved so nothing is left", "D) 10A — all currents add together at a junction"],
+    "correct_answer": "B",
+    "explanation": "KCL: sum of currents entering a node equals sum leaving. Total in = 2+3+1 = 6A. One outgoing = 4A, so the other = 6-4 = 2A."
+  },
+  {
+    "question": "A simple loop has a 9V battery, 100Ω and 200Ω in series. A student measures 3V across the 100Ω. What is the voltage across the 200Ω?",
+    "options": ["A) 3V — same loop, equal voltage drops", "B) 9V — each resistor sees full battery voltage", "C) 6V — KVL: 9V - 3V = 6V must appear across the 200Ω", "D) 4.5V — voltage splits equally in any loop"],
+    "correct_answer": "C",
+    "explanation": "KVL: sum of all voltage changes around a closed loop = 0. +9V - 3V - V_R2 = 0, so V_R2 = 6V. Consistent with the 2:1 resistance ratio — the 200Ω drops twice what the 100Ω does."
+  },
+  {
+    "question": "Which correctly describes a 'node' in circuit analysis?",
+    "options": ["A) Any point where a wire changes direction or bends", "B) A point where two or more circuit elements connect, where current may split or combine", "C) Only the positive terminal of a battery", "D) Any resistor in the circuit since current flows through it"],
+    "correct_answer": "B",
+    "explanation": "A node is a connection point between two or more elements. KCL is applied at nodes — this is where current splits or combines. A wire bend without a junction is not a distinct node."
+  },
+  {
+    "question": "A student measures voltage drops of 1.8V, 2.0V, and 0.9V across three resistors in a 5V loop. What does KVL tell you?",
+    "options": ["A) The circuit is working correctly — the drops are close to 5V", "B) There is likely a measurement error — KVL requires drops to sum to exactly 5V, but 4.7V leaves 0.3V unaccounted", "C) KVL doesn't apply when there are three resistors", "D) The battery must actually be providing 4.7V"],
+    "correct_answer": "B",
+    "explanation": "KVL requires voltage drops to exactly equal source voltage. 1.8+2.0+0.9 = 4.7V, missing 0.3V. This may be wire resistance, contact resistance, or measurement error. KVL is a powerful debugging tool."
+  },
+  {
+    "question": "A circuit has two loops sharing a common (middle branch) resistor. How do you handle it when writing KVL for Loop 1?",
+    "options": ["A) Ignore it — shared resistors don't belong to any specific loop", "B) Include half its voltage drop in each loop equation", "C) Include its full voltage drop in Loop 1's equation with its current direction; it appears in Loop 2 with its own current direction", "D) Only include it in the loop with more total resistance"],
+    "correct_answer": "C",
+    "explanation": "Every element in a loop is included with its full voltage drop. A shared resistor appears in both loop equations, with the voltage depending on which currents flow through it. This coupling is how multi-loop equations are solved simultaneously."
+  },
+  {
+    "question": "KCL is based on which physical principle?",
+    "options": ["A) Conservation of energy", "B) Conservation of mass", "C) Conservation of charge", "D) Conservation of momentum"],
+    "correct_answer": "C",
+    "explanation": "KCL is a statement of conservation of charge. Charge cannot accumulate at a node — whatever flows in must flow out. This makes KCL always true for any circuit, regardless of component types."
+  },
+  {
+    "question": "KVL is based on which physical principle?",
+    "options": ["A) Conservation of charge", "B) Conservation of energy", "C) Ohm's Law applied to loops", "D) The superposition theorem"],
+    "correct_answer": "B",
+    "explanation": "KVL states that the algebraic sum of voltages around any closed loop is zero. This is a consequence of conservation of energy — no energy is created or destroyed in a closed loop."
+  },
+  {
+    "question": "In a circuit, you identify nodes A, B, C with currents I1 entering A from a source, I2 flowing from A to B, and I3 flowing from A to C. Which equation satisfies KCL at node A?",
+    "options": ["A) I1 + I2 + I3 = 0", "B) I1 = I2 + I3", "C) I2 = I1 + I3", "D) I1 × I2 = I3"],
+    "correct_answer": "B",
+    "explanation": "At node A, I1 enters and I2, I3 leave. KCL: currents in = currents out, so I1 = I2 + I3."
+  },
+  {
+    "question": "You are troubleshooting a circuit and find that the voltage drops measured across all components do NOT sum to the supply voltage. The most likely cause is:",
+    "options": ["A) KVL does not apply to this type of circuit", "B) An unmeasured voltage drop somewhere — a bad connection, corroded contact, or unaccounted component", "C) The meter is always slightly inaccurate so this is expected", "D) Current is leaking from the circuit to ground, reducing voltage"],
+    "correct_answer": "B",
+    "explanation": "KVL is always satisfied. If measured drops don't sum to the supply, there is a hidden voltage drop you haven't measured — bad solder joint, corroded terminal, wire resistance, or a component you missed. This is how KVL guides troubleshooting."
+  },
+  {
+    "question": "Three currents meet at a node: I1 = 5A into the node, I2 = 3A out of the node, I3 = ? A out of the node. What is I3?",
+    "options": ["A) 8 A", "B) 2 A", "C) 5 A", "D) 15 A"],
+    "correct_answer": "B",
+    "explanation": "KCL: I1 = I2 + I3. 5 = 3 + I3, so I3 = 2A. A straightforward node equation — always write 'in = out' first."
+  }
+]

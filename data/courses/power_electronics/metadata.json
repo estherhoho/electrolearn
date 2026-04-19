@@ -1,0 +1,17 @@
+{
+  "subject": "Power Electronics",
+  "subject_key": "power_electronics",
+  "total_lessons": 10,
+  "lessons": [
+    {"lesson_id": "les_01", "title": "Power Diodes and Thyristors", "module": "Power Switching Devices", "file": "01_les_01.md", "quiz_count": 10},
+    {"lesson_id": "les_02", "title": "Power BJT and IGBT", "module": "Power Switching Devices", "file": "02_les_02.md", "quiz_count": 10},
+    {"lesson_id": "les_03", "title": "Power MOSFETs", "module": "Power Switching Devices", "file": "03_les_03.md", "quiz_count": 10},
+    {"lesson_id": "les_04", "title": "Buck Converter", "module": "DC-DC Converters", "file": "04_les_04.md", "quiz_count": 10},
+    {"lesson_id": "les_05", "title": "Boost and Buck-Boost Converters", "module": "DC-DC Converters", "file": "05_les_05.md", "quiz_count": 10},
+    {"lesson_id": "les_06", "title": "Switched-Mode Power Supply Control", "module": "DC-DC Converters", "file": "06_les_06.md", "quiz_count": 10},
+    {"lesson_id": "les_07", "title": "Rectifiers and PFC", "module": "AC-DC and DC-AC Conversion", "file": "07_les_07.md", "quiz_count": 10},
+    {"lesson_id": "les_08", "title": "Inverters and Motor Drives", "module": "AC-DC and DC-AC Conversion", "file": "08_les_08.md", "quiz_count": 10},
+    {"lesson_id": "les_09", "title": "Transformer and Inductor Design", "module": "Magnetics and Thermal Management", "file": "09_les_09.md", "quiz_count": 10},
+    {"lesson_id": "les_10", "title": "Thermal Management in Power Electronics", "module": "Magnetics and Thermal Management", "file": "10_les_10.md", "quiz_count": 10}
+  ]
+}

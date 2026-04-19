@@ -1,0 +1,62 @@
+[
+  {
+    "question": "An inductor carries a steady DC current of 5A. What is the voltage across the inductor?",
+    "options": ["A) 5V — voltage equals current in an inductor", "B) It depends on the inductance value in henries", "C) 0V — V = L(di/dt), and since current is constant, di/dt = 0, so V = 0", "D) Infinite — an inductor blocks all DC current"],
+    "correct_answer": "C",
+    "explanation": "V = L(di/dt). When current is steady, di/dt = 0, so V = 0. At steady state DC, an ideal inductor behaves like a short circuit (just a wire)."
+  },
+  {
+    "question": "A 10mH inductor carries 3A. How much energy is stored in its magnetic field?",
+    "options": ["A) 45 mJ — E = ½LI² = 0.5 × 0.01 × 9", "B) 30 mJ — E = LI = 0.01 × 3", "C) 15 mJ — E = ½LI = 0.5 × 0.01 × 3", "D) 90 mJ — E = LI²"],
+    "correct_answer": "A",
+    "explanation": "E = ½LI² = 0.5 × 0.01 × 9 = 45 mJ. Inductors store energy in a magnetic field (via current), while capacitors store energy in an electric field (via voltage)."
+  },
+  {
+    "question": "An RL circuit has R = 50Ω and L = 200mH. What is the time constant τ?",
+    "options": ["A) 10 s — τ = L × R", "B) 4 ms — τ = L/R = 0.2/50", "C) 250 ms — τ = R/L = 50/0.2", "D) 4 ms — τ = L/R; current reaches 50% at one τ"],
+    "correct_answer": "B",
+    "explanation": "τ = L/R = 0.200/50 = 4 ms. After one time constant, current reaches ~63.2% of its final value. Note it's L/R (not R×L or R/L)."
+  },
+  {
+    "question": "Two inductors, 100mH and 330mH, are connected in parallel (no mutual coupling). What is the total inductance?",
+    "options": ["A) 430 mH — inductors add in parallel", "B) ~76.7 mH — 1/Lt = 1/100 + 1/330", "C) 215 mH — the average", "D) 100 mH — parallel equals the smallest"],
+    "correct_answer": "B",
+    "explanation": "Parallel inductors combine like parallel resistors: 1/Lt = 1/100 + 1/330 ≈ 0.01303, so Lt ≈ 76.7 mH. Always less than the smallest inductor."
+  },
+  {
+    "question": "Why are inductors common in power supplies but rarely seen in high-frequency signal filtering on PCBs?",
+    "options": ["A) Inductors only work with AC, not DC", "B) In power supplies they smooth current and store energy in switching regulators; on PCBs their size and parasitic effects make ceramic caps and ferrite beads preferable", "C) Inductors are too expensive for circuit boards", "D) There is no difference — inductors are used equally in both"],
+    "correct_answer": "B",
+    "explanation": "Switching power supplies exploit inductors' resistance to current change. At high frequencies on PCBs, traditional inductors have parasitic capacitance limiting effectiveness. Compact ceramics and ferrite beads are preferred for on-board filtering."
+  },
+  {
+    "question": "What happens to the current through an inductor the instant a voltage is first applied?",
+    "options": ["A) It immediately jumps to V/R (the final DC value)", "B) It starts at zero and rises gradually — inductors oppose instantaneous current changes", "C) It briefly reverses direction before rising", "D) It stays at zero indefinitely"],
+    "correct_answer": "B",
+    "explanation": "An inductor generates a back-EMF equal and opposite to any applied voltage change: V = L(di/dt). This opposes instantaneous current changes, so current builds exponentially from zero toward its final value."
+  },
+  {
+    "question": "What happens to inductor current when a switch in an RL circuit suddenly opens?",
+    "options": ["A) It immediately drops to zero", "B) It continues to flow, potentially generating a large voltage spike (flyback voltage)", "C) It reverses direction", "D) It drops slowly following an exponential decay with no voltage spike"],
+    "correct_answer": "B",
+    "explanation": "An inductor fights any change in current. When the switch opens abruptly, the inductor tries to maintain current flow, generating a high-voltage spike (V = L × di/dt, with a very fast di/dt). This is the 'inductive kick' that can destroy transistors — why flyback diodes are always used."
+  },
+  {
+    "question": "The unit of inductance is the henry (H). One henry equals:",
+    "options": ["A) One volt per ampere (V/A)", "B) One volt-second per ampere (V·s/A)", "C) One ampere per volt (A/V)", "D) One watt per ampere (W/A)"],
+    "correct_answer": "B",
+    "explanation": "From V = L(di/dt): L = V/(di/dt) = V/(A/s) = V·s/A. So 1H = 1 V·s/A. This dimensional analysis confirms the formula."
+  },
+  {
+    "question": "A transformer has 100 turns on the primary and 200 turns on the secondary. If the primary voltage is 12V, what is the secondary voltage?",
+    "options": ["A) 6 V", "B) 12 V", "C) 24 V", "D) 240 V"],
+    "correct_answer": "C",
+    "explanation": "Vs/Vp = Ns/Np → Vs = 12 × (200/100) = 24V. A transformer operates on mutual inductance — changing current in the primary induces voltage in the secondary proportional to the turns ratio."
+  },
+  {
+    "question": "Two inductors of 50mH each are connected in series (no mutual coupling). What is the total inductance?",
+    "options": ["A) 25 mH", "B) 50 mH", "C) 100 mH", "D) 2500 mH"],
+    "correct_answer": "C",
+    "explanation": "Inductors in series add directly: Lt = L1 + L2 = 50 + 50 = 100 mH. This is like resistors in series — the same current through each adds the individual effects."
+  }
+]

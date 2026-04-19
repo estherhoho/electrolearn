@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Why must a BJT amplifier be biased before connecting an AC signal?",
+    "options": ["A) Biasing protects the transistor from the AC signal", "B) Without biasing, the transistor sits in cutoff and clips the negative half-cycles — only half the signal is amplified", "C) Biasing increases the transistor's β", "D) AC signals cannot flow through an unbiased transistor at any amplitude"],
+    "correct_answer": "B",
+    "explanation": "An unbiased transistor sits in cutoff (V_BE < 0.7V). The positive half of a signal turns it on; the negative half keeps it off. This severe distortion is why the Q-point must be centered in the active region before any signal is applied."
+  },
+  {
+    "question": "In a voltage divider bias circuit (R1 from V_CC, R2 to GND), V_CC = 12V, R1 = 47kΩ, R2 = 10kΩ. What is V_B?",
+    "options": ["A) 12 V", "B) ~2.1 V", "C) ~6 V", "D) 0.7 V"],
+    "correct_answer": "B",
+    "explanation": "V_B = V_CC × R2/(R1+R2) = 12 × 10k/(47k+10k) = 12 × 10/57 ≈ 2.1V. This voltage is nearly independent of β — the hallmark advantage of voltage divider bias."
+  },
+  {
+    "question": "The emitter resistor R_E provides stability through which mechanism?",
+    "options": ["A) It limits collector current to a safe maximum value", "B) It provides negative feedback — if I_C rises, V_E rises, reducing V_BE_effective, which reduces I_B, countering the rise", "C) It absorbs heat from the transistor junction", "D) It filters AC signals to prevent them from affecting the Q-point"],
+    "correct_answer": "B",
+    "explanation": "R_E creates a self-correcting loop: I_C↑ → V_E = I_E×R_E↑ → V_BE = V_B−V_E↓ → I_B↓ → I_C↓. This negative feedback keeps the Q-point stable despite temperature changes and β variation."
+  },
+  {
+    "question": "An emitter bypass capacitor is placed in parallel with R_E. What does it do at the signal frequency?",
+    "options": ["A) It blocks AC, keeping R_E in the signal path for stability", "B) It short-circuits R_E at AC frequencies, restoring full voltage gain while R_E still provides DC stability", "C) It increases R_E at high frequencies, reducing distortion", "D) It converts the amplifier from Class A to Class B"],
+    "correct_answer": "B",
+    "explanation": "At DC (f = 0), the capacitor is open — R_E stays in circuit for bias stability. At AC (above f_c = 1/(2πR_EC)), the capacitor is a short circuit — R_E is bypassed, giving A_v ≈ −R_C/r_e instead of −R_C/(R_E+r_e). Best of both: DC stability + full AC gain."
+  },
+  {
+    "question": "What is thermal runaway in a BJT, and what component prevents it?",
+    "options": ["A) The transistor overheats when too much base current flows; R_B prevents it", "B) Rising temperature increases I_C → more power → higher temperature → more I_C (positive feedback loop); R_E breaks this loop with negative feedback", "C) The transistor's β increases with temperature, causing oscillation; a bypass capacitor prevents it", "D) The collector junction overheats from reverse bias; a zener diode clamps the voltage"],
+    "correct_answer": "B",
+    "explanation": "Thermal runaway is a destructive positive feedback loop. R_E breaks it: rising I_C raises V_E, which reduces V_BE_effective, which reduces I_B and I_C — negative feedback that stabilizes the operating point."
+  },
+  {
+    "question": "For optimal signal swing in a BJT amplifier, where should the Q-point be placed on the load line?",
+    "options": ["A) At saturation — V_CE(sat), I_C(max) — for maximum current capability", "B) At cutoff — V_CC, I_C=0 — for lowest power consumption", "C) At the midpoint — V_CE ≈ V_CC/2, I_C ≈ V_CC/(2R_C) — for maximum symmetric peak-to-peak swing", "D) At β = 1 on the characteristic curve"],
+    "correct_answer": "C",
+    "explanation": "Centering the Q-point allows equal positive and negative signal swing before clipping (hitting saturation or cutoff). An off-center Q-point clips one half of the waveform before the other — reducing maximum undistorted output power."
+  },
+  {
+    "question": "Fixed bias (one resistor from V_CC to base) has poor stability. What is the main reason?",
+    "options": ["A) The base resistor overheats at high currents", "B) I_C = β × I_B, and since β varies significantly, I_C (and the Q-point) varies proportionally", "C) Fixed bias only works with NPN transistors", "D) The base voltage depends on collector current, creating unwanted feedback"],
+    "correct_answer": "B",
+    "explanation": "With fixed bias, I_B = (V_CC−V_BE)/R_B is set by R_B. Since I_C = β×I_B, any variation in β (different transistors, temperature, aging) directly changes I_C by the same ratio. A transistor with β=100 gives half the I_C of one with β=200."
+  },
+  {
+    "question": "In a voltage divider bias circuit, the condition I_divider ≥ 10×I_B ensures what?",
+    "options": ["A) The transistor doesn't draw too much current", "B) V_B is nearly independent of β — the divider current dominates, so I_B has negligible effect on V_B", "C) The transistor stays in saturation", "D) The emitter voltage remains constant regardless of temperature"],
+    "correct_answer": "B",
+    "explanation": "If divider current >> I_B, then the base loading effect of the transistor on the divider is negligible — V_B stays fixed at V_CC × R2/(R1+R2) regardless of I_B. This is the condition that makes voltage divider bias β-independent."
+  },
+  {
+    "question": "A BJT amplifier has R_C = 4.7kΩ and R_E = 470Ω with a bypass capacitor across R_E. What is the approximate AC voltage gain?",
+    "options": ["A) −10 (only R_C/R_E matters)", "B) −180 (using A_v = −R_C/r_e with I_C = 1mA → r_e ≈ 26Ω)", "C) −1 (emitter follower gain)", "D) Depends entirely on β"],
+    "correct_answer": "B",
+    "explanation": "With R_E bypassed at AC, A_v ≈ −R_C/r_e. At I_C = 1mA: r_e = 26mV/1mA = 26Ω. A_v ≈ −4700/26 ≈ −180. The negative sign indicates phase inversion (common-emitter). Without the bypass cap: A_v ≈ −4700/(470+26) ≈ −9.5."
+  },
+  {
+    "question": "You're designing a BJT audio amplifier for use between 0°C and 70°C. What design choice is most important for maintaining stable gain over this temperature range?",
+    "options": ["A) Use a transistor with the highest possible β", "B) Use voltage divider bias with an emitter degeneration resistor (R_E) to make the Q-point β-independent and temperature-stable", "C) Use fixed bias with a large base resistor", "D) Add a large filter capacitor at the output"],
+    "correct_answer": "B",
+    "explanation": "Over 70°C temperature range, V_BE changes ~140mV and β can shift significantly. Voltage divider bias with R_E creates negative feedback that stabilizes I_C against both V_BE drift and β variation — essential for reliable production and field performance."
+  }
+]

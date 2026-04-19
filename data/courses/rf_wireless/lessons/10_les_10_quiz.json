@@ -1,0 +1,112 @@
+[
+  {
+    "question": "For a 50 Ω microstrip on standard FR-4 (εr = 4.5, substrate height h = 1.6 mm), the approximate trace width is:",
+    "options": [
+      "A) 0.5 mm",
+      "B) 1.6 mm",
+      "C) 2.9 mm",
+      "D) 5.0 mm"
+    ],
+    "correct_answer": "C",
+    "explanation": "For 50 Ω on FR-4 with εr = 4.5 and h = 1.6 mm, the microstrip trace width is approximately 2.9 mm (verified with Saturn PCB toolkit or Hammerstad formula). This is often surpringly wide — about 1.8× the substrate height. On a 4-layer PCB with 0.2 mm prepreg, the 50 Ω trace narrows to ~0.35 mm, more practical for routing near IC pins. Rogers RO4003C (εr = 3.55, h = 0.813 mm) gives ~1.75 mm for 50 Ω."
+  },
+  {
+    "question": "Why must the ground plane under an RF trace be solid and uninterrupted?",
+    "options": [
+      "A) A split ground plane increases the trace impedance, which is desirable",
+      "B) RF return currents flow directly under the trace; gaps force these currents to detour, increasing ground inductance and creating unintended antennas",
+      "C) A solid ground plane reduces the dielectric constant of FR-4",
+      "D) FCC regulations require solid ground planes for all PCBs"
+    ],
+    "correct_answer": "B",
+    "explanation": "At RF frequencies, signal current on a trace induces a return current on the nearest conducting surface (the ground plane) that flows directly beneath the trace due to the skin effect and electromagnetic coupling. Any gap, slot, or cutout in the ground plane forces this return current to detour around the obstruction, creating a loop antenna that radiates EMI proportional to the loop area. This is one of the most common causes of EMC test failures — a seemingly innocuous copper pour gap under the RF trace can add 10–20 dB to radiated emissions."
+  },
+  {
+    "question": "Via stitching spacing should be less than λ/20 at the operating frequency. For a 5 GHz 802.11ac design, what is the maximum recommended via spacing?",
+    "options": [
+      "A) 30 mm",
+      "B) 3 mm",
+      "C) 0.3 mm",
+      "D) 15 mm"
+    ],
+    "correct_answer": "B",
+    "explanation": "At 5 GHz, λ_free_space = c/f = 3×10⁸ / 5×10⁹ = 60 mm. The guided wavelength in FR-4 (εeff ≈ 3.4): λ_pcb = 60 / √3.4 ≈ 32.5 mm. Maximum via spacing = λ/20 ≈ 60/20 = 3 mm (using free-space wavelength for conservative design). Wider spacing allows parallel-plate waveguide modes between the power and ground planes that can couple noise across the board. For 2.4 GHz, spacing can be up to 6 mm; at 28 GHz (5G mmWave), spacing must be < 0.5 mm."
+  },
+  {
+    "question": "What is the Rogers RO4003C substrate primarily used for instead of FR-4 at microwave frequencies?",
+    "options": [
+      "A) Lower cost per board area",
+      "B) Better mechanical rigidity",
+      "C) Lower dielectric loss (tan δ = 0.0027 vs. FR-4's 0.02–0.025), improving signal integrity above 5 GHz",
+      "D) Higher dielectric constant for more compact traces"
+    ],
+    "correct_answer": "C",
+    "explanation": "FR-4's dissipation factor (tan δ = 0.02–0.025) causes significant dielectric absorption loss at GHz frequencies. RO4003C (tan δ = 0.0027) has approximately 10× lower dielectric loss, dramatically improving insertion loss at 10+ GHz. For a 50 Ω microstrip at 10 GHz: FR-4 has ~1.5–2 dB/inch loss while RO4003C has ~0.3–0.5 dB/inch. This 3–4× improvement in loss is essential for 5G mmWave antennas, automotive radar (77 GHz), and satellite communications (Ka-band at 26.5–40 GHz)."
+  },
+  {
+    "question": "A product uses an FCC-certified ESP32-WROOM-32 module (FCC ID: 2AC7Z-ESPWROOM32). The product still needs FCC testing because:",
+    "options": [
+      "A) All products with WiFi must be recertified regardless of module certification",
+      "B) The module certification covers only the RF portion; the host board must pass FCC Part 15 Subpart B (unintentional radiator) testing",
+      "C) FCC module certifications expire after 1 year",
+      "D) The ESP32 module FCC ID only covers the 2.4 GHz band, not 5 GHz"
+    ],
+    "correct_answer": "B",
+    "explanation": "A certified module's FCC ID covers only the intentional radio transmitter (WiFi/BLE). The host PCB containing the module must still pass FCC Part 15 Subpart B testing, which limits radiated emissions from all digital circuitry — microcontrollers, clock oscillators, LCD controllers, switching power supplies, and HDMI/USB interfaces. Many products fail Subpart B due to processor clock harmonics at 100–500 MHz, even though the WiFi RF portion is fully certified."
+  },
+  {
+    "question": "Which document governs CE marking for wireless devices in the European Union?",
+    "options": [
+      "A) FCC Part 15",
+      "B) EN 55022 (Class B emissions standard)",
+      "C) Radio Equipment Directive (RED) 2014/53/EU",
+      "D) ISO 14001 (environmental management)"
+    ],
+    "correct_answer": "C",
+    "explanation": "CE marking for radio equipment in the EU is governed by the Radio Equipment Directive (RED) 2014/53/EU, which replaced the old R&TTE Directive in 2016. RED requires demonstrating conformity with essential requirements for health/safety (EN 60950/62368), EMC (EN 301 489 series), and radio spectrum (ETSI EN 300 328 for 2.4 GHz, EN 301 893 for 5 GHz, etc.). The manufacturer self-declares conformity via a Declaration of Conformity (DoC) and affixes CE marking — no government pre-approval is required for most product categories."
+  },
+  {
+    "question": "A switching regulator on a PCB is causing RF interference. The most effective mitigation without redesigning the layout is:",
+    "options": [
+      "A) Increase the switching frequency above 1 GHz",
+      "B) Add ferrite bead EMI filters on the input and output power rails and shield the regulator with a metal can",
+      "C) Replace the switching regulator with a linear regulator — the extra heat dissipation is worth it",
+      "D) Move all RF components to a separate PCB"
+    ],
+    "correct_answer": "B",
+    "explanation": "Ferrite bead filters attenuate high-frequency noise on power rails by converting it to heat in the ferrite core material — typically providing 20–40 dB attenuation at 100 MHz–1 GHz. A metal shield can provides an additional 40–60 dB of shielding over the switching regulator. Together, these reduce conducted and radiated emissions by 60–80 dB in many cases. While a linear regulator eliminates switching noise entirely, the power dissipation (proportional to voltage drop) makes it impractical for large voltage differences or high currents."
+  },
+  {
+    "question": "Pre-compliance EMC testing using a near-field probe provides what information?",
+    "options": [
+      "A) Final FCC certification — near-field probes are the official test method",
+      "B) Location of radiation hotspots on the PCB, enabling targeted layout improvements before formal certification",
+      "C) VSWR measurement of antenna ports",
+      "D) Receiver sensitivity measurement"
+    ],
+    "correct_answer": "B",
+    "explanation": "Near-field probes (H-field and E-field probe sets) held close to the PCB can identify radiation hotspots — specific traces, components, or areas emitting the most EMI. This information guides layout improvements (adding ground vias, rerouting traces, adding ferrite beads) before sending the product to an accredited EMC test lab. Pre-compliance testing costs a few thousand dollars in equipment time vs. $5,000–$30,000 per formal test campaign, making it essential for catching issues early. Products that pass pre-compliance with 6 dB margin typically pass formal certification."
+  },
+  {
+    "question": "What is the typical via inductance of a standard 0.3 mm drill, 0.6 mm annular ring via in a 1.6 mm thick PCB?",
+    "options": [
+      "A) 0.1 pH (picohenry)",
+      "B) 0.5 nH (nanohenry)",
+      "C) 5 nH",
+      "D) 50 nH"
+    ],
+    "correct_answer": "B",
+    "explanation": "A typical PCB via (0.1–0.3 mm drill, 1.6 mm tall) has approximately 0.3–1 nH of parasitic inductance, depending on drill diameter and height. At 2.4 GHz, 0.5 nH → Z = 2π × 2.4×10⁹ × 0.5×10⁻⁹ ≈ 7.5 Ω of inductive reactance — significant in a 50 Ω system! This is why ground stitching vias must be placed in parallel (to reduce total inductance) and why via inductance is a critical concern in mmWave PCB design, where micro-vias with < 0.1 nH inductance are required."
+  },
+  {
+    "question": "The ESP32-WROOM-32 module's PCB antenna requires a minimum copper clearance zone because:",
+    "options": [
+      "A) Copper near the antenna acts as a heat sink, warming the crystal oscillator and shifting its frequency",
+      "B) Copper near the antenna detunes it by changing the effective electrical length and input impedance, degrading range by 3–10 dB",
+      "C) The FCC certification requires a clearance zone as part of the test conditions",
+      "D) Copper reflects RF energy back into the module, damaging the PA"
+    ],
+    "correct_answer": "B",
+    "explanation": "The PCB trace antenna on the ESP32-WROOM-32 is a meandered inverted-F antenna tuned by Espressif's RF team to resonant at 2.45 GHz in free space above a specific reference ground plane geometry. Any copper (ground pour, signal traces, power planes) placed in the clearance zone changes the effective electrical environment of the antenna, shifting its resonant frequency away from 2.45 GHz and reducing radiation efficiency — often by 3–10 dB. The Espressif hardware design guidelines specify a 15 mm × 10 mm keepout zone that must be free of copper on all PCB layers."
+  }
+]

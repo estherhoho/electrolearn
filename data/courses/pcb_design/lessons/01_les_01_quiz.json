@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What does 'FR4' stand for and what is its primary characteristic relevant to PCB materials?",
+    "options": ["A) Fiber Reinforced 4, a carbon-fiber laminate used for rigid high-performance boards", "B) Flame Retardant 4, a glass-reinforced epoxy laminate that self-extinguishes and is the most common PCB substrate", "C) Full Rated 4, indicating the material meets four separate industry performance standards", "D) Flexible Resin 4, a flexible substrate used for flex PCBs and wearable electronics"],
+    "correct_answer": "B",
+    "explanation": "FR4 stands for Flame Retardant 4, a grade of glass-reinforced epoxy laminate classified per NEMA/IEC standards. The '4' designates the specific composition (woven glass + epoxy resin), and its key property is self-extinguishing behavior per UL94-V0, making it safe for electronic enclosures."
+  },
+  {
+    "question": "A PCB designer specifies '1 oz copper' for a signal layer. What is the approximate thickness of this copper?",
+    "options": ["A) 1 mm (1000 µm)", "B) 0.1 mm (100 µm)", "C) 35 µm (approximately 1.38 mils)", "D) 17.5 µm (approximately 0.69 mils)"],
+    "correct_answer": "C",
+    "explanation": "One ounce of copper per square foot (1 oz/ft²) corresponds to a thickness of approximately 35 µm (35 micrometers), or about 1.38 mils. This is the most common copper weight for standard signal layers. Half-ounce (0.5 oz) is 17.5 µm; two-ounce (2 oz) is 70 µm."
+  },
+  {
+    "question": "Which 4-layer PCB stackup arrangement provides the best signal integrity for a digital design with clocks above 50 MHz?",
+    "options": ["A) Top Signal / Bottom Signal / Ground Plane / Power Plane", "B) Top Signal / Ground Plane / Power Plane / Bottom Signal", "C) Ground Plane / Top Signal / Bottom Signal / Power Plane", "D) Power Plane / Ground Plane / Top Signal / Bottom Signal"],
+    "correct_answer": "B",
+    "explanation": "The standard arrangement (Top Signal / Ground / Power / Bottom Signal) places the ground plane directly beneath the component-dense top layer, providing the tightest return current path and lowest inductance for top-layer signal traces. The GND-PWR pair between layers 2 and 3 also forms a useful distributed capacitor for high-frequency decoupling."
+  },
+  {
+    "question": "A through-hole via passes completely through the PCB from top to bottom. What is the primary advantage of using a BLIND via instead?",
+    "options": ["A) Blind vias are cheaper to manufacture than through-hole vias", "B) Blind vias can carry higher current because they have thicker plating", "C) Blind vias preserve routing space on layers they do not reach, enabling denser layouts", "D) Blind vias eliminate the need for soldermask over the via pad"],
+    "correct_answer": "C",
+    "explanation": "A blind via connects an outer layer to one or more inner layers without passing all the way through. This preserves routing space on the layers it does not reach -- a through-hole via consumes 'real estate' on all layers, while a blind via only consumes space on the layers it connects. Blind vias are more expensive (additional lamination/drilling steps), not cheaper."
+  },
+  {
+    "question": "What is the approximate dielectric constant (ε_r) of standard FR4 material at 1 GHz?",
+    "options": ["A) 1.0 (same as air)", "B) 2.2 (similar to PTFE/Rogers materials)", "C) 4.2–4.5", "D) 9.8 (similar to alumina ceramic)"],
+    "correct_answer": "C",
+    "explanation": "FR4 has a dielectric constant (ε_r) of approximately 4.2–4.5 at 1 GHz. This value decreases slightly at higher frequencies. The dielectric constant is critical for calculating characteristic impedance and signal propagation velocity. Air has ε_r = 1.0; Rogers RO4003C has ε_r ≈ 3.55; PTFE ≈ 2.1."
+  },
+  {
+    "question": "Which via type is formed by laser drilling and typically has a diameter of approximately 0.1 mm, used in HDI PCB designs?",
+    "options": ["A) Buried via", "B) Through-hole via", "C) Back-drilled via", "D) Micro-via (laser via)"],
+    "correct_answer": "D",
+    "explanation": "Micro-vias (laser vias) are drilled using a UV or CO2 laser rather than a mechanical drill, achieving hole diameters of 0.075–0.15 mm -- far smaller than mechanical drilling minimums. They connect only adjacent layers and are the building block of HDI (High Density Interconnect) PCBs used in smartphones, laptops, and other high-density electronics."
+  },
+  {
+    "question": "ENIG surface finish stands for Electroless Nickel Immersion Gold. Why is ENIG preferred over HASL for fine-pitch SMD components?",
+    "options": ["A) ENIG is less expensive than HASL for most board orders", "B) ENIG provides a flat, coplanar surface that ensures reliable contact for fine-pitch pads (< 0.5 mm pitch), whereas HASL creates uneven solder bumps", "C) ENIG provides better electrical conductivity, reducing contact resistance by 50% compared to HASL", "D) ENIG does not require a soldermask layer, simplifying the fabrication process"],
+    "correct_answer": "B",
+    "explanation": "HASL (Hot Air Solder Level) deposits molten solder on pads, creating slightly uneven, bumpy surfaces. For fine-pitch components (0.5 mm pitch QFN, BGA, QFP with < 0.5 mm pitch), these bumps cause solderability problems and bridging. ENIG deposits a flat, uniform gold layer over electroless nickel, providing a perfectly coplanar surface ideal for fine-pitch assembly."
+  },
+  {
+    "question": "A designer is routing a 50 Ω controlled-impedance microstrip trace on the top layer of a 4-layer board where the ground plane (layer 2) is 0.1 mm below. The substrate is FR4 (ε_r = 4.2), and the copper is 1 oz (35 µm thick). Approximately what trace width is needed?",
+    "options": ["A) 0.05 mm (2 mil)", "B) 0.17 mm (6.7 mil)", "C) 0.5 mm (20 mil)", "D) 1.0 mm (39 mil)"],
+    "correct_answer": "B",
+    "explanation": "Using the IPC-2141A microstrip formula with h = 100 µm, t = 35 µm, ε_r = 4.2, and solving for Z₀ = 50 Ω yields a trace width of approximately 0.17 mm (6.7 mil). This can be verified using the Saturn PCB Toolkit or JLCPCB's impedance calculator for the JLC7628 standard 4-layer stackup, which typically gives 0.17–0.20 mm for 50 Ω on the outer layer."
+  },
+  {
+    "question": "What is the difference between a PCB 'core' and 'prepreg' in a multilayer stackup?",
+    "options": ["A) Core is the outer copper layer; prepreg is the inner copper layer", "B) Core is a fully cured glass-epoxy laminate with copper on both sides; prepreg is uncured or partially cured glass-epoxy used to bond cores together during lamination", "C) Core refers to the soldermask material; prepreg refers to the dielectric substrate", "D) Core and prepreg are interchangeable terms for the same glass-epoxy material"],
+    "correct_answer": "B",
+    "explanation": "A core is a fully cured (hardened) fiberglass-epoxy laminate with copper foil bonded to both sides. Prepreg (pre-impregnated glass cloth) is partially cured resin-impregnated fiberglass that flows and bonds during the lamination pressing step. In a 4-layer board, two double-sided cores are bonded together by a prepreg layer to form the final stack."
+  },
+  {
+    "question": "A designer wants to use a higher-frequency laminate instead of standard FR4 for a 5.8 GHz RF design. Which of the following material choices would be most appropriate?",
+    "options": ["A) High-Tg FR4 (Tg = 180°C), which improves high-frequency performance", "B) Rogers RO4003C, a PTFE-ceramic composite with ε_r ≈ 3.55 and low loss tangent (Df ≈ 0.0027)", "C) Aluminum-backed PCB material (metal core PCB), which reduces dielectric loss at high frequencies", "D) Standard FR4 with thicker copper (2 oz), which reduces signal attenuation at high frequencies"],
+    "correct_answer": "B",
+    "explanation": "Rogers RO4003C is a ceramic-filled PTFE composite designed for RF and microwave applications. Its dielectric constant of ε_r ≈ 3.55 and loss tangent Df ≈ 0.0027 (compared to FR4's Df ≈ 0.02–0.025) result in significantly lower signal attenuation at 5.8 GHz. High-Tg FR4 improves thermal stability, not high-frequency RF performance. Copper thickness does not reduce dielectric loss."
+  }
+]

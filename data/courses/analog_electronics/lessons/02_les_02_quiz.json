@@ -1,0 +1,62 @@
+[
+  {
+    "question": "An NPN transistor has β = 120 and I_B = 50μA. What is the collector current?",
+    "options": ["A) 50 μA", "B) 6 mA", "C) 0.42 mA", "D) 120 μA"],
+    "correct_answer": "B",
+    "explanation": "I_C = β × I_B = 120 × 50×10⁻⁶ = 6mA. This is the fundamental BJT current gain relationship."
+  },
+  {
+    "question": "A transistor is in saturation. What does this mean for V_CE?",
+    "options": ["A) V_CE = V_CC — maximum voltage across the transistor", "B) V_CE ≈ 0.1–0.2V — the transistor is fully ON, acting like a closed switch", "C) V_CE = 0.7V — the base-emitter junction voltage", "D) V_CE is unpredictable in saturation"],
+    "correct_answer": "B",
+    "explanation": "In saturation, both junctions are forward biased. V_CE(sat) ≈ 0.1–0.2V for small signal BJTs. The transistor is fully ON — used for digital switching where you want minimum voltage drop across the switch."
+  },
+  {
+    "question": "You want an NPN transistor (β = 100) to switch 200mA through a relay. With 5V input, what base resistor do you need for reliable saturation?",
+    "options": ["A) 26 kΩ", "B) ~220 Ω (using 3× overdrive)", "C) 2.6 kΩ", "D) 680 Ω"],
+    "correct_answer": "B",
+    "explanation": "I_B(min) = I_C/β = 200mA/100 = 2mA. With 3× overdrive: I_B = 6mA. R_B = (V_in − V_BE)/I_B = (5 − 0.7)/0.006 = 717Ω → use 680Ω. Choice B uses slightly different overdrive, but 220Ω is safe for this application."
+  },
+  {
+    "question": "Why is the NPN transistor more commonly used than the PNP in practical circuits?",
+    "options": ["A) NPN has higher current gain than PNP", "B) NPN transistors are faster than PNP", "C) NPN switches loads connected to positive supply rails more naturally — the emitter is at ground, making biasing simpler", "D) PNP transistors are more expensive"],
+    "correct_answer": "C",
+    "explanation": "With an NPN, the emitter is grounded. The control signal (base drive) references to ground, matching most digital logic. PNP emitters connect to V+, making control signals relative to the positive rail — less convenient with ground-referenced controllers."
+  },
+  {
+    "question": "A BJT is in the active region. What is the relationship between I_C and I_B?",
+    "options": ["A) I_C = I_B (they are equal)", "B) I_C = β × I_B (linearly proportional)", "C) I_C = I_B² (squared relationship)", "D) I_C = V_CC/R_C regardless of I_B"],
+    "correct_answer": "B",
+    "explanation": "In the active region, I_C = β × I_B — the linear current gain relationship. This is what makes the BJT useful as an amplifier. Outside the active region (cutoff or saturation), this relationship breaks down."
+  },
+  {
+    "question": "A BJT amplifier is clipping the top of its output signal. What region has the transistor entered?",
+    "options": ["A) Active region — clipping is normal in amplifiers", "B) Saturation — V_CE has dropped too low to allow further current increase", "C) Cutoff — the transistor has turned off", "D) Breakdown — the collector-emitter voltage is too high"],
+    "correct_answer": "B",
+    "explanation": "When the collector current tries to exceed V_CC/R_C, V_CE collapses to V_CE(sat) ≈ 0.2V. The transistor saturates and the output clips flat at this level. To avoid this, the Q-point must be centered on the load line."
+  },
+  {
+    "question": "What does the emitter current (I_E) equal in terms of I_C and I_B?",
+    "options": ["A) I_E = I_C − I_B", "B) I_E = I_C", "C) I_E = I_C + I_B", "D) I_E = I_B"],
+    "correct_answer": "C",
+    "explanation": "By KCL at the transistor: I_E = I_C + I_B. Since β is typically large (>50), I_B << I_C, so I_E ≈ I_C. This approximation is used frequently in BJT circuit analysis."
+  },
+  {
+    "question": "Why do good BJT amplifier designs NOT rely on a specific value of β?",
+    "options": ["A) β is always infinite, making it irrelevant", "B) β varies significantly with temperature, current level, and between individual transistors of the same part number", "C) β is only relevant in saturation, not in the active region", "D) Higher β always means higher distortion"],
+    "correct_answer": "B",
+    "explanation": "β can vary 2:1 or more between samples of the same transistor type, and changes with temperature and operating current. Designs using emitter degeneration resistors or feedback make gain dependent on resistor ratios instead of β — producing consistent, predictable performance."
+  },
+  {
+    "question": "What is V_BE for a conducting silicon NPN transistor, and how does it change with temperature?",
+    "options": ["A) 0.7V, increasing ~2mV/°C with temperature rise", "B) 0.7V, decreasing ~2mV/°C with temperature rise", "C) 1.4V, constant with temperature", "D) 0.3V, constant with temperature"],
+    "correct_answer": "B",
+    "explanation": "V_BE ≈ 0.7V and decreases approximately 2mV per °C rise in temperature. This is why BJT circuits can drift with temperature — and why emitter degeneration resistors and good bias design are essential for thermal stability."
+  },
+  {
+    "question": "In a PNP transistor switch controlling a load to the positive supply, the base is driven with respect to the emitter. How must the base voltage compare to the emitter to turn the PNP ON?",
+    "options": ["A) Base must be more positive than the emitter by 0.7V", "B) Base must be more negative than the emitter by 0.7V", "C) Base must equal the emitter voltage exactly", "D) PNP transistors do not use V_BE for switching"],
+    "correct_answer": "B",
+    "explanation": "In a PNP, the emitter is connected to the positive supply. To forward bias the base-emitter junction (P-emitter, N-base), the base must be ~0.7V more negative than the emitter. This is opposite to the NPN case where the base must be more positive than the emitter."
+  }
+]

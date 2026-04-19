@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A first-order RC low-pass filter has R = 10kΩ and C = 15nF. What is its cutoff frequency?",
+    "options": ["A) ~1.06 kHz", "B) ~6.67 kHz", "C) ~150 kHz", "D) ~1.59 kHz"],
+    "correct_answer": "A",
+    "explanation": "f_c = 1/(2πRC) = 1/(2π × 10,000 × 15×10⁻⁹) = 1/(942×10⁻⁶) ≈ 1,061 Hz ≈ 1.06 kHz."
+  },
+  {
+    "question": "What is the key advantage of an active filter over a passive RC filter?",
+    "options": ["A) Active filters use fewer components", "B) Active filters can provide gain, avoid inductors, prevent loading between stages, and achieve sharper roll-off for the same component count", "C) Active filters work at higher voltages", "D) Passive filters require a power supply; active filters don't"],
+    "correct_answer": "B",
+    "explanation": "Passive filters can only attenuate; active filters amplify. The op-amp buffer eliminates loading between filter stages. No inductors needed (bulky, expensive, non-ideal). Higher-order responses achievable without component interaction."
+  },
+  {
+    "question": "A second-order Butterworth LPF has Q = 0.707. What does this mean for the response?",
+    "options": ["A) The filter peaks 0.707dB above the passband before cutting off", "B) The passband is maximally flat with no peaking — the optimal flat response before rolloff", "C) The filter's cutoff frequency is 0.707 × the design frequency", "D) Gain at the cutoff is 0.707× the passband gain (−3dB)"],
+    "correct_answer": "B",
+    "explanation": "Q = 0.707 (= 1/√2) defines the Butterworth response: maximally flat in the passband with no amplitude ripple. Yes, gain is −3dB at f_c (that's always true), but Q = 0.707 specifically means no peaking before cutoff."
+  },
+  {
+    "question": "Which filter type would you choose to minimize phase distortion for audio signals that require preserved pulse shapes?",
+    "options": ["A) Butterworth — flattest frequency response", "B) Chebyshev — sharpest rolloff", "C) Bessel — flattest group delay (constant phase shift across frequency)", "D) Notch — eliminates specific interference frequencies"],
+    "correct_answer": "C",
+    "explanation": "Bessel filters have maximally flat group delay — all frequencies experience the same time delay through the filter. This preserves pulse shapes and transient waveforms. Audio engineers and data communications use Bessel when phase fidelity matters more than roll-off sharpness."
+  },
+  {
+    "question": "You need to sample a signal at 20kHz with an ADC. What anti-aliasing filter cutoff should you use, and why?",
+    "options": ["A) 20 kHz — match the sampling rate", "B) 40 kHz — twice the sampling rate for safety", "C) 10 kHz or below — at or below the Nyquist frequency (half the sampling rate) to prevent aliasing", "D) 1 kHz — for maximum noise rejection"],
+    "correct_answer": "C",
+    "explanation": "Nyquist theorem: to avoid aliasing, the signal must contain no frequency components above f_s/2 = 10kHz. The anti-aliasing filter must cut off at or below 10kHz so no higher frequencies fold back into the signal band when digitized."
+  },
+  {
+    "question": "A 4th-order Butterworth low-pass filter is created by cascading two 2nd-order Sallen-Key sections. What is its roll-off rate beyond the cutoff?",
+    "options": ["A) 20 dB/decade", "B) 40 dB/decade", "C) 60 dB/decade", "D) 80 dB/decade"],
+    "correct_answer": "D",
+    "explanation": "Each 2nd-order section provides 40dB/decade roll-off. Two sections cascaded: 40 + 40 = 80dB/decade. In general: N-th order filter → 20N dB/decade roll-off. A 4th-order filter is −80dB/decade — 100× more attenuation per decade than a first-order filter."
+  },
+  {
+    "question": "In a Sallen-Key LPF with equal components (R1=R2=R, C1=C2=C), the op-amp gain A_v = 1.586. What does this correspond to for the filter response?",
+    "options": ["A) Q = 1.586 — a highly resonant Chebyshev response", "B) Q = 0.707 — the second-order Butterworth (maximally flat) response", "C) Q = 0.5 — a critically damped Bessel response", "D) Q = 2 — a sharp bandpass response"],
+    "correct_answer": "B",
+    "explanation": "Q = 1/(3−A_v) = 1/(3−1.586) = 1/1.414 = 0.707. This is exactly the Butterworth Q value. The Sallen-Key gain of 1.586 (achieved with R_f = 0.586 × R_g) produces the maximally flat Butterworth response — a key design target."
+  },
+  {
+    "question": "You need a narrow notch filter to remove 60Hz from an ECG signal. Which filter type and topology would you use?",
+    "options": ["A) First-order Butterworth LPF at 60Hz", "B) Band-stop (notch) filter, e.g., twin-T network with op-amp — attenuates specifically 60Hz while passing ECG frequencies (0.1–150Hz)", "C) Second-order HPF at 60Hz to remove everything below", "D) A Chebyshev BPF centered at 60Hz"],
+    "correct_answer": "B",
+    "explanation": "A notch (band-stop) filter attenuates a specific narrow frequency range. The twin-T RC network, when combined with an op-amp for Q enhancement, creates a sharp null at exactly 60Hz. Medical devices use this to eliminate power line interference without affecting the 0.1–150Hz ECG signal band."
+  },
+  {
+    "question": "What is the gain of an active first-order LPF (op-amp based) exactly at its cutoff frequency f_c?",
+    "options": ["A) 0 dB (gain = 1) — the cutoff only affects frequencies above f_c", "B) −3 dB (gain = 0.707) — the definition of the cutoff frequency", "C) −6 dB (gain = 0.5) — half power point for first-order", "D) Depends on the op-amp gain setting"],
+    "correct_answer": "B",
+    "explanation": "By definition, f_c is the -3dB frequency — where the output is 1/√2 = 0.707 times the passband output. This applies to any RC-based filter regardless of active or passive, first or higher order. The Butterworth response maintains exactly -3dB at f_c."
+  },
+  {
+    "question": "A Chebyshev filter has 1dB passband ripple and a sharper rolloff than a Butterworth of the same order. When would you NOT choose Chebyshev?",
+    "options": ["A) When you need the sharpest possible transition from passband to stopband", "B) When the passband ripple would distort the signal — e.g., precision measurement systems where flat response is critical", "C) When the filter must operate at high frequencies", "D) When using a Sallen-Key topology"],
+    "correct_answer": "B",
+    "explanation": "Chebyshev's passband ripple (1dB or 3dB versions) means the signal level varies across the passband. For precision instruments, audio equalization, or any application requiring flat frequency response, Butterworth or Bessel is preferable. Chebyshev is best when transition band sharpness matters more than passband flatness."
+  }
+]

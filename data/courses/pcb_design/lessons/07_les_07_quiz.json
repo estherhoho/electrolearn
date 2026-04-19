@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A USB 3.2 Gen 1 signal (rise time ≈ 200 ps) travels on a PCB trace. Using the rule T_propagation > T_rise/6, what is the minimum trace length above which this trace must be treated as a controlled-impedance transmission line? (Assume 60 ps/cm propagation delay in FR4 microstrip.)",
+    "options": ["A) 0.6 cm (6 mm)", "B) 5.6 cm (56 mm)", "C) 0.056 cm (0.56 mm)", "D) 20 cm (200 mm)"],
+    "correct_answer": "A",
+    "explanation": "Threshold propagation delay = T_rise / 6 = 200 ps / 6 ≈ 33 ps. Maximum trace length before requiring transmission line treatment = 33 ps / (60 ps/cm) = 0.55 cm ≈ 5.5 mm. Answer A (0.6 cm = 6 mm) is the closest correct answer. For USB 3.2 Gen 1 with a 200 ps rise time, any trace longer than approximately 5–6 mm must be treated as a controlled-impedance transmission line. This is why virtually all USB 3.x PCB traces require controlled impedance routing on any practical PCB board."
+  },
+  {
+    "question": "A microstrip trace on a 4-layer board has the following parameters: trace width w = 0.2 mm, trace thickness t = 35 µm, height to ground plane h = 0.12 mm, ε_r = 4.3. Using the IPC-2141A formula, this trace has Z₀ approximately equal to which value?",
+    "options": ["A) 25 Ω", "B) 50 Ω", "C) 75 Ω", "D) 100 Ω"],
+    "correct_answer": "B",
+    "explanation": "Using Z₀ = (87 / √(ε_r + 1.41)) × ln(5.98h / (0.8w + t)) with values in µm: h = 120 µm, w = 200 µm, t = 35 µm, ε_r = 4.3. √(4.3 + 1.41) = √5.71 ≈ 2.39. Numerator: 87/2.39 ≈ 36.4. Inner term: 5.98 × 120 / (0.8 × 200 + 35) = 717.6 / 195 = 3.68. ln(3.68) ≈ 1.303. Z₀ ≈ 36.4 × 1.303 ≈ 47.4 Ω ≈ 50 Ω. This is consistent with typical 4-layer board 50 Ω trace widths around 0.17–0.2 mm."
+  },
+  {
+    "question": "A transmission line with Z₀ = 50 Ω is terminated with a load of 150 Ω. What is the reflection coefficient (Γ) at the load?",
+    "options": ["A) Γ = 0 (no reflection)", "B) Γ = +0.5", "C) Γ = -0.5", "D) Γ = +1.0 (total reflection)"],
+    "correct_answer": "B",
+    "explanation": "Γ = (Z_L - Z₀) / (Z_L + Z₀) = (150 - 50) / (150 + 50) = 100 / 200 = +0.5. A reflection coefficient of +0.5 means 50% of the incident voltage amplitude is reflected back toward the source with the same polarity. This would cause 50% overshoot on the signal at the source end after one round-trip propagation delay, visible as ringing on an oscilloscope. The solution is to add termination (e.g., a 50 Ω shunt to GND or 100 Ω series resistor at the source to absorb the reflection)."
+  },
+  {
+    "question": "For PCIe Gen 4 (16 GHz Nyquist frequency), what via stub length would cause a problematic λ/4 resonance notch within the signal bandwidth? (Use propagation velocity 1.5 × 10⁸ m/s in FR4.)",
+    "options": ["A) A 100 mm stub length", "B) A 2.3 mm stub length", "C) A 0.02 mm stub length", "D) Via stubs never affect PCIe Gen 4 since they are < 1 cm long"],
+    "correct_answer": "B",
+    "explanation": "Via stub resonance: f_res = v / (4 × L_stub). For f_res to equal 16 GHz: L_stub = v / (4 × f) = 1.5e8 / (4 × 16e9) = 1.5e8 / 6.4e10 ≈ 0.00234 m = 2.34 mm. A via stub of approximately 2.3 mm will resonate at 16 GHz, creating a deep notch in the PCIe Gen 4 signal path. On a standard 1.6 mm board, a through-hole via whose signal exits at layer 1 has a stub length of about 1.2–1.4 mm (resonant at ~26 GHz), which is acceptable. For thicker boards or mid-board transitions, back-drilling becomes necessary."
+  },
+  {
+    "question": "Which termination strategy is most appropriate for a clock signal that fans out to multiple receiver ICs (one-to-many topology) on a PCB?",
+    "options": ["A) Series termination at the source -- place one series resistor at the driver output", "B) Parallel termination at the source -- place a 50 Ω resistor between the driver output and GND", "C) No termination -- clock signals are self-terminating due to their periodic nature", "D) Thevenin parallel termination at each far-end receiver using resistors to VCC and GND"],
+    "correct_answer": "D",
+    "explanation": "For one-to-many clock distribution (star topology), parallel (far-end) termination at each receiver is required to absorb reflections at each endpoint. Series termination only works for point-to-point links, where the one reflected wave is absorbed by the series resistor. With multiple receivers on a fan-out, each receiver must be individually terminated (or a matched series resistor placed on the stub to each receiver). Thevenin termination (R1 to VCC, R2 to GND, where R_parallel = Z₀) is a common choice for CMOS clock lines."
+  },
+  {
+    "question": "A stripline trace is routed on an inner layer between two ground planes separated by 0.2 mm, with trace width 0.1 mm and thickness 18 µm (0.5 oz). How does the propagation velocity of this stripline compare to a microstrip on an outer layer with the same substrate?",
+    "options": ["A) The stripline is faster (higher propagation velocity) because inner layers are protected from air", "B) The stripline is slower (lower propagation velocity) because ε_r is fully applied in stripline, while microstrip sees a mixture of air (ε_r = 1) and FR4", "C) Propagation velocity is identical for stripline and microstrip in the same substrate material", "D) Propagation velocity depends only on trace width, not on geometry"],
+    "correct_answer": "B",
+    "explanation": "Propagation velocity v = c / √(ε_eff), where ε_eff is the effective dielectric constant. For stripline (trace fully embedded between two planes), ε_eff = ε_r ≈ 4.2–4.5 (the trace is entirely surrounded by FR4). For microstrip (trace on outer layer), ε_eff is an effective value between air (ε_r = 1) and FR4 because the fields extend partly into air above the trace. Typically ε_eff(microstrip) ≈ 2.5–3.5, giving a higher propagation velocity than stripline. Propagation delay: microstrip ≈ 50–55 ps/cm, stripline ≈ 60–70 ps/cm."
+  },
+  {
+    "question": "What is the function of a guard via (ground via) placed adjacent to a signal via at a layer transition?",
+    "options": ["A) It carries the signal on a backup path in case the primary via fails", "B) It provides a local low-impedance return current path, allowing the return current to transition between reference planes at the same location as the signal via, minimizing the return current loop area", "C) It shunts high-frequency noise from the signal via to ground, acting as an RF filter", "D) It prevents the signal via from coupling to adjacent power plane copper"],
+    "correct_answer": "B",
+    "explanation": "When a signal via transitions between layers, its return current on the reference plane must also transition. Without a nearby ground via, the return current must travel far through the plane(s) to find a connection to the other reference plane, creating a large current loop that causes EMI and impedance discontinuities. A guard/stitching GND via placed within 0.5 mm of the signal via provides the return current with a direct transition path at the same location, maintaining a small loop area and consistent return path impedance."
+  },
+  {
+    "question": "A PCB designer needs to route a DDR4 data bus (DQ lines) where each trace requires 50 Ω single-ended impedance. The board uses a 4-layer stackup with layer 1 (top) to layer 2 (GND) separation of 0.1 mm. The designer routes on layer 4 (bottom), where layer 3 (PWR plane) is 0.1 mm above. What issue might arise with the PWR plane as a reference?",
+    "options": ["A) No issue -- both GND and PWR planes provide equivalent impedance references for signal traces", "B) The PWR plane has lower conductivity than the GND plane at high frequencies", "C) Noise on the PWR plane (from switching currents) couples directly into DDR signals that reference it. GND planes are preferred as references for high-speed signals.", "D) DDR4 traces cannot be routed on the bottom layer regardless of which plane is used as reference"],
+    "correct_answer": "C",
+    "explanation": "While a PWR plane can geometrically serve as a reference plane for controlled impedance, it is not electrically quiet -- it carries switching currents from all connected ICs, creating AC noise. This noise couples directly into signals that reference the PWR plane. GND planes are strongly preferred as signal reference planes for high-speed signals because they are maintained at a stable, low-noise potential. If DDR4 signals must be routed on the bottom layer (adjacent to the PWR plane), add extra decoupling and consider redesigning the stackup."
+  },
+  {
+    "question": "What is the purpose of specifying back-drilling on a PCB fabrication order for a PCIe Gen 4 design?",
+    "options": ["A) Back-drilling adds copper to via barrels to increase current carrying capacity", "B) Back-drilling removes the unused via stub by drilling from the back of the board, eliminating the stub resonance that would attenuate high-speed signals at PCIe Gen 4 frequencies", "C) Back-drilling creates thermal relief around high-power component vias", "D) Back-drilling is the process of verifying via drill alignment after fabrication"],
+    "correct_answer": "B",
+    "explanation": "Back-drilling (controlled-depth drilling) removes the unused portion (stub) of a through-hole via from the bottom of the board, leaving only the electrically active via segment. This eliminates the via stub's λ/4 resonance that would create signal attenuation notches at high frequencies. For PCIe Gen 4 (16 GHz), even short stubs (1–2 mm) can cause problematic resonances within the signal bandwidth. Back-drilling is specified on fabrication notes and adds cost (typically 30–50% per via layer back-drilled)."
+  },
+  {
+    "question": "An HDMI 2.0 signal requires 100 Ω differential impedance. A designer routes the differential pair with each trace as 0.15 mm wide and 0.15 mm edge-to-edge gap. What should the single-ended odd-mode impedance of each individual trace be, and is this pair likely to achieve 100 Ω differential?",
+    "options": ["A) Each trace should be 100 Ω single-ended; the pair achieves 200 Ω differential -- over-designed", "B) Each trace should be approximately 50 Ω odd-mode; with tight coupling at 0.15 mm gap, the differential impedance is likely close to 100 Ω", "C) Each trace should be 25 Ω; the pair achieves 50 Ω differential", "D) Differential impedance is independent of single-ended trace impedance and gap spacing"],
+    "correct_answer": "B",
+    "explanation": "For a differential pair, Z_diff ≈ 2 × Z_odd. For Z_diff = 100 Ω, each trace should have Z_odd ≈ 50 Ω. The odd-mode impedance is lower than the single-ended (uncoupled) impedance due to coupling between the traces. With tight spacing (0.15 mm gap for 0.15 mm wide traces = 1× trace width gap), the coupling is significant, reducing odd-mode impedance from the uncoupled single-ended value. The exact impedance depends on the stackup, but 0.15/0.15 mm trace/gap on a JLCPCB-style 4-layer board is approximately the right geometry for 100 Ω differential -- verify with the fab's impedance calculator."
+  }
+]

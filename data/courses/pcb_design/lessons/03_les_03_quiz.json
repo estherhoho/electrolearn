@@ -1,0 +1,62 @@
+[
+  {
+    "question": "IPC-7351 defines three land pattern density levels. Which level is the standard for general-purpose SMT production assembly?",
+    "options": ["A) Level A (Maximum/Most), for maximum solder joint robustness", "B) Level B (Nominal/Median), for general-purpose machine assembly", "C) Level C (Minimum/Least), for minimum board space usage", "D) Level D (Digital), for digital component packages only"],
+    "correct_answer": "B",
+    "explanation": "IPC-7351 Level B (Nominal) is the standard for general-purpose production assembly using pick-and-place machines and reflow soldering. Level A provides larger pads for easier hand soldering and rework. Level C provides minimum pad sizes for ultra-high-density boards. Level D does not exist in IPC-7351."
+  },
+  {
+    "question": "A QFN (Quad Flat No-Lead) package has a large exposed thermal pad (EP) on its underside. What is the recommended stencil aperture coverage for the thermal pad to prevent solder voiding?",
+    "options": ["A) 100% coverage (full thermal pad area) for maximum heat transfer", "B) 10–20% coverage to prevent any solder from flowing under the package", "C) 50–80% coverage, typically subdivided into a grid of smaller apertures", "D) 0% coverage -- the thermal pad should be connected to the PCB using thermal paste only"],
+    "correct_answer": "C",
+    "explanation": "IPC-7093 recommends 50–80% stencil aperture coverage for QFN thermal pads. Full coverage (100%) traps flux under the pad, creating voids that reduce thermal conductivity. The aperture should be divided into a grid pattern (e.g., 4×4 or 5×5 squares) to provide outgassing paths for flux vapors during reflow, minimizing void formation while still delivering sufficient solder."
+  },
+  {
+    "question": "What is the minimum annular ring width required by most standard-tier PCB fabricators (such as JLCPCB or PCBWay)?",
+    "options": ["A) 0.025 mm (1 mil)", "B) 0.05 mm (2 mil)", "C) 0.125 mm (5 mil)", "D) 0.5 mm (20 mil)"],
+    "correct_answer": "C",
+    "explanation": "Standard fabricators (JLCPCB, PCBWay) require a minimum annular ring of 0.125 mm (5 mil). The annular ring is (pad outer diameter - drill diameter) / 2. If the annular ring is too narrow, drill registration tolerances can break through the ring, causing open circuits. Advanced HDI processes can achieve 0.05 mm annular rings for laser-drilled micro-vias."
+  },
+  {
+    "question": "The courtyard layer of a component footprint serves which primary purpose?",
+    "options": ["A) It defines where copper should be removed (anti-pad) on the ground plane", "B) It defines the maximum physical extents of the component body plus assembly clearance, ensuring no other component overlaps", "C) It specifies the solder paste aperture dimensions for the stencil", "D) It shows the component pin numbering for human reference during hand assembly"],
+    "correct_answer": "B",
+    "explanation": "The courtyard layer (F.Courtyard in KiCad) defines the keepout boundary for a component. It extends slightly beyond the component's physical body (typically 0.25 mm per IPC-7351) and includes pad extents. DRC flags overlapping courtyards, preventing components from being placed so close that pick-and-place machines cannot access them or that bodies physically collide."
+  },
+  {
+    "question": "A designer is creating a footprint for a 0.5 mm pitch, 20-pin SOIC package. The lead width is 0.4 mm and lead length is 1.0 mm. Using IPC-7351 Level B, what general approach is used to determine pad length?",
+    "options": ["A) Pad length = lead length exactly (1.0 mm), with no extensions", "B) Pad length = lead length + heel extension + toe extension, where extensions are specified per IPC-7351 for the package type", "C) Pad length = lead length × 2.5 as a rule of thumb", "D) Pad length is not standardized -- the designer uses any length that visually looks correct"],
+    "correct_answer": "B",
+    "explanation": "IPC-7351 specifies pad extensions beyond the lead dimensions based on the package type and density level. For a SOIC package at Level B, the toe extension (outward from package) is typically ~0.35 mm and the heel extension (inward toward package body) is also ~0.35 mm. Total pad length ≈ lead length + toe + heel = 1.0 + 0.35 + 0.35 = 1.7 mm. These extensions create solder fillets (heel fillet and toe fillet) that ensure reliable solder joints."
+  },
+  {
+    "question": "What is the purpose of the 'fabrication layer' (Fab layer in KiCad) in a component footprint?",
+    "options": ["A) It specifies the order in which components are fabricated at the board house", "B) It is printed on the physical PCB as a reference during component assembly", "C) It shows the realistic component body outline (at nominal dimensions) for design review and assembly documentation, but is NOT printed on the physical PCB", "D) It defines the copper pour keepout area beneath the component"],
+    "correct_answer": "C",
+    "explanation": "The fabrication layer (F.Fab) shows the realistic component body at nominal dimensions, including pin 1 indicators, polarity marks, and dimensional outlines. It exists in the design file and fabrication documentation for review and assembly purposes, but it is NOT included in the Gerber files that are printed on the physical PCB. The silkscreen layer is what actually appears on the physical board."
+  },
+  {
+    "question": "For a BGA footprint, NSMD (Non-Solder-Mask Defined) pads are generally preferred over SMD (Solder-Mask Defined) pads. Why?",
+    "options": ["A) NSMD pads produce smaller solder balls, enabling finer BGA pitch", "B) NSMD pads (soldermask opening larger than copper pad) allow solder to wet the entire pad surface and self-center, producing stronger solder joints and better reliability", "C) NSMD is cheaper because less soldermask material is applied", "D) SMD pads cannot be used with ENIG surface finish, which is required for BGA assembly"],
+    "correct_answer": "B",
+    "explanation": "NSMD (Non-Solder-Mask Defined) pads have the soldermask opening larger than the copper pad. This allows solder to flow over the entire pad surface and self-center the BGA ball on the pad via surface tension. The solder also wets the pad sides, creating a stronger mechanical joint. SMD pads (mask overlaps the pad edge) are used at very fine pitches to prevent bridging, but sacrifice solder joint strength."
+  },
+  {
+    "question": "During footprint verification against a datasheet, a designer finds that the footprint has a pad pitch of 0.48 mm while the datasheet specifies 0.50 mm. What is the consequence if this footprint is used for assembly?",
+    "options": ["A) No consequence -- 0.02 mm is within normal manufacturing tolerance and the component will solder normally", "B) The component leads will be offset from the pads, potentially causing solder bridges between adjacent pads or unreliable solder joints", "C) Only one row of pins will align correctly; the opposite row will be on the wrong pads", "D) The footprint will be flagged by DRC as a clearance violation and cannot be used"],
+    "correct_answer": "B",
+    "explanation": "A 2% pitch error (0.48 vs 0.50 mm) accumulates with pin count. For a 20-pin package (10 pins on each side), the cumulative offset at the last pin is 10 × 0.02 mm = 0.2 mm -- nearly the entire pad width. This causes the last few pins to be completely off their pads, resulting in solder bridges (if adjacent pads touch) or open joints. Always verify footprint pitch precisely against the datasheet."
+  },
+  {
+    "question": "Silkscreen text should maintain minimum clearance from copper pad edges. What is the primary reason for this rule?",
+    "options": ["A) Silkscreen ink chemically reacts with solder alloy and must be separated for metallurgical reasons", "B) Silkscreen ink on or overlapping a pad prevents solder paste from adhering properly and can cause soldering defects", "C) Silkscreen reduces the effective conductivity of copper pads it overlaps", "D) Most EDA tools cannot render silkscreen and copper on the same layer simultaneously"],
+    "correct_answer": "B",
+    "explanation": "Silkscreen (legend) ink is a polymer coating applied after solder mask. If silkscreen ink lands on an exposed copper pad (in the solder mask opening), it creates a non-wettable surface layer that prevents solder from bonding properly. The result can be poor solder joints, cold joints, or completely missing solder. Most DRC setups include a 'silkscreen to pad clearance' rule (typically 0.1–0.2 mm) to prevent this."
+  },
+  {
+    "question": "A through-hole component has a lead diameter of 0.6 mm. What is the recommended drill hole diameter for this component to allow insertion while maintaining good soldering?",
+    "options": ["A) 0.6 mm (exactly equal to the lead diameter for a press fit)", "B) 0.7–0.9 mm (0.1–0.3 mm larger than the lead to allow insertion and solder wicking)", "C) 1.2 mm (double the lead diameter for maximum solder flow)", "D) 0.5 mm (slightly smaller than the lead for mechanical retention)"],
+    "correct_answer": "B",
+    "explanation": "IPC-2222 specifies that PTH drill diameter should be lead diameter + 0.1 to 0.3 mm. A 0.6 mm lead should use a 0.7–0.9 mm drill. Too small prevents insertion; too large produces insufficient solder wicking and a weak fillet. The typical recommendation is lead diameter + 0.2 mm for standard leads (0.8 mm drill for a 0.6 mm lead), which also accounts for plating reducing the finished hole by ~0.1 mm."
+  }
+]

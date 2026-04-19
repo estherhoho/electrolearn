@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What is the fundamental control mechanism of a MOSFET, distinguishing it from a BJT?",
+    "options": ["A) MOSFET is current-controlled at the gate; BJT is voltage-controlled at the base", "B) MOSFET is voltage-controlled (gate draws no DC current); BJT is current-controlled (requires base current)", "C) Both are voltage-controlled but use different materials", "D) MOSFETs are controlled by frequency; BJTs respond only to DC"],
+    "correct_answer": "B",
+    "explanation": "The thin oxide layer insulating the MOSFET gate means no DC current flows into it. The gate voltage creates an electric field that controls the channel. A BJT requires continuous base current to maintain collector current — fundamentally different."
+  },
+  {
+    "question": "An N-channel enhancement mode MOSFET has V_th = 2.5V. What gate-to-source voltage is needed to turn it ON?",
+    "options": ["A) Any negative V_GS", "B) V_GS = 0V — it's on by default", "C) V_GS > 2.5V (positive, exceeding threshold)", "D) V_GS = −2.5V"],
+    "correct_answer": "C",
+    "explanation": "Enhancement mode N-channel MOSFETs are OFF by default. Applying V_GS above V_th creates the N-type channel between drain and source. The more V_GS exceeds V_th, the lower R_ds(on) becomes."
+  },
+  {
+    "question": "You're using a 3.3V microcontroller to drive a MOSFET switch. Which type should you select?",
+    "options": ["A) Standard MOSFET with V_th = 4V — threshold is below 3.3V so it will turn on", "B) Logic-level MOSFET with V_th < 1.5V and R_ds(on) specified at 4.5V gate voltage", "C) Any MOSFET with V_DS > 3.3V", "D) A P-channel MOSFET — these always work with 3.3V logic"],
+    "correct_answer": "B",
+    "explanation": "Standard MOSFETs have V_th up to 4V and R_ds(on) specified at 10V gate drive. A 3.3V gate barely turns them on, resulting in high R_ds(on) and heating. Logic-level MOSFETs are designed for 3.3V–5V gate drive and have low R_ds(on) at those voltages."
+  },
+  {
+    "question": "Why does CMOS logic (used in all modern digital ICs) consume near-zero static power?",
+    "options": ["A) CMOS uses only N-channel MOSFETs which are very efficient", "B) In complementary N+P pairs, no direct path exists from V_DD to GND in steady state (0 or 1) — so static current is only leakage", "C) CMOS operates at very low voltages that minimize power", "D) CMOS uses resistors instead of transistors in static state"],
+    "correct_answer": "B",
+    "explanation": "CMOS pairs an N-channel (ON for logic 1) with a P-channel (ON for logic 0). At any steady logic state, one is ON and one is OFF — blocking the direct V_DD-to-GND path. Static power ≈ 0. Power is only consumed during switching transitions."
+  },
+  {
+    "question": "A MOSFET datasheet shows R_ds(on) = 10mΩ at V_GS = 10V. The circuit passes 20A continuous through the MOSFET. What is the power dissipated?",
+    "options": ["A) 200 mW", "B) 4 W", "C) 2 W", "D) 0.2 W"],
+    "correct_answer": "B",
+    "explanation": "P = I² × R_ds(on) = (20)² × 0.010 = 400 × 0.010 = 4W. This power must be dissipated as heat — requiring a heatsink. Halving R_ds(on) would halve the heat — a major driver of MOSFET technology improvement."
+  },
+  {
+    "question": "What is the difference between enhancement mode and depletion mode MOSFET operation?",
+    "options": ["A) Enhancement mode is ON by default; depletion mode is OFF by default", "B) Enhancement mode is OFF by default (requires gate voltage to create channel); depletion mode is ON by default (channel exists at V_GS = 0)", "C) Enhancement mode is for analog; depletion mode is for digital", "D) Enhancement mode uses P-channel; depletion mode uses N-channel"],
+    "correct_answer": "B",
+    "explanation": "Enhancement mode (standard): no channel exists at V_GS = 0 — you must apply voltage to 'enhance' the channel into existence. Depletion mode: a channel exists at V_GS = 0 — you apply reverse voltage to 'deplete' it and turn off. JFETs are always depletion mode."
+  },
+  {
+    "question": "Why do high-voltage MOSFETs (e.g., 600V) typically have higher R_ds(on) than low-voltage MOSFETs (e.g., 30V) of the same physical size?",
+    "options": ["A) High-voltage devices use older technology", "B) The channel must be longer/thicker to withstand high voltage, which increases resistance", "C) High-voltage MOSFETs use P-channel technology which has intrinsically higher resistance", "D) Manufacturers intentionally limit current in high-voltage parts for safety"],
+    "correct_answer": "B",
+    "explanation": "Higher blocking voltage requires a thicker, more lightly doped drift region in the silicon. This longer path for current flow directly increases R_ds(on). This is a fundamental physics tradeoff: V_br² ∝ R_ds(on) × die area. Modern super-junction and GaN technologies are improving this."
+  },
+  {
+    "question": "A MOSFET gate charge Q_g = 50nC. The gate driver supplies 1A peak current. What is the minimum gate switching time?",
+    "options": ["A) 50 ns", "B) 500 ns", "C) 5 μs", "D) 50 ms"],
+    "correct_answer": "A",
+    "explanation": "t = Q/I = 50×10⁻⁹ / 1 = 50ns. Gate charge and driver current determine how fast you can switch the MOSFET. Faster switching reduces switching losses (P_sw ∝ switching time) but increases EMI."
+  },
+  {
+    "question": "A P-channel MOSFET is used as a high-side switch with its source connected to +12V. What logic level turns it ON?",
+    "options": ["A) Gate at +12V (V_GS = 0V) — turns it ON", "B) Gate at 0V (V_GS = −12V) — V_GS is negative, exceeding the negative threshold", "C) Gate at +15V (V_GS = +3V) — positive gate voltage turns it ON", "D) P-channel MOSFETs cannot be used as high-side switches"],
+    "correct_answer": "B",
+    "explanation": "With source at +12V, V_GS = V_Gate − V_Source. Gate at 0V: V_GS = 0 − 12 = −12V. If |V_GS| > |V_th|, the P-channel turns ON. This is standard high-side switching with P-channel MOSFETs."
+  },
+  {
+    "question": "What is the body diode in a MOSFET, and why is it important in power circuits?",
+    "options": ["A) An external diode added to the gate for protection", "B) An inherent p-n junction between drain and source — it conducts in the reverse direction and enables synchronous rectification", "C) A diode formed by the oxide insulation layer", "D) The diode equivalent model of the MOSFET gate capacitance"],
+    "correct_answer": "B",
+    "explanation": "The MOSFET structure inherently forms a p-n junction between body and drain/source — called the body diode. It conducts in the reverse direction (opposite to normal MOSFET current flow). In synchronous buck converters, the body diode conducts during dead time. In H-bridges, unintended body diode conduction can cause shoot-through — must be understood in power design."
+  }
+]

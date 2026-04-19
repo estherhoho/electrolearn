@@ -1,0 +1,62 @@
+[
+  {
+    "question": "You want to simulate a capacitor charging curve over time in LTspice. Which analysis type do you use?",
+    "options": ["A) AC Analysis — sweeps frequency showing capacitor response", "B) DC Operating Point — calculates steady-state voltages", "C) Transient Analysis — simulates time-domain behavior showing voltages/currents evolving after an event", "D) DC Sweep — varies a DC source value"],
+    "correct_answer": "C",
+    "explanation": "Transient (.tran) simulates moment-by-moment time evolution — correct for capacitor charging, oscillations, switch events. AC analysis shows frequency response; DC operating point shows only final steady state."
+  },
+  {
+    "question": "A student wants to visualize how current flows through a circuit for intuition-building. Should they use Falstad or Tinkercad?",
+    "options": ["A) Tinkercad — photorealistic breadboard layouts are easier to understand", "B) Falstad — real-time animated current flow with moving dots and color-coded voltage levels", "C) Neither — only LTspice can visualize current flow", "D) Both are identical in current visualization"],
+    "correct_answer": "B",
+    "explanation": "Falstad excels at intuition-building: animated dots show current direction and magnitude; voltage is color-coded; sliders adjust values in real time. Tinkercad is better for learning physical breadboard layout."
+  },
+  {
+    "question": "A circuit dissipates 0.4W but the resistor is rated at 0.25W. A colleague says it's fine because voltage and current are within spec. Who is right?",
+    "options": ["A) Colleague — voltage and current ratings are what matter", "B) You — the resistor will overheat since 0.4W exceeds its 0.25W rating, regardless of V and I being individually within limits", "C) Depends on ambient temperature — fine at room temp", "D) Fine if you add a heatsink to the resistor"],
+    "correct_answer": "B",
+    "explanation": "Power rating is independent of individual voltage and current ratings. At 0.4W in a 0.25W resistor, it overheats, drifts, and can fail. Best practice: derate 50% → use a 1W resistor for a 0.4W application."
+  },
+  {
+    "question": "An oscilloscope shows a sine wave with flat tops and bottoms. What does this indicate?",
+    "options": ["A) Normal — oscilloscopes always show slight flattening at peaks", "B) The signal is clipping — an amplifier stage is saturating or reaching a voltage limit", "C) The probe is faulty", "D) It's a square wave that hasn't been filtered yet"],
+    "correct_answer": "B",
+    "explanation": "Flat-topped sine waves = clipping. The signal follows sine normally in the linear region but clips when it hits a supply rail or saturation voltage. Common at overdriven op-amp outputs or transistor collector outputs. A multimeter would miss this — only an oscilloscope reveals it."
+  },
+  {
+    "question": "Before probing a circuit with both 5V logic and a 48V supply, what precautions should you take?",
+    "options": ["A) None — 48V is below the 50V danger threshold", "B) Only probe the 5V section", "C) One-hand rule, verify probe ratings exceed 48V, power off before connecting probes to HV nodes, check for charged capacitors", "D) Wear rubber gloves and stand on a rubber mat — sufficient for any voltage"],
+    "correct_answer": "C",
+    "explanation": "48V can cause painful shock and involuntary muscle contraction. The one-hand rule prevents current crossing your chest. Charged capacitors hold lethal energy after power-off. Wet skin dramatically lowers body resistance. Never assume 'below 50V is safe.'"
+  },
+  {
+    "question": "What does a LTspice AC analysis (.ac) simulation show?",
+    "options": ["A) How voltages and currents change over time after a switch event", "B) The frequency response — how circuit gain and phase shift vary with frequency", "C) DC operating point voltages at each node", "D) The effect of component tolerances on circuit performance"],
+    "correct_answer": "B",
+    "explanation": "AC analysis sweeps frequency and shows gain and phase shift at each frequency (a Bode plot). This is how you verify filter cutoff frequencies, amplifier bandwidth, and identify resonance peaks — essential for any frequency-domain design."
+  },
+  {
+    "question": "When reading a resistor's datasheet, you see a '±5%' tolerance specification. A 1kΩ ±5% resistor could actually measure anywhere from:",
+    "options": ["A) 995Ω to 1005Ω", "B) 950Ω to 1050Ω", "C) 900Ω to 1100Ω", "D) 0.95kΩ to 1.00kΩ"],
+    "correct_answer": "B",
+    "explanation": "±5% of 1000Ω = ±50Ω. So 1kΩ ±5% spans 950Ω to 1050Ω. Always account for tolerance in design — a voltage divider with two ±5% resistors could have up to ±10% output variation in the worst case."
+  },
+  {
+    "question": "Tinkercad Circuits is described as a good beginner tool. What is its primary advantage over LTspice?",
+    "options": ["A) More accurate SPICE simulation engine", "B) Browser-based, no installation, includes virtual breadboard and instruments like multimeters — hands-on feel without real components", "C) Supports larger circuits with more nodes", "D) It is the industry standard used by professional engineers"],
+    "correct_answer": "B",
+    "explanation": "Tinkercad's strength is accessibility: browser-based, no install, virtual breadboard mirrors real hardware layout, includes multimeters and oscilloscopes. Perfect for beginners transitioning from simulation to real circuits. LTspice offers far more simulation depth but has a steeper learning curve."
+  },
+  {
+    "question": "You connect an oscilloscope probe to a circuit and the waveform looks much smaller than expected. What is the most likely cause?",
+    "options": ["A) The probe is set to 10× attenuation but the scope channel compensation isn't set to match", "B) The battery is running low", "C) You are measuring the wrong node", "D) The oscilloscope sample rate is too low"],
+    "correct_answer": "A",
+    "explanation": "10× probes attenuate the signal by 10 before it reaches the scope. If the scope channel is set to 1× (expecting direct connection), it displays 1/10th of the actual voltage. Set the scope to 10× attenuation to match the probe and the reading will be correct."
+  },
+  {
+    "question": "What is the correct way to measure a component's resistance in-circuit with a multimeter?",
+    "options": ["A) Set to resistance mode and measure directly with the circuit powered on", "B) Power off the circuit, disconnect at least one leg of the component from the circuit, then measure", "C) Set to resistance mode on the highest range and measure with power on", "D) Use voltage mode instead — resistance can be calculated from V/I measurements"],
+    "correct_answer": "B",
+    "explanation": "Measuring resistance in-circuit gives wrong results: the meter's test current also flows through parallel paths formed by other components. You must power off (to avoid damaging the meter) and disconnect one lead of the component to isolate it, giving an accurate standalone resistance measurement."
+  }
+]

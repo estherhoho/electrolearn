@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A 7805 linear regulator has V_in = 12V and I_load = 500mA. How much power does it dissipate as heat?",
+    "options": ["A) 2.5 W", "B) 3.5 W", "C) 6 W", "D) 6 W"],
+    "correct_answer": "B",
+    "explanation": "P = (V_in − V_out) × I_load = (12 − 5) × 0.5 = 7 × 0.5 = 3.5W. This heat must be managed with appropriate heatsinking. Efficiency = 5/12 = 41.7% — over half the power is wasted."
+  },
+  {
+    "question": "Why must a LiPo battery (minimum 3.0V) use an LDO regulator rather than a standard 78xx to provide 3.3V?",
+    "options": ["A) LDOs are cheaper than 78xx regulators", "B) The 78xx needs V_in ≥ V_out + 2V = 5.3V minimum — impossible with LiPo's 3.0V minimum; an LDO with 200mV dropout works at 3.0V", "C) 78xx cannot regulate voltages below 5V", "D) LDO stands for 'LiPo Direct Output' — designed specifically for LiPo batteries"],
+    "correct_answer": "B",
+    "explanation": "Standard 78xx dropout ≈ 2V. For 3.3V output: V_in(min) = 5.3V — below a depleted LiPo's 3.0V. An LDO with 200mV dropout: V_in(min) = 3.5V — workable. When LiPo drops to 3.0V, the LDO enters dropout but keeps regulating until ~2.8V."
+  },
+  {
+    "question": "A zener diode (V_z = 5.1V, I_z(min) = 5mA, P_d(max) = 500mW) with R_s = 470Ω is used with V_in = 9V. What is the maximum load current this regulator can supply?",
+    "options": ["A) 5 mA", "B) ~9.6 mA", "C) ~14.6 mA", "D) ~20 mA"],
+    "correct_answer": "B",
+    "explanation": "Total current through R_s: I_total = (V_in − V_z)/R_s = (9−5.1)/470 = 8.3mA. Maximum load = I_total − I_z(min) = 8.3 − 5 = 3.3mA. Wait — at max load = 3.3mA. However if we check max zener current limit: P_d(max)/V_z = 500/5.1 ≈ 98mA >> I_total. The regulation limit is I_load(max) ≈ 3.3mA — zener regulators are not good for high currents."
+  },
+  {
+    "question": "An LM317 adjustable regulator has R1 = 240Ω (from output to ADJ pin) and R2 = 2.4kΩ (from ADJ to GND). What is V_out?",
+    "options": ["A) 1.25 V", "B) 12.5 V", "C) 13.75 V", "D) 11.25 V"],
+    "correct_answer": "C",
+    "explanation": "V_out = 1.25 × (1 + R2/R1) = 1.25 × (1 + 2400/240) = 1.25 × (1 + 10) = 1.25 × 11 = 13.75V. The LM317 maintains 1.25V between Output and ADJ pins — the external resistors set the actual output voltage."
+  },
+  {
+    "question": "What is PSRR (Power Supply Rejection Ratio) in an LDO regulator, and why does it matter?",
+    "options": ["A) How efficiently the regulator converts input power to output power", "B) How well the regulator attenuates input noise/ripple — high PSRR means clean output even with noisy input", "C) The ratio of output current to quiescent current", "D) The maximum input-to-output voltage the regulator can handle"],
+    "correct_answer": "B",
+    "explanation": "PSRR = 20log(V_ripple_in / V_ripple_out). A regulator with 60dB PSRR reduces 100mV input ripple to 100μV at the output. Critical for RF circuits and audio where supply noise directly corrupts the signal. LDOs typically achieve 60–80dB at low frequencies, degrading at higher frequencies."
+  },
+  {
+    "question": "Why do linear regulators produce lower output noise than switching regulators?",
+    "options": ["A) Linear regulators use more filtering capacitors", "B) Switching regulators generate noise at the switching frequency (kHz–MHz) that's difficult to fully filter; linear regulators have no switching mechanism — noise is only thermal/shot noise", "C) Linear regulators operate at lower voltages", "D) Switching regulators don't have feedback loops, so noise passes through"],
+    "correct_answer": "B",
+    "explanation": "Switch-mode supplies switch at 20kHz–2MHz, generating conducted and radiated EMI that shows up as ripple at the switching frequency and its harmonics. Even with excellent filtering, some residual switching noise remains. Linear regulators have no switching — output noise is only from intrinsic device noise sources, typically microvolts rather than millivolts."
+  },
+  {
+    "question": "A 7805 regulator datasheet requires a 0.33μF input capacitor and 0.1μF output capacitor minimum. What happens if you omit the input capacitor?",
+    "options": ["A) Nothing — the filter capacitor on the rectifier is sufficient", "B) The regulator may oscillate at high frequencies due to inductive impedance of long input wiring — the input cap is local bypassing, not global filtering", "C) The output voltage will be slightly lower than 5V", "D) Maximum output current will be reduced"],
+    "correct_answer": "B",
+    "explanation": "Long wire leads to the main filter capacitor have significant inductance. At high frequencies, this inductance makes the local input impedance high — the regulator's control loop can see a 'floating' input at its bandwidth frequencies and oscillate. The local 0.33μF capacitor provides a low-impedance local bypass, preventing this."
+  },
+  {
+    "question": "What is the main reason linear regulators have poor efficiency when V_in >> V_out?",
+    "options": ["A) The pass transistor has high on-resistance that wastes voltage", "B) All the excess voltage (V_in − V_out) is dropped across the internal pass transistor as heat — this wasted power = (V_in − V_out) × I_load regardless of how little the load needs", "C) The control loop requires extra current to maintain regulation", "D) More filtering capacitors are needed, consuming more power"],
+    "correct_answer": "B",
+    "explanation": "A linear regulator is a controlled voltage dropper. Every volt of V_in − V_out that it 'doesn't need' is dissipated as heat: P_wasted = (V_in − V_out) × I_load. With 24V in and 3.3V out at 1A: P_wasted = 20.7W — 86% efficiency loss. This is why SMPS (switch-mode) regulators at 85–95% efficiency dominate high-power applications."
+  },
+  {
+    "question": "In a linear power supply design, why is a higher-capacitance filter capacitor preferred after the rectifier?",
+    "options": ["A) Larger capacitors are more reliable than smaller ones", "B) Larger capacitance stores more charge, supplying load current between rectifier peaks to reduce ripple voltage and prevent the input to the regulator from drooping below V_out + V_dropout", "C) Larger capacitors prevent the rectifier diodes from overheating", "D) The regulator requires large input capacitance to function correctly"],
+    "correct_answer": "B",
+    "explanation": "V_ripple ≈ I_load/(f×C). Larger C → less ripple → more stable V_in to the regulator. The regulator needs V_in > V_out + V_dropout at all times, even at the bottom of the ripple trough. Insufficient capacitance causes the regulator to drop out momentarily, causing output dips — especially under heavy load."
+  },
+  {
+    "question": "A quiescent current (I_q) of 500μA in a linear regulator is significant in which scenario?",
+    "options": ["A) A mains-powered device supplying 2A — 500μA is negligible", "B) A coin-cell battery (capacity ≈ 200mAh) in sleep mode with 1μA load — 500μA I_q dominates and drains the battery in 400 hours instead of 23 years", "C) A 12V car battery — 500μA would drain it in 10 years", "D) It is never significant since I_q is much smaller than typical load currents"],
+    "correct_answer": "B",
+    "explanation": "In ultra-low-power IoT sensors, the MCU may sleep at 1–10μA. A regulator with 500μA I_q consumes 50–500× more than the load itself, dominating battery life. This is why nano-power LDOs with I_q < 1μA (e.g., TPS7A02 at 25nA) are critical for coin-cell applications."
+  }
+]

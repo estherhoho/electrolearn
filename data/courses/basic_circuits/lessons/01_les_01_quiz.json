@@ -1,0 +1,62 @@
+[
+  {
+    "question": "In the water analogy for electricity, a narrow pipe represents which electrical property?",
+    "options": ["A) Voltage, because it limits how much pressure builds up", "B) Current, because less water flows through a narrow pipe", "C) Resistance, because the narrow pipe opposes the flow of water", "D) Power, because the narrow pipe heats up from friction"],
+    "correct_answer": "C",
+    "explanation": "In the water analogy, a narrow pipe restricts water flow, just as resistance opposes the flow of electric current. Voltage corresponds to water pressure, and current corresponds to the flow rate."
+  },
+  {
+    "question": "A technician measures 330 mA flowing through a circuit. How would this be expressed in the base SI unit?",
+    "options": ["A) 0.033 A", "B) 0.33 A", "C) 3.30 A", "D) 3300 A"],
+    "correct_answer": "B",
+    "explanation": "The prefix 'milli' (m) means 10⁻³. Therefore, 330 mA = 330 × 10⁻³ A = 0.33 A."
+  },
+  {
+    "question": "Why does a copper wire conduct electricity well while a rubber coating on that same wire does not?",
+    "options": ["A) Copper is a metal and metals are always perfect conductors with zero resistance", "B) Copper has loosely bound outer electrons that can move freely, while rubber's electrons are tightly bound to their atoms", "C) Rubber has too many free electrons, which causes them to collide and block current flow", "D) Copper is thinner than rubber, and thinner materials always conduct better"],
+    "correct_answer": "B",
+    "explanation": "Conductors like copper have valence electrons that are loosely bound and can drift when a voltage is applied. Insulators like rubber have tightly bound electrons that cannot contribute to current flow."
+  },
+  {
+    "question": "You want to measure the current flowing through a single resistor in a circuit. How should you connect the multimeter?",
+    "options": ["A) In parallel across the resistor, with the dial set to voltage mode", "B) In series with the resistor, with the dial set to current (ampere) mode", "C) In parallel across the resistor, with the dial set to current (ampere) mode", "D) Touch both probes to the same end of the resistor in current mode"],
+    "correct_answer": "B",
+    "explanation": "To measure current, the multimeter must be placed in series so all current flows through it. The dial must be set to ampere mode. Connecting in parallel creates a near-short circuit because the ammeter has very low internal resistance."
+  },
+  {
+    "question": "A battery is labeled 9V. What does this tell you about the battery before it is connected to any circuit?",
+    "options": ["A) It will push exactly 9 amperes of current through any load", "B) It provides a potential difference of 9 volts between its terminals, representing energy available to push charge", "C) It stores exactly 9 watts of power that will be released when connected", "D) It has an internal resistance of 9 ohms"],
+    "correct_answer": "B",
+    "explanation": "Voltage is electric potential difference — the energy per unit charge available to do work. A 9V battery maintains ~9 V between its terminals. The current that flows depends on the circuit resistance."
+  },
+  {
+    "question": "Which of the following is the correct SI unit for electric current?",
+    "options": ["A) Volt (V)", "B) Ohm (Ω)", "C) Ampere (A)", "D) Watt (W)"],
+    "correct_answer": "C",
+    "explanation": "The ampere (A) is the SI base unit for electric current. Volt measures potential difference, ohm measures resistance, and watt measures power."
+  },
+  {
+    "question": "A material with a resistance of 0.001 Ω is best classified as:",
+    "options": ["A) A perfect insulator", "B) A semiconductor", "C) A good conductor", "D) A superconductor"],
+    "correct_answer": "C",
+    "explanation": "0.001 Ω (1 mΩ) is extremely low resistance, characteristic of a good conductor like copper or aluminum. A superconductor has exactly 0 Ω, which requires special conditions."
+  },
+  {
+    "question": "When you measure voltage with a multimeter, the probes are placed:",
+    "options": ["A) In series with the component, breaking the circuit", "B) Across (in parallel with) the component", "C) Touching both probes to the positive terminal of the supply", "D) It doesn't matter — voltage is the same everywhere in any circuit"],
+    "correct_answer": "B",
+    "explanation": "Voltage is a difference in potential between two points. A voltmeter must be connected in parallel (across) the component to measure the potential difference without disrupting current flow. It has very high internal resistance for this reason."
+  },
+  {
+    "question": "An electrician says a wire is carrying 2.5 kA. In standard notation, this is:",
+    "options": ["A) 0.0025 A", "B) 250 A", "C) 2500 A", "D) 2,500,000 A"],
+    "correct_answer": "C",
+    "explanation": "The prefix 'kilo' (k) means 10³. Therefore, 2.5 kA = 2.5 × 10³ A = 2500 A. Such high currents occur in industrial welding and lightning strikes."
+  },
+  {
+    "question": "Which scenario correctly demonstrates the relationship between voltage, current, and resistance in an everyday context?",
+    "options": ["A) A higher battery voltage with the same resistance always means less current flows", "B) Adding more resistors in a simple loop always increases the current", "C) A 12V battery through 6 Ω of resistance produces twice the current of a 6V battery through the same resistance", "D) Resistance has no effect on current if the voltage source is strong enough"],
+    "correct_answer": "C",
+    "explanation": "Using V=IR: a 12V source through 6Ω gives I = 12/6 = 2A, while a 6V source through the same 6Ω gives I = 6/6 = 1A. Doubling voltage doubles current (with constant resistance). This directly demonstrates Ohm's Law."
+  }
+]

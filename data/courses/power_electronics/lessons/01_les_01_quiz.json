@@ -1,0 +1,112 @@
+[
+  {
+    "question": "What distinguishes a Schottky diode from a standard PN rectifier diode?",
+    "options": [
+      "A) Schottky diodes use a PN junction with gold doping to reduce minority carrier lifetime",
+      "B) Schottky diodes use a metal-semiconductor junction, which eliminates minority carrier storage and yields faster switching",
+      "C) Schottky diodes can block higher voltages (>1000V) than standard rectifier diodes",
+      "D) Schottky diodes require a gate terminal for triggering, unlike rectifier diodes"
+    ],
+    "correct_answer": "B",
+    "explanation": "Schottky diodes use a metal-semiconductor (Schottky barrier) junction instead of a PN junction. Because majority carriers are responsible for conduction (no minority carrier injection), there is no reverse recovery time associated with minority carrier recombination. This results in very fast switching (trr < 10 ns), a lower forward voltage drop (0.2–0.4 V), but limited reverse voltage capability (typically ≤200V for silicon Schottky). Fast-recovery diodes use gold doping or electron irradiation to reduce minority carrier lifetime, but they are still PN junction devices with measurable trr (50–300 ns)."
+  },
+  {
+    "question": "An SCR is conducting 5 A of load current. The gate trigger signal is then removed. What happens?",
+    "options": [
+      "A) The SCR immediately turns off when the gate signal is removed",
+      "B) The SCR turns off after a delay equal to its turn-off time tq",
+      "C) The SCR continues conducting as long as anode current exceeds the holding current IH",
+      "D) The SCR enters a high-resistance state but does not fully turn off"
+    ],
+    "correct_answer": "C",
+    "explanation": "Once an SCR latches into conduction, the gate terminal loses all control authority — removing the gate signal has no effect on the conducting state. The SCR will remain on as long as the anode-to-cathode current exceeds the holding current IH (typically 5–100 mA). The only way to turn off an SCR is to reduce the anode current below IH, either naturally (as in AC circuits at the current zero crossing) or by forced commutation (using an external circuit to divert or interrupt current in DC circuits)."
+  },
+  {
+    "question": "A full-wave bridge rectifier is connected to a 120 Vrms AC source. Ignoring diode voltage drops, what is the approximate average DC output voltage?",
+    "options": [
+      "A) 54 V",
+      "B) 108 V",
+      "C) 120 V",
+      "D) 170 V"
+    ],
+    "correct_answer": "B",
+    "explanation": "For a full-wave bridge rectifier with ideal diodes, the average output voltage is Vavg = 2Vm/π, where Vm is the peak voltage. For 120 Vrms: Vm = 120 × √2 = 169.7 V. Therefore Vavg = 2 × 169.7 / π = 339.4 / 3.1416 ≈ 108 V. The half-wave rectifier gives Vm/π ≈ 54 V. The 120 V RMS value represents the effective value of the AC waveform, not the DC output. The peak (170 V) is not the average."
+  },
+  {
+    "question": "What is the purpose of a DIAC in a light dimmer circuit?",
+    "options": [
+      "A) It amplifies the gate trigger current to reliably fire the TRIAC",
+      "B) It provides phase-angle control by detecting the AC zero crossing",
+      "C) It is a bilateral breakover device that fires when the capacitor voltage exceeds its VBO, sending a trigger pulse to the TRIAC gate",
+      "D) It limits the maximum current through the TRIAC to protect against overloads"
+    ],
+    "correct_answer": "C",
+    "explanation": "A DIAC (Diode for Alternating Current) is a two-terminal bilateral trigger device with no gate. It blocks current in both directions until the applied voltage exceeds its breakover voltage (VBO, typically 30–36 V), at which point it switches to a low-voltage conducting state and releases stored charge. In a dimmer circuit, a capacitor charges through an adjustable resistor; when the capacitor voltage reaches VBO, the DIAC fires and dumps the capacitor charge into the TRIAC gate, triggering it. This happens on both positive and negative AC half-cycles, providing full-wave phase control."
+  },
+  {
+    "question": "For a half-wave SCR rectifier with firing angle α = 90°, and a peak source voltage Vm = 170 V, what is the average output voltage?",
+    "options": [
+      "A) 0 V",
+      "B) 27.1 V",
+      "C) 54.0 V",
+      "D) 108.0 V"
+    ],
+    "correct_answer": "B",
+    "explanation": "The average output voltage for a half-wave SCR rectifier is Vavg = (Vm/2π) × (1 + cos α). At α = 90°: cos(90°) = 0, so Vavg = (170/2π) × (1 + 0) = 170/(2π) = 170/6.283 ≈ 27.1 V. At α = 0° (fully gated), Vavg = (Vm/2π) × 2 = Vm/π ≈ 54 V (same as uncontrolled half-wave). At α = 180°, Vavg = 0. The firing angle α = 90° reduces output to exactly half of the fully-gated value."
+  },
+  {
+    "question": "Which characteristic primarily limits general-purpose rectifier diodes (such as the 1N4007) from being used in high-frequency switching circuits?",
+    "options": [
+      "A) Their forward voltage drop (VF) is too high for high-frequency operation",
+      "B) Their slow reverse recovery time (trr) causes excessive switching losses and current spikes",
+      "C) They can only block voltages up to 50V, insufficient for switching circuits",
+      "D) Their junction capacitance is too high, preventing fast voltage transitions"
+    ],
+    "correct_answer": "B",
+    "explanation": "The reverse recovery time (trr) of general-purpose rectifier diodes is typically 1–10 µs. When the diode is switching from forward to reverse bias, minority carriers must recombine before the device blocks. During this period, a reverse current spike (Irr) flows through the circuit, creating switching losses proportional to Qrr × V × fsw. At 100 kHz, a diode with trr = 2 µs would be conducting reverse current for 20% of each switching period — catastrophic in a switching supply. Fast-recovery or Schottky diodes with trr of 10–300 ns are required for frequencies above 1–10 kHz."
+  },
+  {
+    "question": "A TRIAC is used to control a 1 kW AC motor (inductive load). Engineers find the TRIAC fails to turn off at certain operating points. What is the most likely cause?",
+    "options": [
+      "A) The TRIAC's holding current IH is too high for the motor load current",
+      "B) The motor's inductive load delays the current zero crossing past the voltage zero crossing, preventing natural commutation",
+      "C) The TRIAC gate trigger voltage is too low, causing incomplete turn-on",
+      "D) The motor's back-EMF exceeds the TRIAC's maximum voltage rating VDRM"
+    ],
+    "correct_answer": "B",
+    "explanation": "TRIACs (and SCRs) turn off naturally at the AC current zero crossing. With a resistive load, current and voltage zeros coincide. With an inductive load (such as a motor), current lags voltage — the current zero crossing is delayed. At this delayed current zero crossing, the voltage across the TRIAC has already reversed direction. This means the TRIAC now has reverse voltage applied while current is still flowing — it may re-trigger immediately on the next half-cycle instead of commutating off. A snubber circuit (RC network) across the TRIAC limits dV/dt at current zero crossing, improving commutation with inductive loads."
+  },
+  {
+    "question": "What is the reverse recovery charge (Qrr) and why does it matter in a synchronous buck converter?",
+    "options": [
+      "A) Qrr is the gate charge required to turn off a MOSFET; it determines how quickly the switch turns off",
+      "B) Qrr is the charge stored in the body diode during forward conduction; when the diode reverses, this charge creates a current spike that flows through the complementary switch, causing additional switching losses",
+      "C) Qrr is the minimum charge required to fire an SCR gate; insufficient Qrr causes misfiring",
+      "D) Qrr is the output capacitor charge at the output voltage; it determines output voltage ripple"
+    ],
+    "correct_answer": "B",
+    "explanation": "Reverse recovery charge Qrr represents the minority carriers stored in a forward-biased PN junction (or MOSFET body diode) during conduction. When the junction switches to reverse bias, these carriers must recombine or sweep out, causing a reverse current spike. In a synchronous buck converter, the low-side MOSFET body diode conducts during dead time. When the high-side MOSFET turns on, it must supply the reverse recovery current (Irr) for the body diode in addition to the load current — creating an energy loss Erec = 0.5 × Vdc × Qrr per cycle and a current spike that stresses the high-side switch. This motivates the use of Schottky diodes or SiC/GaN devices with low Qrr."
+  },
+  {
+    "question": "In a phase-angle control circuit using an SCR, the firing angle α is increased from 30° to 120°. What effect does this have on the load?",
+    "options": [
+      "A) The average power delivered to the load increases by a factor of 4",
+      "B) The average power delivered to the load decreases significantly, as a larger firing angle delays conduction and reduces average output voltage",
+      "C) The firing angle has no effect on average power but changes the harmonic content of the output",
+      "D) The SCR conducts for a longer portion of each cycle, increasing average output voltage"
+    ],
+    "correct_answer": "B",
+    "explanation": "Increasing the firing angle α delays the gate trigger further from the voltage zero crossing, reducing the portion of the AC cycle during which the SCR conducts. For a half-wave SCR rectifier, Vavg = (Vm/2π)(1 + cos α). At α = 30°: Vavg = (Vm/2π)(1 + 0.866) = 0.297 × Vm. At α = 120°: Vavg = (Vm/2π)(1 + (-0.5)) = 0.0796 × Vm — a reduction to about 27% of the α = 30° value. Average power delivered to a resistive load is proportional to Vavg², so power decreases even more dramatically with increasing firing angle."
+  },
+  {
+    "question": "Which of the following devices is specifically designed for AC bidirectional power control from a single gate terminal, making it ideal for lamp dimmer and motor speed control applications?",
+    "options": [
+      "A) SCR (Silicon Controlled Rectifier)",
+      "B) DIAC",
+      "C) Fast-recovery diode",
+      "D) TRIAC"
+    ],
+    "correct_answer": "D",
+    "explanation": "The TRIAC (Triode for Alternating Current) is a bidirectional device that can control current in both directions of an AC waveform from a single gate terminal. It is equivalent to two SCRs connected in anti-parallel, and can be triggered to conduct in either direction by a positive or negative gate pulse (it operates in four quadrants). This bidirectionality makes it ideal for AC power control applications like lamp dimmers, fan speed controllers, and AC motor soft starters, where controlling both half-cycles from a single device is essential. An SCR only controls current in one direction (requires two SCRs for full AC control). The DIAC has no gate and the fast-recovery diode is not a controlled device."
+  }
+]

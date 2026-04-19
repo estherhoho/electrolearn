@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A capacitor is made with larger plates and a thinner dielectric. How does this affect capacitance?",
+    "options": ["A) Capacitance decreases — larger plates spread charge too thin", "B) Capacitance increases — larger area and thinner dielectric both increase C = εA/d", "C) Capacitance stays the same — plate size and dielectric thickness cancel out", "D) Capacitance increases only because of the larger plates; dielectric thickness has no effect"],
+    "correct_answer": "B",
+    "explanation": "From C = εA/d, capacitance is proportional to plate area A and inversely proportional to separation d. Larger plates and thinner dielectric both increase capacitance."
+  },
+  {
+    "question": "A 100μF capacitor is charged to 12V. A 47μF is charged to the same 12V. Which stores more energy?",
+    "options": ["A) Same — they are at the same voltage", "B) The 100μF — about 2.13× more — because E = ½CV² and at equal voltage, energy scales with C", "C) The 47μF — smaller capacitors are more energy-efficient", "D) The 100μF — exactly double the energy of the 47μF"],
+    "correct_answer": "B",
+    "explanation": "E = ½CV²: E_100 = 0.5 × 100μF × 144 = 7.2mJ; E_47 = 0.5 × 47μF × 144 = 3.38mJ. Ratio = 100/47 ≈ 2.13. At the same voltage, energy scales directly with capacitance."
+  },
+  {
+    "question": "An RC circuit has R = 10kΩ, C = 470μF. How long to charge to ~99% of supply voltage?",
+    "options": ["A) 4.7 seconds — one time constant τ = RC", "B) 23.5 seconds — five time constants (5τ ≈ 99%)", "C) 0.47 seconds — τ = R/C", "D) 47 seconds — ten time constants are needed"],
+    "correct_answer": "B",
+    "explanation": "τ = RC = 10000 × 470×10⁻⁶ = 4.7s. After 5τ (23.5s), the capacitor reaches ~99.3% — 'fully charged' for practical purposes."
+  },
+  {
+    "question": "Three capacitors — 10μF, 22μF, and 47μF — are connected in series. What is the total capacitance?",
+    "options": ["A) 79μF — capacitors in series add directly", "B) ~6.0μF — using 1/Ct = 1/10 + 1/22 + 1/47", "C) ~26.3μF — the average of the three values", "D) 10μF — series total equals the smallest"],
+    "correct_answer": "B",
+    "explanation": "1/Ct = 1/10 + 1/22 + 1/47 = 0.1 + 0.0455 + 0.0213 = 0.1668, so Ct ≈ 6.0μF. Series capacitors each hold the same charge Q, and their voltages add — giving less total capacitance."
+  },
+  {
+    "question": "For a high-frequency decoupling circuit that must handle rapid charge/discharge cycles, which capacitor type is most suitable?",
+    "options": ["A) Electrolytic — highest capacitance values", "B) Ceramic — low ESR and fast response, ideal for high-frequency use", "C) Supercapacitor — most energy storage for rapid cycling", "D) Film — largest size dissipates heat better"],
+    "correct_answer": "B",
+    "explanation": "Ceramic capacitors have very low ESR and parasitic inductance, allowing rapid charge/discharge — ideal for high-frequency decoupling. Electrolytics have high ESR and are polarized, making them poor at high frequencies."
+  },
+  {
+    "question": "What is the charge stored on a 220μF capacitor charged to 5V?",
+    "options": ["A) 0.044 C", "B) 1.1 mC", "C) 44 μC", "D) 22.7 μC"],
+    "correct_answer": "B",
+    "explanation": "Q = CV = 220×10⁻⁶ × 5 = 1100×10⁻⁶ C = 1.1 mC. The formula Q = CV is the fundamental definition of capacitance."
+  },
+  {
+    "question": "An electrolytic capacitor is connected with its negative lead to the positive supply. What happens?",
+    "options": ["A) It works fine — polarity doesn't matter for capacitors", "B) It charges to a lower voltage than expected", "C) It can be damaged or explode — electrolytic capacitors are polarized and must be installed correctly", "D) It acts as a resistor"],
+    "correct_answer": "C",
+    "explanation": "Electrolytic capacitors are polarized — their oxide dielectric only forms correctly with the correct polarity. Reverse voltage damages the dielectric layer, causing excessive leakage current, overheating, and potentially catastrophic failure."
+  },
+  {
+    "question": "Two 100μF capacitors are connected in parallel. What is the total capacitance?",
+    "options": ["A) 50μF", "B) 100μF", "C) 200μF", "D) 10000μF"],
+    "correct_answer": "C",
+    "explanation": "Capacitors in parallel add directly (opposite of resistors): Ct = C1 + C2 = 100 + 100 = 200μF. In parallel, both plates of each capacitor connect together, effectively increasing total plate area."
+  },
+  {
+    "question": "Why are decoupling capacitors placed physically close to IC power pins on a PCB?",
+    "options": ["A) To reduce the physical size of the board", "B) To minimize inductance in the supply path so the capacitor can respond quickly to transient current demands", "C) To protect the IC from overvoltage", "D) Because regulations require it"],
+    "correct_answer": "B",
+    "explanation": "Every wire has inductance. The further the capacitor is from the IC, the longer the supply path inductance, slowing response to fast current spikes. A nearby decoupling cap provides the instantaneous charge the IC needs before the bulk supply can respond."
+  },
+  {
+    "question": "A capacitor is fully charged and connected to a DC circuit. What current flows through it in steady state?",
+    "options": ["A) Maximum current — capacitors store charge for later use", "B) Zero — a fully charged capacitor blocks DC in steady state", "C) A small leakage current only", "D) Current equal to V/C"],
+    "correct_answer": "B",
+    "explanation": "In DC steady state, a capacitor is fully charged and there is no further change in voltage — hence no current flows (I = C × dV/dt = 0). Capacitors block DC but pass AC, which is why they're used for coupling and filtering."
+  }
+]

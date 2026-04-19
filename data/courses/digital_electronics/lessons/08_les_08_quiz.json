@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A 4-input LUT (4-LUT) stores how many bits of truth table data?",
+    "options": ["A) 4", "B) 8", "C) 16", "D) 32"],
+    "correct_answer": "C",
+    "explanation": "A 4-input LUT has 2^4 = 16 possible input combinations, so it stores 16 bits — one output bit per input combination. The 4 input signals serve as the address into this 16-bit memory, and the output is the stored value at that address."
+  },
+  {
+    "question": "Which FPGA resource is most appropriate for implementing a 256×8-bit lookup table (e.g., a sine wave table for a direct digital synthesis circuit)?",
+    "options": ["A) LUTs in CLBs", "B) IOBs", "C) Block RAM (BRAM)", "D) DSP slices"],
+    "correct_answer": "C",
+    "explanation": "A 256-entry × 8-bit table requires 2 KB of memory. Block RAM (BRAM) is designed exactly for this purpose — efficient, high-speed on-chip storage. Using CLB LUTs as distributed RAM is possible but wastes many LUTs and uses far more routing resources than BRAM."
+  },
+  {
+    "question": "What is the primary architectural difference between a CPLD and an FPGA?",
+    "options": ["A) CPLDs use LUTs; FPGAs use AND-OR arrays", "B) CPLDs store configuration in on-chip NVM (instant-on); FPGAs typically use SRAM (require bitstream reload at power-on)", "C) CPLDs have more logic capacity than FPGAs", "D) FPGAs cannot implement sequential logic"],
+    "correct_answer": "B",
+    "explanation": "CPLDs store their configuration in on-chip non-volatile memory (Flash or EEPROM), so they are immediately functional at power-on. Most FPGAs use SRAM-based configuration cells, which are lost at power-off and must be reloaded from an external Flash chip at each power-on before the design becomes active."
+  },
+  {
+    "question": "In Verilog, the statement `always @(posedge clk)` with a non-blocking assignment `q <= d` synthesizes to:",
+    "options": ["A) A combinational AND gate", "B) A D flip-flop", "C) A latch", "D) A tri-state buffer"],
+    "correct_answer": "B",
+    "explanation": "The `always @(posedge clk)` sensitivity list, combined with non-blocking assignment (<=), is the standard Verilog idiom for describing a positive-edge-triggered D flip-flop. The synthesis tool infers a flip-flop because the code describes behavior that only updates on a clock edge."
+  },
+  {
+    "question": "DSP slices in an FPGA are most efficiently used for:",
+    "options": ["A) Implementing large combinational multiplexers", "B) Routing clock signals across the chip", "C) Multiply-accumulate operations in signal processing", "D) Storing large lookup tables"],
+    "correct_answer": "C",
+    "explanation": "DSP slices are dedicated hardware multiplier-accumulator (MAC) blocks optimized for arithmetic operations. They implement the MAC operation (P = A×B + C) in a single clock cycle at full speed, far more efficiently than building a multiplier from LUTs. They are the key resource for FIR filters, FFTs, and matrix multiplications."
+  },
+  {
+    "question": "A synthesis tool reports an 'inferred latch' warning in an HDL design. This is a problem because:",
+    "options": ["A) Latches consume more power than flip-flops", "B) Latches are level-sensitive, creating timing hazards in synchronous designs that rely on edge-triggered behavior", "C) Latches cannot be implemented in FPGA CLBs", "D) The warning means the design will not synthesize"],
+    "correct_answer": "B",
+    "explanation": "An inferred latch means the synthesis tool cannot determine the output for all input combinations (incomplete if/case statements), so it inserts a level-sensitive latch to hold the previous value. Latches in synchronous designs create setup/hold time violations and glitches because they are transparent during the clock's high (or low) phase, violating the synchronous design paradigm."
+  },
+  {
+    "question": "In the FPGA design flow, what does 'Place and Route' accomplish?",
+    "options": ["A) Converts HDL to a gate-level netlist", "B) Assigns logic primitives to physical FPGA resources and routes signals between them", "C) Generates the bitstream file that programs the FPGA", "D) Simulates the design for functional verification"],
+    "correct_answer": "B",
+    "explanation": "Synthesis converts HDL to a netlist of primitives (LUTs, flip-flops). Place and Route then: (1) assigns each primitive to a specific physical location on the FPGA (placement), and (2) routes the wires connecting them through the programmable switch matrix (routing). Timing analysis after P&R checks whether all paths meet the clock frequency constraint."
+  },
+  {
+    "question": "Which application is most suited to an FPGA rather than a microcontroller?",
+    "options": ["A) Running a web server", "B) Implementing a UART driver in firmware", "C) Real-time processing of 10 Gbps network packet headers at line rate", "D) Displaying text on an LCD display"],
+    "correct_answer": "C",
+    "explanation": "Processing 10 Gbps network data requires examining and modifying packet headers at rates that exceed any CPU's instruction throughput. FPGAs can implement custom parallel pipelines that process 64 bits per clock cycle at hundreds of MHz, achieving 10+ Gbps throughput. A microcontroller handles sequential, lower-throughput tasks like UART drivers and LCD control far more cost-effectively."
+  },
+  {
+    "question": "VHDL differs from Verilog primarily in that VHDL:",
+    "options": ["A) Does not support sequential logic description", "B) Is C-like in syntax and popular in consumer electronics", "C) Is strongly typed (Ada-like) and more verbose, popular in defense and aerospace applications", "D) Cannot be synthesized to an FPGA bitstream"],
+    "correct_answer": "C",
+    "explanation": "VHDL has an Ada-like strongly typed syntax that catches type mismatches at compile time, making it popular in safety-critical domains (aerospace, defense, medical). Verilog has a more relaxed, C-like syntax and is dominant in commercial semiconductor design in the US and Asia. Both can be synthesized to any FPGA or ASIC target."
+  },
+  {
+    "question": "A 6-input LUT (6-LUT, used in modern FPGAs) can be split into two 5-input functions sharing inputs. What is the maximum number of outputs from this split-LUT configuration?",
+    "options": ["A) 1", "B) 2", "C) 6", "D) 64"],
+    "correct_answer": "B",
+    "explanation": "Modern Xilinx 6-LUTs (e.g., in 7-series FPGAs) can be configured as two independent 5-input LUTs (O5 and O6 outputs) when they share the same 5 inputs. This doubles the logic density in certain designs. The result is 2 output signals from one physical LUT resource."
+  }
+]

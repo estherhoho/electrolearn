@@ -1,0 +1,17 @@
+{
+  "subject": "RF and Wireless Communications",
+  "subject_key": "rf_wireless",
+  "total_lessons": 10,
+  "lessons": [
+    {"lesson_id": "les_01", "title": "RF and Electromagnetic Spectrum", "module": "RF Fundamentals", "file": "01_les_01.md", "quiz_count": 10},
+    {"lesson_id": "les_02", "title": "Transmission Lines and Impedance Matching", "module": "RF Fundamentals", "file": "02_les_02.md", "quiz_count": 10},
+    {"lesson_id": "les_03", "title": "Antennas and Radiation", "module": "RF Fundamentals", "file": "03_les_03.md", "quiz_count": 10},
+    {"lesson_id": "les_04", "title": "Low Noise Amplifiers and Power Amplifiers", "module": "RF Circuit Blocks", "file": "04_les_04.md", "quiz_count": 10},
+    {"lesson_id": "les_05", "title": "Mixers and Frequency Conversion", "module": "RF Circuit Blocks", "file": "05_les_05.md", "quiz_count": 10},
+    {"lesson_id": "les_06", "title": "Oscillators and PLLs", "module": "RF Circuit Blocks", "file": "06_les_06.md", "quiz_count": 10},
+    {"lesson_id": "les_07", "title": "Modulation Schemes", "module": "Modulation and Standards", "file": "07_les_07.md", "quiz_count": 10},
+    {"lesson_id": "les_08", "title": "Wireless Standards", "module": "Modulation and Standards", "file": "08_les_08.md", "quiz_count": 10},
+    {"lesson_id": "les_09", "title": "Link Budget Analysis", "module": "RF System Design", "file": "09_les_09.md", "quiz_count": 10},
+    {"lesson_id": "les_10", "title": "RF PCB Layout and EMC", "module": "RF System Design", "file": "10_les_10.md", "quiz_count": 10}
+  ]
+}

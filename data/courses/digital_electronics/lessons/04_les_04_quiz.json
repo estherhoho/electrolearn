@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What is the fundamental difference between a latch and a flip-flop?",
+    "options": ["A) A latch has more inputs than a flip-flop", "B) A latch is level-sensitive (transparent when enabled), while a flip-flop is edge-triggered", "C) A flip-flop can only store one bit, while a latch can store multiple bits", "D) A latch is faster than a flip-flop in all situations"],
+    "correct_answer": "B",
+    "explanation": "A latch is transparent (passes input to output) while its enable signal is active — it is level-sensitive. A flip-flop only changes state on the active edge (rising or falling) of a clock signal — it is edge-triggered. This distinction is critical for synchronous digital design."
+  },
+  {
+    "question": "For a D flip-flop currently storing Q=0, what is Q(next) if D=1 at the clock edge?",
+    "options": ["A) 0 (holds previous value)", "B) 1 (captures D)", "C) Depends on the previous state", "D) Enters a forbidden state"],
+    "correct_answer": "B",
+    "explanation": "The D flip-flop characteristic equation is Q(next) = D. On the active clock edge, Q captures the current value of D regardless of the previous state Q. So D=1 → Q(next) = 1."
+  },
+  {
+    "question": "A JK flip-flop has J=1, K=1, and current state Q=0. What is Q(next)?",
+    "options": ["A) 0 (holds)", "B) 1 (set)", "C) 0 (reset)", "D) Undefined (forbidden state)"],
+    "correct_answer": "B",
+    "explanation": "When J=K=1, the JK flip-flop toggles: Q(next) = Q'. Since Q=0, Q(next) = 1. This is the key feature of the JK flip-flop — it resolves the SR forbidden state by defining J=K=1 as toggle, not as forbidden."
+  },
+  {
+    "question": "A synchronous circuit has: t_cq = 3 ns, t_su = 2 ns, and the longest combinational path = 7 ns. What is the maximum clock frequency?",
+    "options": ["A) 83 MHz", "B) 100 MHz", "C) 125 MHz", "D) 143 MHz"],
+    "correct_answer": "A",
+    "explanation": "The minimum clock period is T = t_cq + t_logic + t_su = 3 + 7 + 2 = 12 ns. Therefore f_max = 1 / 12 ns ≈ 83.3 MHz ≈ 83 MHz. Each term must be accounted for: clock-to-output delay, longest combinational logic delay, and setup time."
+  },
+  {
+    "question": "Which forbidden state condition must be avoided in an SR latch?",
+    "options": ["A) S=0, R=0", "B) S=1, R=0", "C) S=0, R=1", "D) S=1, R=1"],
+    "correct_answer": "D",
+    "explanation": "S=R=1 is the forbidden state for an active-high SR latch. It drives both Q and Q' to 1 simultaneously, violating the expected complementary relationship. When S and R are then released, the final state is unpredictable due to the race condition."
+  },
+  {
+    "question": "A T flip-flop has T=1 and current state Q=1. What is Q(next)?",
+    "options": ["A) 0 (toggles)", "B) 1 (holds)", "C) Depends on the clock speed", "D) Enters metastability"],
+    "correct_answer": "A",
+    "explanation": "The T flip-flop characteristic equation is Q(next) = T ⊕ Q. When T=1: Q(next) = 1 ⊕ 1 = 0. When T=1, the flip-flop always toggles, so Q=1 becomes Q(next)=0."
+  },
+  {
+    "question": "Setup time violation in a synchronous circuit occurs when:",
+    "options": ["A) The clock frequency is too low", "B) The data input changes too close to (within the setup window before) the active clock edge", "C) The output changes too long after the clock edge", "D) The hold time is longer than the clock period"],
+    "correct_answer": "B",
+    "explanation": "Setup time (t_su) is the minimum time D must be stable BEFORE the clock edge. If D changes within this window — i.e., the combinational logic propagation plus previous t_cq is too slow — the flip-flop may not correctly capture the intended value."
+  },
+  {
+    "question": "Metastability in a digital system most commonly results from:",
+    "options": ["A) Using too many flip-flops in series", "B) Sampling an asynchronous signal that violates setup/hold time requirements", "C) Running the clock at too high a frequency", "D) Using SR latches instead of D flip-flops"],
+    "correct_answer": "B",
+    "explanation": "Metastability occurs when a flip-flop input changes within the setup or hold time window. This most commonly happens when an asynchronous external signal (button press, serial data from another clock domain) is directly sampled by a clocked flip-flop. The flip-flop enters an intermediate voltage state that takes a random time to resolve."
+  },
+  {
+    "question": "Why is the D flip-flop preferred over the SR flip-flop in most digital designs?",
+    "options": ["A) The D flip-flop is faster", "B) The D flip-flop eliminates the forbidden state by ensuring S and R are always complementary", "C) The D flip-flop can store more than one bit", "D) The D flip-flop does not require a clock signal"],
+    "correct_answer": "B",
+    "explanation": "A D flip-flop is effectively an SR flip-flop with R connected to D' (the complement of D). This means S and R are always complementary — when S=1, R=0, and vice versa — so S=R=1 is structurally impossible. This eliminates the forbidden state entirely."
+  },
+  {
+    "question": "Which of the following is true about a hold time violation?",
+    "options": ["A) It can be fixed by reducing the clock frequency", "B) It can be fixed by increasing the clock frequency", "C) It cannot be fixed by changing the clock frequency — buffers or delays on the fast path are required", "D) It only occurs in combinational logic circuits"],
+    "correct_answer": "C",
+    "explanation": "A hold time violation occurs because data propagates through a combinational path too quickly after the clock edge, before the flip-flop has finished capturing. Reducing the clock frequency makes this worse (no effect on propagation speed). The fix is to add intentional delay (buffers) on the fast path to satisfy the hold time constraint."
+  }
+]

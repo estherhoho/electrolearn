@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What is the decimal value of the binary number 1010 1100?",
+    "options": ["A) 162", "B) 172", "C) 182", "D) 192"],
+    "correct_answer": "B",
+    "explanation": "1010 1100 = 1×128 + 0×64 + 1×32 + 0×16 + 1×8 + 1×4 + 0×2 + 0×1 = 128 + 32 + 8 + 4 = 172."
+  },
+  {
+    "question": "The hexadecimal value 0x3F converted to decimal is:",
+    "options": ["A) 53", "B) 57", "C) 63", "D) 71"],
+    "correct_answer": "C",
+    "explanation": "0x3F = 3×16¹ + 15×16⁰ = 48 + 15 = 63. F in hexadecimal always equals 15 in decimal."
+  },
+  {
+    "question": "Using 8-bit two's complement, what is the binary representation of −25?",
+    "options": ["A) 1001 1001", "B) 1110 0111", "C) 1001 1000", "D) 0001 1001"],
+    "correct_answer": "B",
+    "explanation": "25 = 0001 1001. Step 1 invert all bits: 1110 0110. Step 2 add 1: 1110 0111. Verification: 256 − 25 = 231, and 128+64+32+4+2+1 = 231 ✓."
+  },
+  {
+    "question": "The binary number 1001 1001 0111 can be written in hexadecimal as:",
+    "options": ["A) 0x987", "B) 0x997", "C) 0x9A7", "D) 0x8A7"],
+    "correct_answer": "B",
+    "explanation": "Group the 12 bits into nibbles from the right: 1001 | 1001 | 0111. Converting each nibble: 1001=9, 1001=9, 0111=7. The hexadecimal result is 0x997."
+  },
+  {
+    "question": "An 8-bit unsigned integer register can store a maximum decimal value of:",
+    "options": ["A) 127", "B) 128", "C) 255", "D) 256"],
+    "correct_answer": "C",
+    "explanation": "An N-bit unsigned integer represents values 0 to 2^N − 1. For N=8: 2^8 − 1 = 255. The value 256 requires 9 bits (1 0000 0000)."
+  },
+  {
+    "question": "Which number system is most commonly used by engineers to represent binary data in a compact, human-readable form?",
+    "options": ["A) Octal, because groups of 3 bits are more natural", "B) Decimal, because humans think in base 10", "C) Hexadecimal, because each digit maps exactly to 4 binary bits", "D) BCD, because it preserves decimal digit boundaries"],
+    "correct_answer": "C",
+    "explanation": "Hexadecimal is the engineering standard shorthand for binary because each hex digit corresponds exactly to 4 bits (one nibble). A 32-bit register value needs only 8 hex digits, making it far easier to read than 32 individual binary digits."
+  },
+  {
+    "question": "Using 8-bit two's complement arithmetic, what happens when you add 0111 1111 (127) and 0000 0001 (1)?",
+    "options": ["A) The result is 128, stored correctly as 1000 0000", "B) Overflow occurs — the result 1000 0000 is interpreted as −128", "C) The carry flag is set but no overflow occurs", "D) The result wraps around to 0000 0000"],
+    "correct_answer": "B",
+    "explanation": "In 8-bit two's complement, +127 is the maximum positive value. Adding 1 flips the sign bit, producing 1000 0000, which represents −128. The CPU overflow (V) flag is set because two positive numbers produced a negative result."
+  },
+  {
+    "question": "In BCD (Binary Coded Decimal), the decimal number 47 is encoded as:",
+    "options": ["A) 0010 1111", "B) 0100 0111", "C) 0100 1001", "D) 0011 0111"],
+    "correct_answer": "B",
+    "explanation": "BCD encodes each decimal digit separately using 4 bits. The digit 4 = 0100, the digit 7 = 0111. Concatenated they give 0100 0111. Note that pure binary 47 is 0010 1111 — a completely different bit pattern."
+  },
+  {
+    "question": "To convert decimal 100 to binary using repeated division by 2, the first three remainders are:",
+    "options": ["A) 0, 0, 1", "B) 1, 0, 0", "C) 0, 1, 1", "D) 1, 1, 0"],
+    "correct_answer": "A",
+    "explanation": "100 ÷ 2 = 50 remainder 0; 50 ÷ 2 = 25 remainder 0; 25 ÷ 2 = 12 remainder 1. The first three remainders (LSB first) are 0, 0, 1. The complete binary result is 0110 0100."
+  },
+  {
+    "question": "What is the result of subtracting 15 from 22 using 8-bit two's complement addition?",
+    "options": ["A) 0000 0111 (7)", "B) 0000 1001 (9)", "C) 1111 1001 (−7)", "D) 0001 0001 (17)"],
+    "correct_answer": "A",
+    "explanation": "22 = 0001 0110. −15: invert 0000 1111 → 1111 0000, add 1 → 1111 0001. Sum: 0001 0110 + 1111 0001 = 1 0000 0111. Discard the carry-out bit: 0000 0111 = 7. Confirms 22 − 15 = 7."
+  }
+]

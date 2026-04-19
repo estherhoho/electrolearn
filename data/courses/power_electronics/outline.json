@@ -1,0 +1,514 @@
+{
+  "subject": "Power Electronics",
+  "description": "A practical course in power electronics for engineers and advanced hobbyists. Covers switching devices, DC-DC converters, rectifiers, inverters, magnetics design, and thermal management — with real formulas and industry-standard components throughout.",
+  "difficulty": "intermediate",
+  "estimated_total_hours": 15,
+  "modules": [
+    {
+      "id": "mod_01",
+      "title": "Power Switching Devices",
+      "description": "Semiconductor switches that handle high voltages and currents — the building blocks of every power converter.",
+      "lessons": [
+        {
+          "id": "les_01",
+          "title": "Power Diodes and Thyristors",
+          "description": "Rectifier diodes, Schottky, fast-recovery diodes, SCR, TRIAC, DIAC, and gate triggering techniques for controlled rectification.",
+          "file": "lessons/01_les_01.md",
+          "duration_minutes": 50,
+          "difficulty": "intermediate",
+          "prerequisites": [],
+          "learning_objectives": [
+            "Distinguish rectifier, Schottky, and fast-recovery diode characteristics",
+            "Explain SCR latching behavior and holding current",
+            "Describe TRIAC and DIAC operation for AC power control",
+            "Design a basic gate triggering circuit for an SCR",
+            "Select the right device for a given rectification or switching task"
+          ],
+          "key_concepts": ["rectifier diode", "Schottky diode", "fast-recovery diode", "reverse recovery time", "SCR", "TRIAC", "DIAC", "gate triggering", "holding current", "latching current", "firing angle", "phase control"],
+          "resources": [
+            {
+              "title": "Power Diodes and Thyristors",
+              "url": "https://www.electronics-tutorials.ws/power/power-diode.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Thorough tutorial on power diode types, V-I characteristics, and thyristor family devices",
+              "is_primary": true
+            },
+            {
+              "title": "SCR (Silicon Controlled Rectifier)",
+              "url": "https://www.electronics-tutorials.ws/power/thyristors.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Deep dive into thyristor operation, gate triggering, and phase-angle control",
+              "is_primary": false
+            },
+            {
+              "title": "Power Semiconductor Devices — MIT 6.334",
+              "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/",
+              "source": "MIT OpenCourseWare",
+              "type": "course",
+              "description": "Full MIT Power Electronics course lecture notes and problem sets",
+              "is_primary": false
+            },
+            {
+              "title": "Thyristors and TRIACs: Power Semiconductor Applications",
+              "url": "https://www.nxp.com/docs/en/application-note/AN008.pdf",
+              "source": "NXP Semiconductors",
+              "type": "datasheet",
+              "description": "Industry application note covering thyristor types, triggering circuits, and snubber design",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_02",
+          "title": "Power BJT and IGBT",
+          "description": "High-voltage BJT characteristics, IGBT internal structure, switching losses, gate drive requirements, and safe operating area (SOA).",
+          "file": "lessons/02_les_02.md",
+          "duration_minutes": 55,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_01"],
+          "learning_objectives": [
+            "Explain why high-voltage BJTs require forced beta and Darlington configurations",
+            "Describe the IGBT's internal PNP-MOSFET structure and its advantages",
+            "Calculate switching losses (Esw = 0.5 × Vds × Id × (tr + tf) × fsw)",
+            "Design a gate drive circuit meeting propagation delay and current requirements",
+            "Read and interpret a Safe Operating Area (SOA) graph"
+          ],
+          "key_concepts": ["forced beta", "Darlington pair", "IGBT", "collector-emitter voltage", "switching loss", "gate drive", "safe operating area", "tail current", "latch-up", "desaturation detection"],
+          "resources": [
+            {
+              "title": "IGBT Tutorial",
+              "url": "https://www.electronics-tutorials.ws/power/insulated-gate-bipolar-transistor.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive IGBT tutorial covering structure, characteristics, and applications",
+              "is_primary": true
+            },
+            {
+              "title": "IGBT Gate Drive Application Note AN-978",
+              "url": "https://www.infineon.com/dgdl/an-978.pdf?fileId=5546d462533600a4015355a7f9de2c04",
+              "source": "Infineon Technologies",
+              "type": "application_note",
+              "description": "Industry application note on IGBT gate drive design, isolation, and protection",
+              "is_primary": false
+            },
+            {
+              "title": "Power BJT and IGBT Switching Characteristics",
+              "url": "https://www.ti.com/lit/ml/slua618a/slua618a.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI training material on switching waveforms, switching loss calculation, and gate resistor selection",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_03",
+          "title": "Power MOSFETs",
+          "description": "Gate drive levels, on-resistance Rds(on), body diode reverse recovery, gate charge Qg, and selection criteria for high-frequency switching.",
+          "file": "lessons/03_les_03.md",
+          "duration_minutes": 55,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_02"],
+          "learning_objectives": [
+            "Explain Rds(on) temperature dependence and how it affects conduction loss",
+            "Calculate gate charge requirements and gate drive current",
+            "Describe body diode reverse recovery and when it causes problems",
+            "Compare logic-level vs standard MOSFETs for different gate drive voltages",
+            "Select a power MOSFET using key datasheet parameters (Vds, Id, Rds(on), Qg)"
+          ],
+          "key_concepts": ["Rds(on)", "gate charge Qg", "threshold voltage Vth", "body diode", "reverse recovery", "logic-level MOSFET", "conduction loss", "switching loss", "figure of merit", "IRF540N", "Si8751"],
+          "resources": [
+            {
+              "title": "Power MOSFET Tutorial",
+              "url": "https://www.electronics-tutorials.ws/transistor/tran_6.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Complete power MOSFET tutorial including gate charge, Rds(on), and switching behavior",
+              "is_primary": true
+            },
+            {
+              "title": "IRF540N Datasheet",
+              "url": "https://www.infineon.com/dgdl/irf540n.pdf?fileId=5546d462533600a401535662a6d620ac",
+              "source": "Infineon Technologies",
+              "type": "datasheet",
+              "description": "Real N-channel MOSFET datasheet for interpreting Rds(on), Qg, SOA, and body diode specs",
+              "is_primary": false
+            },
+            {
+              "title": "MOSFET Power Losses and How They Affect Power-Supply Efficiency",
+              "url": "https://www.analog.com/en/analog-dialogue/articles/mosfet-power-losses-affect-supply-efficiency.html",
+              "source": "Analog Devices",
+              "type": "article",
+              "description": "Detailed breakdown of conduction loss, switching loss, and gate charge loss in power MOSFETs",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_02",
+      "title": "DC-DC Converters",
+      "description": "Non-isolated and isolated topologies that efficiently convert one DC voltage level to another.",
+      "lessons": [
+        {
+          "id": "les_04",
+          "title": "Buck Converter",
+          "description": "Step-down topology: duty cycle D = Vout/Vin, inductor current ripple, CCM vs DCM operation, and efficiency analysis.",
+          "file": "lessons/04_les_04.md",
+          "duration_minutes": 60,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_03"],
+          "learning_objectives": [
+            "Derive the duty cycle equation D = Vout/Vin for a buck converter",
+            "Calculate inductor current ripple ΔiL = (Vin - Vout) × D / (L × fsw)",
+            "Determine the boundary between CCM and DCM",
+            "Estimate converter efficiency accounting for conduction and switching losses",
+            "Interpret the TPS54360 datasheet for a practical design"
+          ],
+          "key_concepts": ["duty cycle", "buck topology", "CCM", "DCM", "inductor current ripple", "output capacitor ripple", "switching frequency", "efficiency", "synchronous buck", "TPS54360"],
+          "resources": [
+            {
+              "title": "Buck Converter Design",
+              "url": "https://www.ti.com/lit/an/slva477b/slva477b.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI application note with step-by-step buck converter design procedure and component selection",
+              "is_primary": true
+            },
+            {
+              "title": "TPS54360 Datasheet",
+              "url": "https://www.ti.com/lit/ds/symlink/tps54360.pdf",
+              "source": "Texas Instruments",
+              "type": "datasheet",
+              "description": "60V, 3.5A synchronous buck converter with integrated FETs — excellent real-world design reference",
+              "is_primary": false
+            },
+            {
+              "title": "Buck Converter Tutorial",
+              "url": "https://www.electronics-tutorials.ws/power/buck-converter.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Fundamental buck converter operation with waveform diagrams and formula derivations",
+              "is_primary": false
+            },
+            {
+              "title": "MIT 6.334 Lecture 2: Switching Converter Basics",
+              "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/",
+              "source": "MIT OpenCourseWare",
+              "type": "course",
+              "description": "MIT lecture covering volt-second balance, charge balance, and CCM/DCM analysis",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_05",
+          "title": "Boost and Buck-Boost Converters",
+          "description": "Step-up topology with D = 1 - Vin/Vout, inverting buck-boost, and an introduction to flyback converter basics.",
+          "file": "lessons/05_les_05.md",
+          "duration_minutes": 60,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_04"],
+          "learning_objectives": [
+            "Derive the boost converter voltage gain: Vout = Vin / (1 - D)",
+            "Explain why boost duty cycle is always less than 1 and approaches 1 cautiously",
+            "Analyze the inverting buck-boost topology and its gain equation",
+            "Describe flyback converter operation as an isolated buck-boost",
+            "Compare continuous vs discontinuous mode in boost converters"
+          ],
+          "key_concepts": ["boost converter", "voltage gain", "duty cycle", "buck-boost", "inverting topology", "flyback", "transformer turns ratio", "right-half-plane zero", "SEPIC"],
+          "resources": [
+            {
+              "title": "Boost Converter Design",
+              "url": "https://www.ti.com/lit/an/slva061/slva061.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI boost converter design application note with complete design example",
+              "is_primary": true
+            },
+            {
+              "title": "Boost Converter Tutorial",
+              "url": "https://www.electronics-tutorials.ws/power/boost-converter.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Step-up converter operation with gain derivation and waveform analysis",
+              "is_primary": false
+            },
+            {
+              "title": "Buck-Boost Converter Tutorial",
+              "url": "https://www.electronics-tutorials.ws/power/buck-boost-converter.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Inverting buck-boost topology with voltage gain and practical design considerations",
+              "is_primary": false
+            },
+            {
+              "title": "Introduction to Flyback Converters",
+              "url": "https://www.ti.com/lit/an/slup047/slup047.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI application note explaining flyback operation as an isolated buck-boost with transformer",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_06",
+          "title": "Switched-Mode Power Supply Control",
+          "description": "Voltage-mode vs current-mode control, PWM generation, feedback loop analysis, compensator design, and PID concepts for SMPS.",
+          "file": "lessons/06_les_06.md",
+          "duration_minutes": 65,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_05"],
+          "learning_objectives": [
+            "Distinguish voltage-mode and current-mode control architectures",
+            "Explain the role of PWM comparator and error amplifier in a feedback loop",
+            "Identify the type II and type III compensator topologies and when to use each",
+            "Calculate crossover frequency, phase margin, and gain margin from a Bode plot",
+            "Interpret the UCC28180 PFC controller datasheet"
+          ],
+          "key_concepts": ["voltage-mode control", "current-mode control", "PWM", "error amplifier", "compensator", "type II", "type III", "crossover frequency", "phase margin", "gain margin", "UCC28180", "optocoupler feedback"],
+          "resources": [
+            {
+              "title": "Voltage Mode vs Current Mode Control",
+              "url": "https://www.ti.com/lit/an/slup075/slup075.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "Definitive TI comparison of voltage and current mode control with stability implications",
+              "is_primary": true
+            },
+            {
+              "title": "UCC28180 Datasheet",
+              "url": "https://www.ti.com/lit/ds/symlink/ucc28180.pdf",
+              "source": "Texas Instruments",
+              "type": "datasheet",
+              "description": "8-pin continuous conduction mode PFC controller with complete design example",
+              "is_primary": false
+            },
+            {
+              "title": "Loop Compensation of Voltage-Mode Buck Converters",
+              "url": "https://www.ti.com/lit/an/slva307a/slva307a.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "Step-by-step Type III compensator design for buck converters with worked example",
+              "is_primary": false
+            },
+            {
+              "title": "Control Theory in Power Electronics",
+              "url": "https://ocw.mit.edu/courses/6-334-power-electronics-spring-2007/",
+              "source": "MIT OpenCourseWare",
+              "type": "course",
+              "description": "MIT lecture notes on control loop analysis for switched-mode power supplies",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_03",
+      "title": "AC-DC and DC-AC Conversion",
+      "description": "Rectifying AC mains to DC and inverting DC back to AC for motor drives and grid-tied applications.",
+      "lessons": [
+        {
+          "id": "les_07",
+          "title": "Rectifiers and PFC",
+          "description": "Half-wave, full-wave, and three-phase rectifiers; total harmonic distortion (THD); power factor; and active power factor correction (PFC) using a boost pre-regulator.",
+          "file": "lessons/07_les_07.md",
+          "duration_minutes": 60,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_06"],
+          "learning_objectives": [
+            "Calculate average and RMS output voltage for half-wave and full-wave rectifiers",
+            "Explain how a bridge rectifier achieves full-wave rectification",
+            "Define total harmonic distortion (THD) and displacement power factor",
+            "Describe how a boost PFC pre-regulator achieves near-unity power factor",
+            "Identify regulatory requirements (IEC 61000-3-2) driving PFC adoption"
+          ],
+          "key_concepts": ["half-wave rectifier", "full-wave rectifier", "bridge rectifier", "three-phase rectifier", "THD", "power factor", "displacement factor", "distortion factor", "active PFC", "boost PFC", "IEC 61000-3-2"],
+          "resources": [
+            {
+              "title": "Rectifier Circuits Tutorial",
+              "url": "https://www.electronics-tutorials.ws/diode/diode_5.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Comprehensive rectifier tutorial: half-wave, full-wave, bridge, and three-phase configurations",
+              "is_primary": true
+            },
+            {
+              "title": "Power Factor Correction Handbook",
+              "url": "https://www.onsemi.com/pub/collateral/hb206-d.pdf",
+              "source": "onsemi (ON Semiconductor)",
+              "type": "application_note",
+              "description": "Industry handbook covering passive and active PFC topologies with design examples",
+              "is_primary": false
+            },
+            {
+              "title": "Understanding Power Factor and Input Current Harmonics",
+              "url": "https://www.ti.com/lit/an/slyt308/slyt308.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI application note explaining PF, THD, and IEC 61000-3-2 harmonic limits",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_08",
+          "title": "Inverters and Motor Drives",
+          "description": "H-bridge and three-phase inverter topologies, PWM modulation strategies, SPWM, variable frequency drives (VFD), and dead-time insertion.",
+          "file": "lessons/08_les_08.md",
+          "duration_minutes": 65,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_07"],
+          "learning_objectives": [
+            "Explain H-bridge operation for bidirectional DC motor control",
+            "Describe three-phase inverter switch sequences for AC motor drives",
+            "Calculate sinusoidal PWM (SPWM) modulation index and output voltage",
+            "Explain why dead time is essential and how to calculate minimum dead time",
+            "Compare VFD V/f control vs field-oriented control (FOC)"
+          ],
+          "key_concepts": ["H-bridge", "three-phase inverter", "SPWM", "modulation index", "dead time", "shoot-through", "VFD", "V/f control", "field-oriented control", "space vector PWM", "common-mode voltage"],
+          "resources": [
+            {
+              "title": "Introduction to Motor Drive Inverters",
+              "url": "https://www.ti.com/lit/an/bpra073/bpra073.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI primer on three-phase inverter operation, PWM strategies, and gate drive requirements",
+              "is_primary": true
+            },
+            {
+              "title": "Three-Phase Inverter Operation",
+              "url": "https://www.electronics-tutorials.ws/power/three-phase-motor-drives.html",
+              "source": "Electronics Tutorials",
+              "type": "tutorial",
+              "description": "Step-by-step explanation of three-phase inverter switching patterns and output waveforms",
+              "is_primary": false
+            },
+            {
+              "title": "Dead Time Compensation for Voltage Source Inverters",
+              "url": "https://www.infineon.com/dgdl/Infineon-AN2008_12_Deadtime_compensation-AN-v01_00-EN.pdf?fileId=db3a30432edcd3be012ede87c4230e4b",
+              "source": "Infineon Technologies",
+              "type": "application_note",
+              "description": "Application note explaining dead time calculation, effects on output voltage, and compensation methods",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_04",
+      "title": "Magnetics and Thermal Management",
+      "description": "Practical design of transformers and inductors for power converters, plus thermal analysis to keep devices within safe temperature limits.",
+      "lessons": [
+        {
+          "id": "les_09",
+          "title": "Transformer and Inductor Design",
+          "description": "Core material selection, Faraday's law, peak flux density, copper loss, core loss, skin effect, and area-product design method.",
+          "file": "lessons/09_les_09.md",
+          "duration_minutes": 70,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_08"],
+          "learning_objectives": [
+            "Apply Faraday's law to determine minimum turns for a given core and flux density",
+            "Select a core material (ferrite, powdered iron, MPP) for the operating frequency",
+            "Calculate winding copper loss using DC resistance and skin effect",
+            "Estimate core loss from manufacturer Steinmetz equation curves",
+            "Use the area-product (Ap = Ac × Aw) method to size a transformer core"
+          ],
+          "key_concepts": ["Faraday's law", "flux density", "saturation", "core loss", "copper loss", "skin effect", "area product", "turns ratio", "leakage inductance", "Steinmetz equation", "ferrite", "E-core", "toroid"],
+          "resources": [
+            {
+              "title": "Transformer and Inductor Design Handbook",
+              "url": "https://www.ti.com/lit/ml/slup076/slup076.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI magnetics design seminar covering flux density, core selection, and winding design",
+              "is_primary": true
+            },
+            {
+              "title": "Magnetics Design for Switching Power Supplies",
+              "url": "https://www.ti.com/lit/ml/slup127/slup127.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "In-depth design guide for inductors and transformers with worked examples for buck and flyback",
+              "is_primary": false
+            },
+            {
+              "title": "Ferrite Materials and Core Loss",
+              "url": "https://www.fair-rite.com/fair-rite-applications/",
+              "source": "Fair-Rite",
+              "type": "article",
+              "description": "Ferrite manufacturer resource covering material properties, core loss curves, and frequency selection",
+              "is_primary": false
+            },
+            {
+              "title": "Inductor Design for Switching Power Supplies",
+              "url": "https://www.coilcraft.com/en-us/tools/",
+              "source": "Coilcraft",
+              "type": "tool",
+              "description": "Online inductor design tools and datasheets for real SMD inductors used in switching converters",
+              "is_primary": false
+            }
+          ]
+        },
+        {
+          "id": "les_10",
+          "title": "Thermal Management in Power Electronics",
+          "description": "Junction temperature calculation, thermal resistance networks, heatsink selection, thermal interface materials, and forced cooling strategies.",
+          "file": "lessons/10_les_10.md",
+          "duration_minutes": 55,
+          "difficulty": "intermediate",
+          "prerequisites": ["les_09"],
+          "learning_objectives": [
+            "Calculate junction temperature: Tj = Ta + Pd × (Rth_jc + Rth_cs + Rth_sa)",
+            "Build a thermal resistance ladder for a device-heatsink-ambient system",
+            "Select a heatsink based on required thermal resistance",
+            "Choose thermal interface material (TIM) and account for its resistance",
+            "Compare natural convection, forced air, and liquid cooling approaches"
+          ],
+          "key_concepts": ["junction temperature", "thermal resistance", "Rth_jc", "Rth_cs", "Rth_sa", "heatsink", "thermal interface material", "TIM", "power dissipation", "natural convection", "forced air cooling", "case temperature"],
+          "resources": [
+            {
+              "title": "Thermal Design Fundamentals for Power Electronics",
+              "url": "https://www.ti.com/lit/an/slva462/slva462.pdf",
+              "source": "Texas Instruments",
+              "type": "application_note",
+              "description": "TI thermal design guide covering junction temperature calculation and heatsink selection",
+              "is_primary": true
+            },
+            {
+              "title": "Thermal Resistance: Theory and Practice",
+              "url": "https://www.infineon.com/dgdl/Infineon-AN2008_Thermal_Equivalent_Circuit_Models-AN-v01_01-EN.pdf?fileId=db3a30431a5c32f2011aa65358394dd2",
+              "source": "Infineon Technologies",
+              "type": "application_note",
+              "description": "Infineon application note on thermal equivalent circuit models and transient thermal impedance",
+              "is_primary": false
+            },
+            {
+              "title": "Heatsink Selection Guide",
+              "url": "https://www.aavid.com/resources/technical-library",
+              "source": "Aavid Thermalloy",
+              "type": "article",
+              "description": "Industry heatsink manufacturer guide covering natural convection, forced air, and liquid cooling selection",
+              "is_primary": false
+            },
+            {
+              "title": "Thermal Interface Material Comparison",
+              "url": "https://www.bergquistcompany.com/thermal-management/",
+              "source": "Henkel/Bergquist",
+              "type": "article",
+              "description": "TIM selection guide comparing thermal pads, grease, phase-change materials, and their thermal resistances",
+              "is_primary": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

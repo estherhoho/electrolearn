@@ -1,0 +1,62 @@
+[
+  {
+    "question": "Using the IPC-2152 standard, a designer needs to carry 2 A on an outer copper layer (1 oz / 35 µm thick) with a maximum 10°C temperature rise. Using the simplified formula I = 0.048 × ΔT^0.44 × A^0.725 where A is in mils², what is the approximate minimum trace width?",
+    "options": ["A) 0.1 mm (4 mil)", "B) 0.25 mm (10 mil) approximately", "C) 1.0 mm (40 mil) approximately", "D) 2.54 mm (100 mil)"],
+    "correct_answer": "C",
+    "explanation": "Solving I = 0.048 × ΔT^0.44 × A^0.725 for A: 10^0.44 ≈ 2.754. So A^0.725 = 2 / (0.048 × 2.754) = 2 / 0.1322 ≈ 15.13. Then A = 15.13^(1/0.725) ≈ 56 mils². With 1 oz copper at 1.38 mils thick: width = 56 / 1.38 ≈ 40 mils ≈ 1.0 mm. This matches option C. Real IPC-2152 calculators (Saturn PCB Toolkit, PCBWay) give approximately 40 mil (1.0 mm) for 2 A, 10°C rise, 1 oz outer layer. Always use a proper calculator for production designs."
+  },
+  {
+    "question": "What is the '3W rule' in PCB routing, and what does it accomplish?",
+    "options": ["A) Each trace must be at least 3 times wider than the minimum fab width for reliability", "B) The center-to-center spacing between adjacent traces must be at least 3 times the trace width (edge-to-edge spacing ≥ 2W), reducing crosstalk between them by approximately 70%", "C) Traces should change layers every 3 via transitions to equalize signal path impedance", "D) Three separate ground wires must run alongside every signal trace for shielding"],
+    "correct_answer": "B",
+    "explanation": "The 3W rule states that the center-to-center spacing between adjacent traces should be at least 3 times the trace width (W). This means the edge-to-edge gap is at least 2W (two trace-widths between trace edges). This spacing reduces the mutual capacitance and inductance between traces, achieving approximately 70% reduction in crosstalk compared to traces with no additional spacing. The rule applies particularly to sensitive signal traces, clock lines, and fast digital signals."
+  },
+  {
+    "question": "Why are 45-degree corners used in PCB trace routing instead of 90-degree corners, even though the electrical impact of 90-degree corners is minimal at most PCB frequencies?",
+    "options": ["A) 90-degree corners cause signal reflections at all frequencies, making 45 degrees electrically necessary", "B) 90-degree corners are forbidden by IPC-2221 and will cause the board to be rejected by fabs", "C) 45-degree routing is the professional standard convention; it provides slightly more uniform etch profiles, is flagged by DRC tools, and builds the habit needed for mm-wave design where corners do matter", "D) 90-degree corners require twice the amount of copper, increasing board cost significantly"],
+    "correct_answer": "C",
+    "explanation": "At frequencies below ~10 GHz, 90-degree corners cause negligible impedance discontinuities (< 0.5% change) and do not meaningfully affect signal integrity. However, 45-degree routing is the professional industry convention for three reasons: slightly more uniform chemical etching (acid does not pool in corners), DRC tools flag 90-degree corners as style violations, and the habit of clean routing prepares designers for mm-wave frequencies (> 24 GHz) where corner geometry genuinely affects signal integrity."
+  },
+  {
+    "question": "USB 2.0 requires the D+ and D- differential pair to have a 90 Ω differential impedance. A designer routes these traces on the outer layer of a 4-layer board with the ground plane 0.1 mm below. What does '90 Ω differential impedance' mean in terms of individual trace impedance?",
+    "options": ["A) Each trace must be 90 Ω single-ended, for a combined differential impedance of 180 Ω", "B) Each trace must be 45 Ω single-ended, and when the two traces are coupled together in the differential pair geometry, the differential impedance is 90 Ω", "C) The impedance is 90 Ω per unit length, measured in Ω/mm", "D) Each trace must be 90 Ω, but only at the USB plug, not along the trace length"],
+    "correct_answer": "B",
+    "explanation": "For tightly coupled differential pairs, the differential impedance Z_diff ≈ 2 × Z_odd, where Z_odd is the odd-mode impedance of each trace. For 90 Ω differential, each trace should have approximately 45 Ω single-ended (odd-mode) impedance. The coupling between the traces reduces the impedance from the uncoupled single-ended value. This is why the two traces must maintain consistent spacing along their entire route."
+  },
+  {
+    "question": "A trace that is 100 mm long, 0.5 mm wide, and 1 oz copper (35 µm = 0.035 mm thick) carries 1 A of DC current. What is the approximate voltage drop across this trace?",
+    "options": ["A) 0 mV (copper has zero resistance)", "B) 9.8 mV", "C) 98.5 mV", "D) 985 mV"],
+    "correct_answer": "C",
+    "explanation": "R = ρ × L / (W × T) = (1.724e-8 Ω·m × 0.1 m) / (5e-4 m × 3.5e-5 m) = (1.724e-9) / (1.75e-8) = 0.0985 Ω = 98.5 mΩ. V_drop = I × R = 1 A × 98.5 mΩ = 98.5 mV. For a 3.3 V rail this is ~3% droop, which may be acceptable but warrants review. For a 1.8 V DDR supply, 98.5 mV is ~5.5% -- beyond most memory specifications."
+  },
+  {
+    "question": "For a differential pair routing on a PCB, what is the maximum allowable intra-pair skew for USB 2.0 (480 Mbps)?",
+    "options": ["A) ±0.1 mm (±4 mil)", "B) ±2.5 mm (±100 mil)", "C) ±10 mm (±400 mil) -- USB is not skew-sensitive", "D) ±0.01 mm (±0.4 mil) -- same as DDR4"],
+    "correct_answer": "B",
+    "explanation": "USB 2.0's differential D+/D- pairs require length matching within ±2.5 mm (±100 mil) per the USB specification. At 480 Mbps, the bit period is ~2.08 ns. The propagation delay in FR4 is ~6 ns/m, so 2.5 mm ≈ 15 ps skew -- a small fraction of the bit period. For comparison, DDR4 requires ±0.25 mm per byte group, and USB 3.0 requires tighter matching than USB 2.0 due to its higher data rate."
+  },
+  {
+    "question": "A via in a through-hole PCB has an unused stub extending below the active layers. At what condition does this via stub cause the most signal attenuation?",
+    "options": ["A) When the stub length equals λ/4 at the signal frequency, creating a resonant open stub that shunts signal energy to ground", "B) When the stub length equals λ/2, creating a low-impedance path in parallel with the signal", "C) Via stubs never cause significant signal attenuation at frequencies below 100 GHz", "D) Via stubs cause attenuation only when the via diameter is larger than the trace width"],
+    "correct_answer": "A",
+    "explanation": "A via stub acts as an open-ended transmission line stub in shunt with the signal path. At the frequency where the stub length equals λ/4 (quarter-wavelength resonance), the stub presents a low impedance (near short circuit) in shunt with the signal, causing a notch in the frequency response with severe signal attenuation. For a 1 mm stub in FR4 (propagation velocity ≈ 1.5e8 m/s), the resonant frequency is f = v/(4L) ≈ 1.5e8/(4×0.001) = 37.5 GHz. For a 3 mm stub, resonance occurs at ~12.5 GHz, affecting PCIe Gen4."
+  },
+  {
+    "question": "A designer routes a sensitive analog signal trace (100 µV, high impedance ADC input) parallel to a 50 MHz clock trace for 20 mm at zero additional edge-to-edge spacing beyond the minimum DRC clearance (0.127 mm). What problem is likely to occur?",
+    "options": ["A) No problem -- analog signals are not affected by digital signal crosstalk at 50 MHz", "B) The clock trace will act as an aggressor, inductively and capacitively coupling 50 MHz and its harmonics into the ADC input trace, corrupting the analog measurement", "C) The DRC will flag a signal integrity violation and prevent routing", "D) The ADC will reject the noise because its input filter attenuates all signals above 1 kHz"],
+    "correct_answer": "B",
+    "explanation": "Crosstalk between a high-speed digital aggressor (50 MHz clock and its harmonics) and a high-impedance analog victim (ADC input) over a 20 mm parallel run with minimal spacing is a serious signal integrity problem. Capacitive coupling injects clock-frequency noise directly into the ADC input, appearing as harmonics in the ADC's output spectrum. The solution is to apply the 3W rule, use guard traces, route on separate layers with a ground plane between them, or keep the parallel run under 5 mm."
+  },
+  {
+    "question": "Which of the following interfaces does NOT use 100 Ω differential impedance?",
+    "options": ["A) Gigabit Ethernet (1000Base-T)", "B) LVDS (Low-Voltage Differential Signaling)", "C) USB 2.0 (High Speed, 480 Mbps)", "D) HDMI 2.0"],
+    "correct_answer": "C",
+    "explanation": "USB 2.0 High Speed requires 90 Ω differential impedance (45 Ω per trace, single-ended odd mode). Gigabit Ethernet uses 100 Ω differential for its twisted-pair twisted-pair transmit and receive pairs. LVDS uses 100 Ω differential (defined in ANSI/TIA-644). HDMI uses 100 Ω differential for its TMDS data pairs. USB 2.0's 90 Ω target is unique among these common interfaces and is often confused with the 100 Ω used by most others."
+  },
+  {
+    "question": "For a 2 A trace using 2 oz copper (70 µm thick) instead of 1 oz copper (35 µm) at the same 10°C temperature rise, how does the required trace width compare to the 1 oz case?",
+    "options": ["A) The width is the same -- copper weight does not affect required trace width for current capacity", "B) The width doubles because the extra copper needs more surface area for cooling", "C) The required width is approximately half, because the same cross-sectional area for current capacity is achieved with roughly half the width at double the thickness", "D) The width triples because heavier copper requires wider traces for proper etching"],
+    "correct_answer": "C",
+    "explanation": "Required cross-sectional area (A = width × thickness) for a given current and temperature rise is approximately the same regardless of copper weight. For 2 oz copper (twice the thickness), the required area is achieved with approximately half the width compared to 1 oz. If 1 oz requires a 40 mil (1 mm) wide trace for 2 A, 2 oz requires approximately 20 mil (0.5 mm). This makes 2 oz copper valuable for dense power routing where wide traces are difficult to achieve."
+  }
+]

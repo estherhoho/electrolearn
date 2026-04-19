@@ -1,0 +1,17 @@
+{
+  "subject": "PCB Design",
+  "subject_key": "pcb_design",
+  "total_lessons": 10,
+  "lessons": [
+    {"lesson_id": "les_01", "title": "PCB Basics and Layer Stackup", "module": "PCB Fundamentals", "file": "01_les_01.md", "quiz_count": 10},
+    {"lesson_id": "les_02", "title": "Schematic Capture Best Practices", "module": "PCB Fundamentals", "file": "02_les_02.md", "quiz_count": 10},
+    {"lesson_id": "les_03", "title": "Component Footprints and Land Patterns", "module": "PCB Fundamentals", "file": "03_les_03.md", "quiz_count": 10},
+    {"lesson_id": "les_04", "title": "PCB Layout Workflow", "module": "Layout and Routing", "file": "04_les_04.md", "quiz_count": 10},
+    {"lesson_id": "les_05", "title": "Signal Routing Techniques", "module": "Layout and Routing", "file": "05_les_05.md", "quiz_count": 10},
+    {"lesson_id": "les_06", "title": "Power and Ground Planes", "module": "Layout and Routing", "file": "06_les_06.md", "quiz_count": 10},
+    {"lesson_id": "les_07", "title": "High-Speed Design and Signal Integrity", "module": "Signal Integrity and EMC", "file": "07_les_07.md", "quiz_count": 10},
+    {"lesson_id": "les_08", "title": "EMC Design Techniques", "module": "Signal Integrity and EMC", "file": "08_les_08.md", "quiz_count": 10},
+    {"lesson_id": "les_09", "title": "Design for Manufacturing (DFM)", "module": "Manufacturing and Verification", "file": "09_les_09.md", "quiz_count": 10},
+    {"lesson_id": "les_10", "title": "Gerber Files and PCB Ordering", "module": "Manufacturing and Verification", "file": "10_les_10.md", "quiz_count": 10}
+  ]
+}

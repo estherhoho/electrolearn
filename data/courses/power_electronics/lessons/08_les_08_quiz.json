@@ -1,0 +1,112 @@
+[
+  {
+    "question": "In an H-bridge motor drive, what switch state combination produces regenerative braking (motor acts as a generator feeding energy back to the DC bus)?",
+    "options": [
+      "A) All four switches ON simultaneously",
+      "B) All four switches OFF (coasting/free-wheel mode)",
+      "C) High-side switches ON, low-side switches OFF on both legs simultaneously (or PWM braking where both low-side switches are ON)",
+      "D) Alternating between all-ON and all-OFF states at high frequency"
+    ],
+    "correct_answer": "C",
+    "explanation": "Regenerative braking occurs when the motor's back-EMF (generated voltage when decelerating) is higher than the supply DC bus voltage, allowing the motor to pump energy back. In an H-bridge, this is achieved by shorting both motor terminals to the same rail (e.g., both Q1 and Q3 ON, connecting both motor terminals to V+) or using PWM to control the braking current while the motor's back-EMF forces current through the body diodes back to the supply. The body diodes of the low-side (or high-side) switches act as a boost rectifier, returning energy to the DC bus. True regenerative braking requires the DC bus to accept returned energy — either through a regenerative supply or a large bus capacitor."
+  },
+  {
+    "question": "A three-phase inverter operates with Vdc = 700V and SPWM modulation index ma = 0.85. What is the fundamental line-to-line RMS output voltage?",
+    "options": [
+      "A) 256 V",
+      "B) 364 V",
+      "C) 430 V",
+      "D) 595 V"
+    ],
+    "correct_answer": "B",
+    "explanation": "Fundamental line-to-line RMS voltage with SPWM: VLL_RMS = ma × Vdc × √3 / (2√2) = ma × Vdc × 0.6124. With ma = 0.85 and Vdc = 700V: VLL_RMS = 0.85 × 700 × 0.6124 = 0.85 × 428.7 = 364 V. This corresponds to a 50 Hz, 230V line-to-neutral (400V line-to-line) AC output, typical for European three-phase motors. The modulation index ma = 0.85 provides margin below the linear range limit (ma = 1.0), leaving headroom for voltage control. Full six-step operation would give VLL = 0.7797 × 700 = 546V at the same Vdc."
+  },
+  {
+    "question": "What is 'shoot-through' in a half-bridge inverter leg, and what component/design feature prevents it?",
+    "options": [
+      "A) Shoot-through is excessive inductor current during turn-on, prevented by limiting switch rise time with a gate resistor",
+      "B) Shoot-through is simultaneous conduction of both high-side and low-side switches, creating a direct short circuit across the DC bus; prevented by inserting dead time (blanking time) between switch transitions",
+      "C) Shoot-through is parasitic oscillation between the DC bus capacitor and switch output capacitance; prevented by adding a snubber capacitor",
+      "D) Shoot-through is the propagation of switching noise from the power stage to the control circuit; prevented by opto-isolation"
+    ],
+    "correct_answer": "B",
+    "explanation": "Shoot-through occurs when both the high-side switch (Q_high) and low-side switch (Q_low) of a half-bridge leg are simultaneously conducting — creating a low-impedance path directly from the positive DC bus to ground. The resulting current is limited only by PCB parasitic resistance and switch on-resistance, often exceeding 500–5000A in the first microseconds, destroying both switches. Dead time prevents this by enforcing a brief period (td, typically 20–500 ns) where both switches are OFF between every transition. During dead time, load current flows through the body diodes (or freewheeling diodes). Gate driver ICs (IR2110, UCC27714) include logic interlocks that also prevent simultaneous output activation."
+  },
+  {
+    "question": "An IGBT has a turn-off delay of toff = 250 ns with ±30 ns variation. Gate driver propagation delay has ±20 ns variation. What is the minimum safe dead time?",
+    "options": [
+      "A) 250 ns",
+      "B) 300 ns",
+      "C) 350 ns",
+      "D) 550 ns"
+    ],
+    "correct_answer": "C",
+    "explanation": "Minimum dead time must account for worst-case turn-off delay plus propagation delay variation: td_min = toff_max + propagation_delay_variation + margin. Worst-case toff = 250 + 30 = 280 ns; worst-case propagation variation = 20 ns additional skew between high-side and low-side signals; total: 280 + 20 = 300 ns minimum, plus 15% margin → 300 × 1.15 = 345 ns ≈ 350 ns. Answer C (350 ns) is appropriate. In practice, dead time is set to 350–500 ns for this device, with the firmware or hardware controller adjusted to compensate for the resulting dead-time voltage error at low motor speeds. Tighter tolerances in the gate driver IC would allow shorter dead time."
+  },
+  {
+    "question": "In SPWM, what is the modulation index (ma) and what limits its maximum value for linear operation?",
+    "options": [
+      "A) ma = Vout/Vdc; limited to ma < 0.5 to prevent harmonics",
+      "B) ma = Vm_reference / Vm_carrier; limited to ma ≤ 1.0 for linear operation — above ma = 1, the reference clips against the carrier, introducing low-order voltage harmonics",
+      "C) ma = Vdc / Vm_reference; limited to ma ≥ 1.0 to ensure the reference signal drives the full carrier range",
+      "D) ma = fsw / foutput; limited to ma < 10 for stable PWM generation"
+    ],
+    "correct_answer": "B",
+    "explanation": "The modulation index ma = Vm_reference / Vm_carrier (ratio of reference peak to carrier peak) controls the fundamental output voltage: VLL = ma × Vdc × 0.6124. For ma ≤ 1.0, the sinusoidal reference never exceeds the triangular carrier — this is the linear range where the output contains only the fundamental and switching harmonics (centered around fsw and multiples). When ma > 1.0, the reference clips (flattens) at the carrier peaks during part of each cycle, reintroducing low-order harmonics (5th, 7th, 11th...) that cause motor heating and torque ripple. For ma approaching 1.27 (= 4/π), the output approaches six-step waveform. Space vector PWM achieves the equivalent of ma = 1.155 in the linear range by adding a zero-sequence component."
+  },
+  {
+    "question": "In V/f (volts-per-hertz) control of an induction motor, why must the voltage also decrease when frequency decreases?",
+    "options": [
+      "A) Lower frequency allows the capacitors in the motor to charge more fully, requiring lower voltage to prevent capacitor overvoltage",
+      "B) Maintaining constant V/f ratio keeps the air-gap magnetic flux density constant — if voltage were not reduced proportionally, flux would increase beyond the iron core's saturation point at low frequencies",
+      "C) Lower switching frequency requires lower voltage to maintain the same switching losses",
+      "D) The motor's insulation rating requires voltage to be proportional to frequency to prevent corona discharge"
+    ],
+    "correct_answer": "B",
+    "explanation": "In an induction motor, the air-gap flux is proportional to V/f: Φ ∝ V/f. If frequency is reduced (to slow the motor) without reducing voltage, V/f increases — the flux increases beyond the design value. At high flux levels, the iron core saturates: permeability drops, magnetizing current spikes, motor overheats (core loss increases as B²), and the motor draws excessive current even at no load. By maintaining constant V/f = Vrated/frated, air-gap flux remains constant, preserving the motor's torque-per-amp capability at any speed. At very low frequencies (< 5–10 Hz), additional voltage boost is required to overcome the stator resistance voltage drop, which is not negligible compared to the applied voltage."
+  },
+  {
+    "question": "What is the key advantage of Field-Oriented Control (FOC) over V/f control for an AC motor drive?",
+    "options": [
+      "A) FOC achieves higher efficiency than V/f control by reducing switching frequency",
+      "B) FOC separates the flux-producing and torque-producing components of stator current, enabling independent, fast control of torque (comparable to a DC motor drive) with full torque available at zero speed",
+      "C) FOC eliminates the need for current sensors, simplifying the drive hardware and reducing cost",
+      "D) FOC uses lower DC bus voltage than V/f control for the same motor output, reducing inverter stress"
+    ],
+    "correct_answer": "B",
+    "explanation": "FOC (Field-Oriented Control) or vector control applies a mathematical transformation (Clarke and Park transforms) to represent three-phase stator currents in a rotating reference frame aligned with the rotor flux. In this frame, current decomposes into id (flux-producing, aligned with flux) and iq (torque-producing, perpendicular to flux). Independent PI controllers regulate id and iq separately — just like a separately-excited DC motor where field current and armature current are independently controlled. This enables: full rated torque at zero speed, dynamic torque response comparable to DC motors (< 1 ms), precise torque control for servo and traction applications, and sensorless speed estimation. V/f control cannot achieve these capabilities because it only controls the voltage/frequency ratio without regard to instantaneous current components."
+  },
+  {
+    "question": "Dead time in a three-phase inverter causes an error in the output voltage. If td = 2 µs, Vdc = 600V, and fsw = 8 kHz, what is the peak dead-time voltage error per phase?",
+    "options": [
+      "A) 0.96 V",
+      "B) 9.6 V",
+      "C) 4.8 V",
+      "D) 96 V"
+    ],
+    "correct_answer": "B",
+    "explanation": "Dead-time voltage error per half-bridge: ΔV = td × Vdc × fsw = 2×10⁻⁶ s × 600V × 8×10³ Hz = 2×10⁻⁶ × 4.8×10⁶ = 9.6V. This 9.6V error represents the average voltage deviation per switching cycle caused by dead time. In a 400V line-to-line motor drive, 9.6V is approximately 2.4% of the fundamental voltage — noticeable as torque ripple and low-speed velocity instability. At lower speeds (lower fundamental voltage), dead time error becomes a larger percentage. Dead-time compensation algorithms in DSP-based drives measure phase current direction and add or subtract the dead-time voltage error from the commanded voltage."
+  },
+  {
+    "question": "A common high-side gate drive technique for N-channel MOSFETs in half-bridge circuits uses a bootstrap circuit. What is the operating principle?",
+    "options": [
+      "A) The bootstrap circuit uses a charge pump to generate a voltage above Vdc, providing sufficient gate-source voltage for the high-side MOSFET even when its source is at Vdc",
+      "B) A bootstrap capacitor (Cbs) charges to VCC (gate drive supply voltage) through a diode when the low-side switch is ON (source of high-side MOSFET is near ground); when the low-side switch turns OFF and the high-side switch turns ON, the charged Cbs provides the floating gate drive voltage",
+      "C) The bootstrap circuit uses magnetic coupling through a small transformer to provide isolated gate drive power for the high-side MOSFET",
+      "D) Bootstrap refers to the self-starting algorithm in the controller IC that ramps up duty cycle slowly during startup to prevent inrush current"
+    ],
+    "correct_answer": "B",
+    "explanation": "Bootstrap gate drive works in two phases: (1) Charging phase — when the low-side switch is ON, the high-side MOSFET's source is pulled to near ground (V_SW ≈ 0). The bootstrap diode (Dbs) conducts and charges the bootstrap capacitor (Cbs) to VCC - Vf (gate driver supply voltage minus diode drop, e.g., 14.4V for 15V VCC). (2) Drive phase — when the low-side switch turns OFF and the high-side switch needs to turn ON, the SW node rises to Vdc (e.g., 48V). The capacitor Cbs, now floating, provides VCC voltage above the SW node: VGS = Cbs voltage = 14.4V relative to the high-side source. This drives the high-side MOSFET into enhancement. Bootstrap circuits are used in ICs like IR2110, IR2113, and TI UCC27714, but are limited to duty cycles < 95% (Cbs must recharge each cycle)."
+  },
+  {
+    "question": "Space Vector PWM (SVPWM) achieves a higher fundamental output voltage than standard SPWM for the same DC bus voltage. By approximately what factor?",
+    "options": [
+      "A) 1.05× (5% improvement)",
+      "B) 1.155× (15.5% improvement)",
+      "C) 1.41× (41% improvement, equal to √2)",
+      "D) 1.27× (27% improvement)"
+    ],
+    "correct_answer": "B",
+    "explanation": "Standard SPWM achieves maximum linear output of VLL_max = Vdc × 0.6124 (at ma = 1.0). Space Vector PWM adds a zero-sequence (triplen harmonic) component to the three-phase references — this cancels in the line-to-line voltages but allows the phase references to use the full ±Vdc/2 range without clipping. SVPWM achieves maximum linear output: VLL_max = Vdc × 0.7071 (at maximum linear range). Improvement factor: 0.7071/0.6124 = 1.1547 ≈ 1.155 (15.5% higher). This means a 15.5% higher output voltage from the same DC bus (or equivalently, 15.5% lower DC bus required for the same output). SVPWM is now the standard PWM strategy in industrial drives because it also achieves lower harmonic distortion and lower switching losses than SPWM."
+  }
+]

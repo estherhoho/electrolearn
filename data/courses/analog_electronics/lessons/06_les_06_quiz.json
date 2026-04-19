@@ -1,0 +1,62 @@
+[
+  {
+    "question": "What are the Two Golden Rules of op-amp analysis (with negative feedback in linear operation)?",
+    "options": ["A) V_out = A_OL × V_in; I_in = V_in/R_in", "B) V+ = V− (inputs are at the same voltage); I+ = I− = 0 (no current into inputs)", "C) V_out = V+ − V−; I_out = V_out/R_L", "D) Gain = R_f/R_in; Phase = 180°"],
+    "correct_answer": "B",
+    "explanation": "Rule 1 (virtual short): The feedback forces the op-amp to make V+ = V−. Rule 2 (infinite input impedance): No current flows into either input terminal. These two rules allow analysis of any op-amp circuit without knowing the internal circuitry."
+  },
+  {
+    "question": "An op-amp has open-loop gain A_OL = 100,000. Why can't this gain be used directly for linear amplification?",
+    "options": ["A) The gain is too low for most applications", "B) With A_OL = 100,000, even 1μV of input difference drives the output 100mV — any noise instantly saturates the output at the supply rails", "C) Open-loop op-amps invert the signal excessively", "D) The bandwidth is too high without feedback"],
+    "correct_answer": "B",
+    "explanation": "A_OL × 1μV = 0.1V. Any realistic noise source will push the output to saturation. Without feedback, linear operation is impossible. Negative feedback reduces the effective gain to a stable, usable value set by external resistors."
+  },
+  {
+    "question": "An op-amp has GBW = 1MHz and is configured for A_CL = 50. What is the usable bandwidth?",
+    "options": ["A) 1 MHz", "B) 50 MHz", "C) 20 kHz", "D) 50 kHz"],
+    "correct_answer": "C",
+    "explanation": "BW_CL = GBW / A_CL = 1,000,000 / 50 = 20,000 Hz = 20kHz. The gain-bandwidth product is constant — higher gain always means less bandwidth. Choose your op-amp's GBW based on the highest frequency you need to amplify and the gain required."
+  },
+  {
+    "question": "An LM741 op-amp has a slew rate of 0.5V/μs. You need to amplify a 20kHz sine wave to 10V peak. Will the output be undistorted?",
+    "options": ["A) Yes — 20kHz is within the 1MHz GBW bandwidth", "B) No — the required rate of change exceeds the slew rate: (2π × 20kHz × 10V) ≈ 1.26V/μs > 0.5V/μs", "C) Yes — slew rate only affects square waves, not sine waves", "D) Yes — the 10V peak is within the ±15V supply rails"],
+    "correct_answer": "B",
+    "explanation": "Maximum required slew rate = 2π × f × V_peak = 2π × 20,000 × 10 = 1.26V/μs. The LM741's 0.5V/μs is insufficient — the output becomes a triangle wave. Use an op-amp with SR > 2V/μs for this application."
+  },
+  {
+    "question": "Why is the concept of 'virtual ground' important in inverting amplifier analysis?",
+    "options": ["A) The inverting input is literally connected to ground", "B) When V+ = 0V, the golden rule V+ = V− forces V− = 0V — a virtual ground that simplifies KCL analysis at the summing junction", "C) Virtual ground means the output is always at 0V", "D) It means the input impedance to ground is zero"],
+    "correct_answer": "B",
+    "explanation": "With V+ grounded and negative feedback: Golden Rule 1 forces V− = V+ = 0V. Even though V− is connected to the resistor network (not directly to ground), it stays at 0V — a virtual ground. This makes KCL at V− trivial: all input resistor current flows into the feedback resistor."
+  },
+  {
+    "question": "What is the practical consequence of input offset voltage (V_os) in a high-gain amplifier?",
+    "options": ["A) It adds a DC error to the output equal to V_os × A_CL — at gain 1000, a 2mV offset gives a 2V output error", "B) It reduces the bandwidth by V_os × GBW", "C) It increases the output noise by V_os × CMRR", "D) It has no effect — offset voltage is automatically cancelled by the feedback"],
+    "correct_answer": "A",
+    "explanation": "V_os appears as an error at the input and is amplified along with the signal. At A_CL = 1000, V_os = 2mV → output error = 2V. For precision high-gain circuits, use precision op-amps with V_os < 100μV, or use offset trim pins."
+  },
+  {
+    "question": "What does a high CMRR (Common-Mode Rejection Ratio) in an op-amp mean practically?",
+    "options": ["A) The op-amp can amplify very high common-mode signals", "B) Noise appearing equally on both inputs (interference, power supply ripple) is rejected, while the true differential signal is amplified", "C) The output can swing to both supply rails equally", "D) The CMRR limits how much gain the op-amp can provide"],
+    "correct_answer": "B",
+    "explanation": "CMRR = A_differential / A_common-mode. High CMRR (80–120dB) means interference that couples equally to both inputs (ground loops, radiated EMI) is largely cancelled. Essential for instrumentation amplifiers reading sensors in industrial noise environments."
+  },
+  {
+    "question": "An op-amp configured as a comparator has its output used to drive a digital logic circuit. Why is this the correct open-loop use case?",
+    "options": ["A) Comparators need positive feedback, which is provided by the digital circuit", "B) Open-loop saturation is desirable here — the output snaps to one rail or the other based on which input is higher, giving a clean digital 0 or 1 output", "C) Comparator operation requires the golden rules, which apply open-loop", "D) Op-amps used as comparators have lower offset voltage than amplifiers"],
+    "correct_answer": "B",
+    "explanation": "In a comparator, you want the output to saturate — either full high or full low. Open-loop gain of 100,000 guarantees that any meaningful input difference drives the output firmly to one rail. No negative feedback is needed because you want saturation, not linear operation."
+  },
+  {
+    "question": "If you need an op-amp circuit to operate from a single 5V supply and swing close to both 0V and 5V output, what type of op-amp do you need?",
+    "options": ["A) Any standard op-amp — all op-amps can reach the supply rails", "B) A rail-to-rail input/output (RRIO) op-amp designed to swing within millivolts of both supply rails", "C) A dual-supply op-amp with ±5V supplies", "D) An op-amp with very high slew rate"],
+    "correct_answer": "B",
+    "explanation": "Standard op-amps (e.g., LM741) cannot swing within 1–2V of either supply rail. With a 5V single supply, that leaves only 1–3V of usable output range. Rail-to-rail op-amps (e.g., LMV358, MCP6002) are specifically designed for single-supply systems and can swing to within millivolts of both rails."
+  },
+  {
+    "question": "What is the key practical advantage of op-amp gain being set by external resistors (closed-loop) rather than by the transistor parameters inside the IC?",
+    "options": ["A) External resistors are less expensive than transistors", "B) The closed-loop gain becomes predictable and stable — it doesn't depend on temperature-sensitive β or process-variable transistor parameters", "C) External resistors allow the gain to be changed in real-time", "D) Transistor-based gain is always lower than resistor-based gain"],
+    "correct_answer": "B",
+    "explanation": "Inside the op-amp, transistor parameters (β, V_BE, transconductance) vary with temperature, aging, and manufacturing. Closed-loop gain A_CL = R_f/R_in depends only on resistor ratios — which are very stable. This is the fundamental reason op-amps with feedback are so practically useful."
+  }
+]

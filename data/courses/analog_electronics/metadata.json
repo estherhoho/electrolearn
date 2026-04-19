@@ -1,0 +1,18 @@
+{
+  "subject": "Analog Electronics",
+  "subject_key": "analog_electronics",
+  "total_lessons": 11,
+  "lessons": [
+    {"lesson_id": "les_01", "title": "Diodes and Rectifier Circuits", "module": "Semiconductor Devices", "file": "01_les_01.md", "quiz_count": 10},
+    {"lesson_id": "les_02", "title": "Bipolar Junction Transistors (BJT)", "module": "Semiconductor Devices", "file": "02_les_02.md", "quiz_count": 10},
+    {"lesson_id": "les_03", "title": "Field-Effect Transistors (MOSFET and JFET)", "module": "Semiconductor Devices", "file": "03_les_03.md", "quiz_count": 10},
+    {"lesson_id": "les_04", "title": "Transistor Biasing and the Q-Point", "module": "Transistor Amplifiers", "file": "04_les_04.md", "quiz_count": 10},
+    {"lesson_id": "les_05", "title": "BJT Amplifier Configurations", "module": "Transistor Amplifiers", "file": "05_les_05.md", "quiz_count": 10},
+    {"lesson_id": "les_06", "title": "Op-Amp Fundamentals", "module": "Operational Amplifiers", "file": "06_les_06.md", "quiz_count": 10},
+    {"lesson_id": "les_07", "title": "Op-Amp Circuit Topologies", "module": "Operational Amplifiers", "file": "07_les_07.md", "quiz_count": 10},
+    {"lesson_id": "les_08", "title": "Active Filters", "module": "Signal Processing Circuits", "file": "08_les_08.md", "quiz_count": 10},
+    {"lesson_id": "les_09", "title": "Oscillators and Waveform Generators", "module": "Signal Processing Circuits", "file": "09_les_09.md", "quiz_count": 10},
+    {"lesson_id": "les_10", "title": "Voltage Regulators and Linear Power Supplies", "module": "Power Circuits and Data Conversion", "file": "10_les_10.md", "quiz_count": 10},
+    {"lesson_id": "les_11", "title": "ADC and DAC Fundamentals", "module": "Power Circuits and Data Conversion", "file": "11_les_11.md", "quiz_count": 10}
+  ]
+}

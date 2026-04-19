@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A US wall outlet provides 120V AC RMS. What is the approximate peak voltage?",
+    "options": ["A) 120 V peak — RMS and peak are the same for sine waves", "B) ~170 V peak — V_peak = V_RMS × √2", "C) 240 V peak — peak is always double RMS", "D) 85 V peak — RMS is always higher than peak"],
+    "correct_answer": "B",
+    "explanation": "V_peak = 120 × √2 ≈ 170V. Components (capacitors, diodes, insulation) must be rated above this. A component rated at 120V would be overstressed every half-cycle."
+  },
+  {
+    "question": "A 50Hz signal has a period of 20ms. If frequency increases to 200Hz, what happens?",
+    "options": ["A) Period becomes 5ms; capacitor has less time to charge each cycle", "B) Period becomes 80ms; capacitor charges more each cycle", "C) Period becomes 5ms; capacitor charges the same regardless of frequency", "D) Period becomes 1ms; capacitor cannot charge at all"],
+    "correct_answer": "A",
+    "explanation": "T = 1/f = 1/200 = 5ms. Less time per cycle means the capacitor may not fully charge before polarity reverses. This frequency-dependent behavior is the basis of capacitor filtering."
+  },
+  {
+    "question": "Why is AC used for long-distance power transmission instead of DC?",
+    "options": ["A) AC cables are cheaper to manufacture", "B) AC can be stepped up with transformers, reducing I²R losses in wires", "C) AC has no resistive losses in transmission lines", "D) DC cannot be generated efficiently by power plants"],
+    "correct_answer": "B",
+    "explanation": "P_loss = I²R. Step AC voltage up to 500kV → same power with far less current → dramatically less loss. Transformers require changing (AC) current. This is why AC won the 'War of Currents.'"
+  },
+  {
+    "question": "An oscilloscope shows 3 complete cycles across 10 divisions with time base at 2ms/div. What is the frequency?",
+    "options": ["A) 50 Hz", "B) 150 Hz", "C) 300 Hz", "D) 600 Hz"],
+    "correct_answer": "B",
+    "explanation": "Total time = 10 × 2ms = 20ms. Period = 20ms/3 ≈ 6.67ms. f = 1/T = 1/0.00667 ≈ 150 Hz."
+  },
+  {
+    "question": "In a 3-phase system, voltages are offset 120° from each other. What practical advantage does this give electric motors?",
+    "options": ["A) It allows the motor to run at three different speeds simultaneously", "B) It creates a naturally rotating magnetic field for smooth continuous torque", "C) It triples the voltage available to the motor", "D) It eliminates the need for a magnetic field inside the motor"],
+    "correct_answer": "B",
+    "explanation": "The 120° phase separation creates three sequential magnetic fields that naturally rotate around the stator, pulling the rotor smoothly. Motors start and run without extra starting circuits — key reason 3-phase is standard in industry."
+  },
+  {
+    "question": "What is the RMS value of a sinusoidal AC voltage with a peak value of 100V?",
+    "options": ["A) 100 V", "B) 141 V", "C) 70.7 V", "D) 50 V"],
+    "correct_answer": "C",
+    "explanation": "V_RMS = V_peak / √2 = 100/1.414 ≈ 70.7V. RMS is the DC equivalent that delivers the same average power to a resistive load."
+  },
+  {
+    "question": "AC power at 60Hz completes one full cycle in what time?",
+    "options": ["A) 60 ms", "B) 16.7 ms", "C) 6 ms", "D) 1 ms"],
+    "correct_answer": "B",
+    "explanation": "T = 1/f = 1/60 ≈ 16.7ms. At 60Hz, 60 complete cycles occur per second. In Europe, 50Hz gives T = 20ms."
+  },
+  {
+    "question": "A battery provides 12V DC and a generator provides 12V AC RMS. Which delivers more power to an identical resistor?",
+    "options": ["A) The battery — DC is more efficient", "B) The generator — AC has higher peak voltage", "C) Both deliver the same power — RMS is defined as the DC equivalent", "D) The generator — AC changes direction, covering the resistor twice per cycle"],
+    "correct_answer": "C",
+    "explanation": "RMS is defined precisely as the AC voltage that delivers the same average power as that DC voltage. 12V AC RMS and 12V DC both produce the same heating effect in a resistor."
+  },
+  {
+    "question": "A sinusoidal voltage is expressed as v(t) = 170sin(377t) volts. What is the frequency?",
+    "options": ["A) 377 Hz", "B) 170 Hz", "C) 60 Hz", "D) 120 Hz"],
+    "correct_answer": "C",
+    "explanation": "Angular frequency ω = 2πf = 377 rad/s → f = 377/(2π) ≈ 60 Hz. The amplitude is 170V peak (120V RMS). This is standard US power line representation."
+  },
+  {
+    "question": "Why do electronic devices (phones, laptops) need a power adapter to work from a wall outlet?",
+    "options": ["A) The wall outlet voltage is too low for electronics", "B) The wall provides high-voltage AC; devices need low-voltage DC internally", "C) Wall outlets provide DC, but devices need AC", "D) The adapter only filters out noise from the power grid"],
+    "correct_answer": "B",
+    "explanation": "Wall outlets provide 120V (or 230V) AC. Electronic circuits need low-voltage DC (typically 3.3V–19V). Adapters transform voltage down, then rectify AC to DC and regulate the output — combining transformer, rectifier, and regulator functions."
+  }
+]

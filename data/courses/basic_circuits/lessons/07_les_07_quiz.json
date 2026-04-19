@@ -1,0 +1,62 @@
+[
+  {
+    "question": "An RC circuit has R = 10kΩ and C = 47μF. After one time constant, what voltage is on the capacitor when charged from 9V?",
+    "options": ["A) 9.0 V", "B) 5.7 V", "C) 4.5 V", "D) 3.3 V"],
+    "correct_answer": "B",
+    "explanation": "τ = RC = 10000 × 47×10⁻⁶ = 0.47s. After 1τ, capacitor reaches 63.2% of supply: 9 × 0.632 ≈ 5.7V. The 63.2% rule applies universally to RC circuits."
+  },
+  {
+    "question": "You need a low-pass RC filter with f_c = 1kHz. You have a 10kΩ resistor. What capacitor value do you need?",
+    "options": ["A) 1.6 nF", "B) 16 nF", "C) 160 nF", "D) 1.6 μF"],
+    "correct_answer": "B",
+    "explanation": "f_c = 1/(2πRC) → C = 1/(2π × 10000 × 1000) ≈ 15.9 nF ≈ 16 nF. At this frequency output is attenuated to 70.7% (−3 dB) of input."
+  },
+  {
+    "question": "An RLC series circuit is driven at its resonant frequency. What is the total impedance?",
+    "options": ["A) Maximum — dominated by L and C", "B) Minimum — equal to just R", "C) Zero — L and C cancel R as well", "D) Equal to the geometric mean of XL and XC"],
+    "correct_answer": "B",
+    "explanation": "At resonance, XL = XC and they are 180° out of phase, so they cancel. Total impedance = R only. Maximum current flows through the circuit — limited only by resistance."
+  },
+  {
+    "question": "An RL circuit with L = 100mH and R = 50Ω has its DC source removed. After 4ms, what percentage of initial current remains?",
+    "options": ["A) ~86.5% — barely started decaying", "B) ~63.2% — one time constant has passed", "C) ~13.5% — two time constants have passed", "D) ~36.8% — one time constant of decay"],
+    "correct_answer": "C",
+    "explanation": "τ = L/R = 0.1/50 = 2ms. After 4ms = 2τ, current = I₀ × e⁻² ≈ 0.135 × I₀ = 13.5% remains."
+  },
+  {
+    "question": "After a pulse, voltage across an RLC capacitor oscillates with each peak smaller than the last. What type of damping is this, and how do you reduce it?",
+    "options": ["A) Overdamped — increase R to sustain oscillations", "B) Underdamped — decrease R to reduce energy loss per cycle", "C) Critically damped — increase C to introduce oscillations", "D) Underdamped — increase R to store more energy"],
+    "correct_answer": "B",
+    "explanation": "Decaying oscillations = underdamped. Resistance dissipates energy each cycle. Decreasing R reduces loss per oscillation, sustaining them longer. Increasing R moves toward critically damped or overdamped response."
+  },
+  {
+    "question": "What is the resonant frequency of a series RLC circuit with L = 10mH and C = 100nF?",
+    "options": ["A) ~159 Hz", "B) ~1590 Hz", "C) ~15900 Hz", "D) ~159000 Hz"],
+    "correct_answer": "C",
+    "explanation": "f₀ = 1/(2π√LC) = 1/(2π√(0.01 × 100×10⁻⁹)) = 1/(2π√10⁻⁹) = 1/(2π × 31.6μs) ≈ 15,915 Hz ≈ 15.9 kHz."
+  },
+  {
+    "question": "In a critically damped RLC circuit, what is the response after a step input?",
+    "options": ["A) Oscillates indefinitely", "B) Oscillates but decays to zero", "C) Returns to equilibrium as fast as possible without oscillating", "D) Returns to equilibrium very slowly, slower than overdamped"],
+    "correct_answer": "C",
+    "explanation": "Critical damping gives the fastest return to equilibrium without oscillating. Underdamped oscillates; overdamped returns slowly; critically damped is the ideal balance — used in galvanometers and control systems."
+  },
+  {
+    "question": "What does the quality factor Q of an RLC circuit represent?",
+    "options": ["A) The ratio of charge stored to charge lost per cycle", "B) The sharpness of the resonance peak — how selective the circuit is at resonant frequency", "C) The maximum current at resonance", "D) The ratio of inductive to capacitive reactance"],
+    "correct_answer": "B",
+    "explanation": "Q = f₀/BW, where BW is the -3dB bandwidth. High Q = sharp, narrow resonance (selective filter). Low Q = broad, flat response. In series RLC: Q = (1/R)√(L/C)."
+  },
+  {
+    "question": "An RC circuit is used as a timer. If you need the output to reach 63% of supply voltage in exactly 100ms, and you only have a 10μF capacitor, what resistor value do you need?",
+    "options": ["A) 1 kΩ", "B) 10 kΩ", "C) 100 kΩ", "D) 1 MΩ"],
+    "correct_answer": "B",
+    "explanation": "63% is reached at exactly 1 time constant: τ = 100ms. τ = RC → R = τ/C = 0.1 / 10×10⁻⁶ = 10,000Ω = 10kΩ."
+  },
+  {
+    "question": "In an RL circuit connected to a 12V supply with R = 100Ω and L = 50mH, what is the final steady-state current?",
+    "options": ["A) 0 A — inductors block DC", "B) 120 mA — determined by V/R", "C) 240 mA — determined by V/L", "D) 60 mA — determined by V/(R+L)"],
+    "correct_answer": "B",
+    "explanation": "At DC steady state, the inductor behaves as a short circuit (0V across it). All voltage drops across R, so I = V/R = 12/100 = 120 mA. The inductance only affects how quickly this steady state is reached (τ = L/R = 0.5ms)."
+  }
+]

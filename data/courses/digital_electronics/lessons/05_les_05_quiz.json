@@ -1,0 +1,62 @@
+[
+  {
+    "question": "In a 4-bit ripple counter, what is the maximum propagation delay from the clock edge to when all outputs are valid?",
+    "options": ["A) t_cq (one flip-flop delay)", "B) 2 × t_cq", "C) 4 × t_cq", "D) It depends on the input data"],
+    "correct_answer": "C",
+    "explanation": "In a ripple counter, each flip-flop is clocked by the output of the previous one. The delay ripples through all N flip-flops sequentially, so the total delay is N × t_cq. For 4 bits, the worst-case delay is 4 × t_cq, which limits maximum operating frequency."
+  },
+  {
+    "question": "In a 4-bit synchronous binary counter using JK flip-flops, the J and K inputs of the MSB (Q3) are connected to:",
+    "options": ["A) Logic 1 always", "B) Q0 only", "C) Q0 · Q1", "D) Q0 · Q1 · Q2"],
+    "correct_answer": "D",
+    "explanation": "The MSB (Q3) should toggle only when all lower bits are 1, which happens on the transition from 0111 (7) to 1000 (8). Therefore J3 = K3 = Q0·Q1·Q2. This implements synchronous carry propagation without ripple delay."
+  },
+  {
+    "question": "A 4-bit ring counter is initialized to 1000. What is the state after 4 clock pulses?",
+    "options": ["A) 0001", "B) 1000", "C) 0100", "D) 1111"],
+    "correct_answer": "B",
+    "explanation": "A 4-bit ring counter has modulus 4, cycling through states 1000 → 0100 → 0010 → 0001 → 1000. After 4 clock pulses the counter completes exactly one full cycle and returns to its initial state 1000."
+  },
+  {
+    "question": "A 4-bit Johnson counter starts at 0000. What is the state sequence for the first 4 clock pulses?",
+    "options": ["A) 0001, 0011, 0111, 1111", "B) 1000, 1100, 1110, 1111", "C) 0001, 0010, 0100, 1000", "D) 1111, 0111, 0011, 0001"],
+    "correct_answer": "B",
+    "explanation": "In a Johnson counter, Q' of the last FF feeds D of the first FF. Starting at 0000: Q3'=1 shifts in, giving 1000. Next: Q3'=0, shift right giving 1100. Then 1110, then 1111. The sequence is 1000, 1100, 1110, 1111 for the first 4 clocks."
+  },
+  {
+    "question": "A PISO (Parallel In, Serial Out) shift register is used to:",
+    "options": ["A) Convert serial data to parallel form for a processor to read", "B) Convert parallel data to a serial bit stream for transmission", "C) Store data without any shifting", "D) Generate a ring counter sequence"],
+    "correct_answer": "B",
+    "explanation": "PISO loads all N bits simultaneously from parallel inputs, then shifts them out one bit per clock cycle on a serial output. This is used to serialize data for transmission over protocols like SPI. SIPO does the reverse — converting serial to parallel."
+  },
+  {
+    "question": "The modulus of a 5-bit Johnson counter is:",
+    "options": ["A) 5", "B) 8", "C) 10", "D) 16"],
+    "correct_answer": "C",
+    "explanation": "The modulus of a Johnson counter is 2N, where N is the number of flip-flops. For a 5-bit Johnson counter: 2 × 5 = 10 unique states. This is why Johnson counters are popular for decade (base-10) counting applications using 5 flip-flops."
+  },
+  {
+    "question": "A SISO (Serial In, Serial Out) shift register of length 8 is used to:",
+    "options": ["A) Multiply a binary number by 8", "B) Delay a digital signal by exactly 8 clock cycles", "C) Convert 8 parallel bits to serial form", "D) Count from 0 to 8 in binary"],
+    "correct_answer": "B",
+    "explanation": "A SISO shift register of length N introduces a fixed delay of exactly N clock cycles between the input and output. Data that enters on clock cycle T exits on clock cycle T+N. This is used in digital communications for equalization and synchronization delay matching."
+  },
+  {
+    "question": "What is the primary advantage of a synchronous counter over a ripple counter?",
+    "options": ["A) A synchronous counter uses fewer flip-flops", "B) A synchronous counter produces no glitches — all outputs change simultaneously at the clock edge", "C) A synchronous counter can count higher", "D) A synchronous counter requires no combinational logic"],
+    "correct_answer": "B",
+    "explanation": "In a synchronous counter, all flip-flops are driven by the same clock and transition simultaneously. There is no ripple delay, so no invalid intermediate states appear. The cost is additional combinational logic for the enable signals, but the result is glitch-free transitions and higher maximum frequency."
+  },
+  {
+    "question": "A designer needs to generate exactly 7 sequential, non-overlapping enable pulses (one-hot outputs). The simplest circuit to do this is:",
+    "options": ["A) A 3-bit binary counter with a 3-to-8 decoder", "B) A 7-bit ring counter initialized to 1000000", "C) A 4-bit Johnson counter", "D) A 7-bit LFSR"],
+    "correct_answer": "B",
+    "explanation": "A ring counter directly produces one-hot outputs — exactly one bit is 1 at any time — without needing a separate decoder. A 7-bit ring counter produces 7 sequential non-overlapping pulses. A binary counter with decoder would also work but requires extra decoder logic."
+  },
+  {
+    "question": "To build a modulo-10 (BCD) counter using a natural binary counter, which state should be detected to trigger a reset to 0?",
+    "options": ["A) State 9 (1001)", "B) State 10 (1010)", "C) State 11 (1011)", "D) State 15 (1111)"],
+    "correct_answer": "B",
+    "explanation": "A modulo-10 counter should count 0 through 9 (ten states), then reset to 0. When the counter reaches state 10 (1010), the reset is triggered so the next state is 0. With synchronous reset, the detection of state 10 causes the counter to load 0 at the following clock edge, making state 10 transient and never visible at the output."
+  }
+]

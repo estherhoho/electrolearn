@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A silicon diode is forward biased. What voltage drop would you expect across it?",
+    "options": ["A) 0 V", "B) ~0.7 V", "C) 1.4 V", "D) 5 V"],
+    "correct_answer": "B",
+    "explanation": "Silicon p-n junctions have a forward voltage of ~0.6–0.7V when conducting. Germanium ~0.2V, Schottky ~0.3V, LEDs 1.8–3.3V depending on color."
+  },
+  {
+    "question": "What happens in the depletion region of a p-n junction?",
+    "options": ["A) Current flows freely due to high carrier concentration", "B) Mobile charge carriers (electrons and holes) are absent, creating a built-in electric field", "C) Only holes exist — electrons are repelled to the N-side", "D) The silicon becomes a conductor due to heat from doping"],
+    "correct_answer": "B",
+    "explanation": "At the p-n junction, electrons from the N-side diffuse to fill holes on the P-side, creating a zone depleted of mobile carriers. The resulting built-in electric field (~0.6–0.7V for silicon) is the gate that controls current flow."
+  },
+  {
+    "question": "Why does a full-wave bridge rectifier produce less ripple than a half-wave rectifier with the same filter capacitor?",
+    "options": ["A) It uses a center-tapped transformer that doubles the voltage", "B) It conducts on both half-cycles, producing 120Hz ripple (from 60Hz AC) instead of 60Hz — twice the ripple frequency means less time between capacitor recharges", "C) The four diodes absorb ripple energy", "D) It operates at a higher voltage, which reduces percentage ripple"],
+    "correct_answer": "B",
+    "explanation": "With 120Hz ripple vs 60Hz, the capacitor has half the time to discharge between charging peaks, resulting in much less voltage droop. V_ripple ≈ I/(f×C) — doubling f halves ripple."
+  },
+  {
+    "question": "A bridge rectifier is powered from a 12V RMS AC source. The peak secondary voltage is approximately 17V. What PIV rating must each diode have at minimum?",
+    "options": ["A) 12 V", "B) 17 V", "C) 24 V", "D) 34 V"],
+    "correct_answer": "B",
+    "explanation": "In a bridge rectifier, the peak inverse voltage across each diode is approximately V_peak (not 2×V_peak as in a half-wave rectifier with a center tap). Minimum PIV = 17V. In practice, derate by 2× for safety: use 50V-rated diodes for this application."
+  },
+  {
+    "question": "You need to add reverse polarity protection to a circuit. What is the simplest method using a diode?",
+    "options": ["A) Place a diode in parallel with the power supply in reverse orientation", "B) Place a diode in series with the positive supply rail, oriented to conduct forward when polarity is correct", "C) Place a zener diode across the supply to clamp reverse voltage", "D) Use a bridge rectifier — it automatically handles reverse polarity"],
+    "correct_answer": "B",
+    "explanation": "A series diode in the correct forward orientation allows current to flow only when polarity is correct. If reversed, the diode blocks — protecting the circuit. The cost is a ~0.7V voltage drop; Schottky diodes (~0.3V) reduce this loss."
+  },
+  {
+    "question": "A motor drive circuit uses an NPN transistor to switch a 24V DC motor. A diode is placed in parallel with the motor (cathode to V+). What is its purpose?",
+    "options": ["A) It limits motor current to a safe level", "B) It rectifies AC ripple in the motor supply", "C) It clamps the inductive kickback voltage spike when the transistor switches off, protecting it from breakdown", "D) It ensures the motor always runs in the correct direction"],
+    "correct_answer": "C",
+    "explanation": "When a transistor switches off an inductive load (motor, relay, solenoid), the inductor generates a large reverse voltage spike (V = L × di/dt). The flyback diode provides a low-impedance path for this energy, clamping the voltage and protecting the transistor."
+  },
+  {
+    "question": "What type of diode would you choose for a high-frequency switch-mode power supply rectifier operating at 100kHz, and why?",
+    "options": ["A) Standard 1N4007 rectifier diode — it has the highest current rating", "B) Schottky diode — it has very fast recovery time and low forward voltage", "C) Zener diode — it handles high voltages better", "D) LED — it provides visual confirmation of correct operation"],
+    "correct_answer": "B",
+    "explanation": "Standard silicon rectifier diodes have reverse recovery times of several microseconds — too slow for 100kHz switching. Schottky diodes have nanosecond recovery times (metal-semiconductor junction, no minority carrier storage) and lower V_f (~0.3V), reducing switching losses."
+  },
+  {
+    "question": "The Shockley diode equation shows I = Is × (e^(V/Vt) − 1). What does this tell you about the diode V-I curve?",
+    "options": ["A) Current increases linearly with voltage — it's a resistor-like relationship", "B) Current grows exponentially with forward voltage — small voltage changes cause large current changes", "C) Current is constant regardless of voltage above V_f", "D) The diode has negative resistance — more voltage means less current"],
+    "correct_answer": "B",
+    "explanation": "The exponential relationship means current roughly doubles every ~18mV at room temperature. Above ~0.5V, the diode conducts heavily. This steep V-I curve is why diodes act like nearly ideal switches in practical circuits."
+  },
+  {
+    "question": "You're sizing a filter capacitor for a bridge rectifier that must supply 500mA with no more than 1V ripple. The rectifier runs from 60Hz AC (producing 120Hz ripple). What minimum capacitance is needed?",
+    "options": ["A) 500 μF", "B) ~4200 μF", "C) 120 μF", "D) 60 μF"],
+    "correct_answer": "B",
+    "explanation": "C = I/(f × V_ripple) = 0.5/(120 × 1) ≈ 4167μF. Choose the next standard value: 4700μF. Always select a capacitor rated well above the peak output voltage."
+  },
+  {
+    "question": "A diode's forward voltage drop is specified at 0.7V at 25°C. At 75°C, what would you expect?",
+    "options": ["A) ~0.8 V — forward voltage increases with temperature", "B) ~0.7 V — forward voltage is constant", "C) ~0.6 V — forward voltage decreases ~2mV per °C rise", "D) ~0.3 V — it behaves like a Schottky at high temperatures"],
+    "correct_answer": "C",
+    "explanation": "Silicon diode V_f decreases approximately 2mV/°C. At 75°C (50°C above 25°C): ΔV = −2mV × 50 = −100mV. V_f ≈ 0.7 − 0.1 = 0.6V. This temperature dependence must be accounted for in precision circuits and thermal design."
+  }
+]

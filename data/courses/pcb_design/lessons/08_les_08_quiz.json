@@ -1,0 +1,62 @@
+[
+  {
+    "question": "A designer finds that their product fails FCC Part 15 Class B radiated emissions testing at 120 MHz. Using a near-field probe, they identify the noise source as the 120 MHz 8th harmonic of a 15 MHz switching regulator. Which of the following PCB modifications is most likely to reduce this emission?",
+    "options": ["A) Increase the switching frequency to 100 MHz so its harmonics fall outside the test frequency range", "B) Reduce the switching loop area by placing the input capacitor, switch, and inductor closer together, and add a ferrite bead on the power input with a π-filter capacitor", "C) Add more decoupling capacitors across the entire board", "D) Change the soldermask color from green to black, which absorbs more RF energy"],
+    "correct_answer": "B",
+    "explanation": "The switching regulator's hot loop (input cap → switch → inductor → output cap → return) radiates EMI at the switching frequency and harmonics. Reducing the physical loop area reduces the loop's effectiveness as an antenna. Adding a ferrite bead (high impedance at 120 MHz) with π-filter capacitors on the power input prevents the 120 MHz conducted noise from propagating out the power lines. These are the two most direct fixes for SMPS radiated emissions failures."
+  },
+  {
+    "question": "FCC Part 15 Class B limits for radiated emissions at 3 meters for frequencies between 88 MHz and 216 MHz require the field strength to be below approximately 150 µV/m. A product is measured at 280 µV/m. How many dB above the limit is it failing?",
+    "options": ["A) 1.3 dB above the limit", "B) 5.4 dB above the limit", "C) 130 dB above the limit", "D) The product passes -- 280 µV/m < 300 µV/m (the actual limit in this band)"],
+    "correct_answer": "B",
+    "explanation": "The ratio in dB = 20 × log₁₀(measured/limit) = 20 × log₁₀(280/150) = 20 × log₁₀(1.867) = 20 × 0.271 = 5.4 dB. The product is failing by 5.4 dB. Note: FCC Part 15 Class B limits in the 88–216 MHz range are actually 150 µV/m at 3 meters per §15.109(b). A 5.4 dB margin deficit is significant and typically requires PCB layout modifications, not just component-level fixes."
+  },
+  {
+    "question": "A common-mode choke (CMC) is placed on a USB 2.0 differential pair. Which signals does it block, and which does it pass?",
+    "options": ["A) It blocks differential signals (USB data) and passes common-mode noise -- opposite of what is needed", "B) It blocks common-mode signals (same polarity on both lines) while passing differential signals (opposite polarity) with minimal attenuation", "C) It blocks all signals above 1 MHz and passes only DC and low-frequency signals", "D) It blocks the D+ line only, providing asymmetric filtering"],
+    "correct_answer": "B",
+    "explanation": "A common-mode choke has two windings wound in opposite directions on a shared magnetic core. Differential signals (opposite polarity on D+ and D-) create opposing magnetic fluxes that cancel, so the choke presents minimal inductance to differential signals. Common-mode signals (same polarity on both lines, like cable-radiated EMI noise) create additive fluxes, presenting high inductance that blocks them. This is ideal for USB: the choke passes the USB data (differential) while blocking common-mode EMI noise."
+  },
+  {
+    "question": "A guard ring is placed around an op-amp's non-inverting input in a transimpedance amplifier (TIA). The guard ring should be connected to which potential for maximum effectiveness?",
+    "options": ["A) Digital ground (DGND) to provide the shortest path to zero potential", "B) The output of the op-amp (which equals the input via virtual ground), driven at the same potential as the non-inverting input to cancel parasitic capacitance", "C) The positive supply voltage (VCC) to repel electrons away from the input", "D) An independent floating guard copper pour with no connections"],
+    "correct_answer": "B",
+    "explanation": "In a TIA (transimpedance amplifier), the guard ring around the high-impedance input is driven at the same voltage as the input signal (connected to the op-amp output or the junction of feedback resistor and input, which tracks the input voltage). This 'bootstrapping' technique cancels the parasitic capacitance between the guard and the input node -- since both are at the same voltage, no current flows between them. If the guard is connected to GND, it would create a capacitance to GND that increases the input capacitance and reduces bandwidth."
+  },
+  {
+    "question": "What is the purpose of a LISN (Line Impedance Stabilization Network) in EMC testing?",
+    "options": ["A) It amplifies conducted noise on power lines to make it detectable by a spectrum analyzer", "B) It provides a known, standardized AC impedance for the power line (50 Ω) at the measurement port, allowing repeatable conducted emission measurements while blocking RF from the mains supply", "C) It acts as a low-pass filter that blocks all signals above 30 MHz from entering the mains", "D) It converts radiated emissions to conducted emissions for measurement with a power meter"],
+    "correct_answer": "B",
+    "explanation": "A LISN (Line Impedance Stabilization Network) serves two purposes: it provides a defined, standardized impedance (50 Ω per CISPR 16) to the mains at the measurement point (necessary for repeatable measurements, since actual mains impedance varies), and it isolates the DUT from mains RF noise so the spectrum analyzer only measures emissions from the device under test. LISNs are required for conducted emissions measurements per FCC Part 15 and CISPR 11/22/32."
+  },
+  {
+    "question": "A PCB has a copper shield can soldered to a perimeter ring connected to ground. The shield lid has a 5 mm gap due to a cable exit slot at 2.4 GHz (λ ≈ 125 mm in air). How does this gap affect shielding effectiveness?",
+    "options": ["A) No effect -- gaps smaller than λ/2 do not affect shielding effectiveness", "B) The 5 mm gap is λ/25, which causes complete shielding failure at 2.4 GHz", "C) The 5 mm gap (λ/25) reduces shielding effectiveness but still provides significant attenuation. Gaps approaching λ/2 would cause significant resonance and shielding failure", "D) Gaps in shield cans only affect radiated immunity, not radiated emissions testing"],
+    "correct_answer": "C",
+    "explanation": "Shield gaps act as slot antennas. A gap becomes an efficient radiator/antenna when its length approaches λ/2. At 2.4 GHz (λ ≈ 125 mm), a λ/2 gap would be 62.5 mm -- far larger than 5 mm. A 5 mm gap (λ/25) still reduces shielding effectiveness but is not catastrophic. Shielding attenuation from a slot is approximately: A_slot ≈ 20 × log₁₀(λ/(2×gap_length)) = 20 × log₁₀(125/10) = 22 dB. If full shielding provides 40 dB, the gap reduces it to ~22 dB."
+  },
+  {
+    "question": "A ferrite bead is specified as '600 Ω at 100 MHz' with a DC resistance of 0.3 Ω and a saturation current of 800 mA. The designer uses it on a 5 V USB power line carrying 900 mA of load current. What problem occurs?",
+    "options": ["A) The 0.3 Ω DCR causes 270 mV voltage drop, which is unacceptable on a 5 V line", "B) The bead saturates because the 900 mA load current exceeds the 800 mA saturation current, causing it to lose its impedance and become a low-value resistor, no longer filtering EMI", "C) The 600 Ω impedance at 100 MHz is too low to filter USB noise effectively -- a 10,000 Ω bead should be used", "D) Ferrite beads cannot be used on USB power lines -- only on signal lines"],
+    "correct_answer": "B",
+    "explanation": "Ferrite beads saturate when the DC current exceeds the saturation current specification (I_sat). In saturation, the magnetic core loses its permeability, and the bead's impedance collapses from 600 Ω to a fraction of an ohm -- it becomes nearly a short circuit at high frequency. With 900 mA load exceeding the 800 mA I_sat, the bead saturates continuously and provides essentially no EMI filtering. Select a ferrite bead with I_sat comfortably above the maximum load current (at least 1.2× I_max = 1,080 mA → choose a 1 A+ I_sat bead)."
+  },
+  {
+    "question": "Which of the following FCC Part 15 requirements is correct?",
+    "options": ["A) Class A devices must meet stricter limits than Class B devices because commercial equipment has higher power levels", "B) Class B devices (consumer/residential) must meet limits 6 dB stricter than Class A (commercial/industrial), because residential environments have lower ambient noise immunity", "C) Class A and Class B have identical radiated emission limits; they differ only in the test environment (indoor vs. outdoor)", "D) Products for sale outside the US are exempt from FCC Part 15 requirements"],
+    "correct_answer": "B",
+    "explanation": "FCC Part 15 defines Class B limits as approximately 6 dB stricter (lower allowable emissions) than Class A. Consumer products sold for residential use must meet Class B because residential environments are more susceptible to interference (e.g., nearby AM radio, TV, home wireless equipment). Commercial/industrial equipment (Class A) operates in environments where nearby personnel are more tolerant of interference and ambient noise is typically higher. All digital devices sold in the US must comply, regardless of end market."
+  },
+  {
+    "question": "A near-field probe scan shows a strong 200 MHz emission coming from a 25 mm trace carrying a 200 MHz clock signal. The trace is on layer 1 with the GND plane on layer 2 (0.1 mm below). Which layout modification would most directly reduce this emission?",
+    "options": ["A) Move the clock trace to layer 3 (inner signal layer) sandwiched between the GND plane (layer 2) and PWR plane (layer 4), converting it from microstrip to stripline geometry", "B) Add a 100 Ω series termination resistor at the clock driver output", "C) Add a bulk 10 µF capacitor near the clock driver", "D) Increase the trace width from 0.15 mm to 0.5 mm to reduce resistance"],
+    "correct_answer": "A",
+    "explanation": "Moving the clock trace from outer-layer microstrip to inner-layer stripline (between two GND/power planes) converts it from an exposed, unshielded geometry to a shielded geometry. Stripline traces have their fields largely contained between the two reference planes, significantly reducing radiation. The two surrounding planes act as a partial Faraday cage. Additionally, the return current path is tighter in stripline (fields don't extend into air), reducing loop area and EMI. This is one of the most effective PCB-level techniques for high-frequency clock EMI reduction."
+  },
+  {
+    "question": "A product uses an ESP32 module for Wi-Fi connectivity. The module datasheet specifies a 4 mm copper-free zone around the PCB antenna. A designer also wants to add a metal shield can over the main digital section. Where must the shield can's wall NOT extend?",
+    "options": ["A) Over any through-hole component, because the shield prevents access for wave soldering", "B) Within the 4 mm copper-free zone around the Wi-Fi antenna, because the metal shield wall within the antenna keep-out changes the antenna's boundary conditions and detunes it", "C) Over any SMD component taller than 3 mm, because the lid cannot clear such components", "D) Over the USB connector area, because USB is already shielded and double-shielding causes resonance"],
+    "correct_answer": "B",
+    "explanation": "The Wi-Fi antenna keep-out zone requires not just copper to be absent, but any conductive material -- including metal shield can walls. A metal wall within 4 mm of the PCB antenna element changes the antenna's effective electrical boundary, shifts its resonant frequency, and degrades its radiation efficiency and impedance match. The shield can wall, footprint ring, and lid must all remain outside the antenna keep-out zone. This is a common design error in consumer IoT products that requires careful 3D placement verification."
+  }
+]
